@@ -1,4 +1,4 @@
-import { portici, terrace } from './streets.ts';
+import { portici, terrace, metro } from './streets.ts';
 
 // Piazza del Duomo. Coordinates on the apron in metres, z positive towards
 // the monument. Nested frames follow Portaluppi's stone inlay, not a street grid.
@@ -50,7 +50,15 @@ export function sagrato(c: CanvasRenderingContext2D) {
         fill(x, centre, 2.08, 2.08, white);
         fill(x, centre, 1.29, 1.29, black);
       }
-      fill(x, z, 9.73, 4.6, middle ? pearl : '#c2bbad');
+      fill(x, z, 9.73, 4.6, middle ? pearl : '#b9afa0');
+      // Continuous white perimeter in the Portaluppi photograph, with
+      // dark narrow reveals on the two sides of the central divider.
+      for (const side of [-1, 1]) {
+        fill(x + side * 5.2, z, 0.36, 22.2, white);
+        fill(x + side * 4.92, z, 0.19, 22.13, black);
+        fill(x, z + side * 2.23, 9.72, 0.17, black);
+        fill(x, z + side * 2.43, 9.72, 0.16, white);
+      }
     }
   }
   fill(0.61, 107.46, 27, 25, black);
@@ -72,6 +80,14 @@ export function sagrato(c: CanvasRenderingContext2D) {
     c.restore();
   };
   for (const sign of [-1, 1]) {
+    contact(sign * metro.x, metro.z, metro.w + 2.28, metro.l + 2.36, 0.88);
+    const mx = sign * metro.x;
+    for (const end of [-1, 1]) {
+      fill(mx + end * (metro.w + 0.2), metro.z, 0.165, 2 * metro.l + 0.55, black);
+      fill(mx + end * (metro.w + 0.36), metro.z, 0.131, 2 * metro.l + 0.73, white);
+    }
+    fill(mx, metro.z + metro.l + 0.49, metro.w * 2, 0.39, black);
+    fill(mx, metro.z + metro.l + 0.49, metro.w * 2, 0.243, white);
     fill(sign * 52.2, 65, 0.19, 118, black);
     fill(sign * 52.45, 65, 0.25, 118, pearl);
     for (let i = 0; i < 5; i++) {

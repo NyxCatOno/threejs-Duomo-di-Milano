@@ -13,7 +13,7 @@
 
 Start in Piazza del Duomo, [walk through the bronze doors](https://milano.luckyfish.app/?view=7&walk=1&lang=1) and look up at the figures carved around the columns. From the nave, follow the side aisles to the stained glass or jump to the roof for a view between the spires.
 
-The cathedral and its surroundings form one continuous Three.js scene. Choose from **155 viewpoints**, look up a spire by number, change the light and weather, or frame a 4K or 8K still. The viewer runs in the browser with WebGPU and a WebGL 2 fallback.
+The cathedral and its surroundings form one continuous Three.js scene. Choose from **168 viewpoints**, look up a spire by number, change the light and weather, or frame a 4K or 8K still. The viewer runs in the browser with WebGPU and a WebGL 2 fallback.
 
 ## A closer look
 
@@ -70,7 +70,29 @@ Each image opens its viewpoint in the live scene. All eleven images on this page
       <br><strong>154 · Sagrato di Portaluppi</strong><br>Patterned stone paving from above
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://milano.luckyfish.app/?view=165&amp;date=2025-03-22&amp;hour=11.2833&amp;hold=1&amp;lang=1"><img src="docs/images/prisms.webp" alt="Coloured light crossing the marble pier"></a>
+      <br><strong>165 · Riflessi sul pilone</strong><br>Coloured light crossing the marble pier
+    </td>
+    <td width="50%" align="center">
+      <a href="https://milano.luckyfish.app/?view=167&amp;date=2025-03-22&amp;hour=11.2833&amp;hold=1&amp;lang=1"><img src="docs/images/v03.webp" alt="Upper panels and the traceried crown"></a>
+      <br><strong>167 · Vetrata III</strong><br>Upper panels and the traceried crown
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://milano.luckyfish.app/?view=159&amp;date=2025-03-22&amp;hour=11.2833&amp;hold=1&amp;lang=1"><img src="docs/images/retrocoro.webp" alt="The marble figure behind the choir"></a>
+      <br><strong>159 · San Bartolomeo</strong><br>The marble figure behind the choir
+    </td>
+    <td width="50%" align="center">
+      <a href="https://milano.luckyfish.app/?view=163&amp;date=2025-03-22&amp;hour=11.2833&amp;hold=1&amp;lang=1"><img src="docs/images/carminati.webp" alt="The west side of Piazza del Duomo"></a>
+      <br><strong>163 · Palazzo Carminati</strong><br>The west side of Piazza del Duomo
+    </td>
+  </tr>
 </table>
+
+The three aisle windows in views 107, 108 and 110 share their photographed panes with the sunlight projection. View 165 shows the same pier at [11:17](https://milano.luckyfish.app/?view=165&date=2025-03-22&hour=11.2833&hold=1&lang=1) and [14:24](https://milano.luckyfish.app/?view=165&date=2025-03-22&hour=14.4&hold=1&lang=1) on 22 March. The colour study approximates transmitted light. The [Fabbrica’s restoration account](https://www.duomomilano.it/capolavori-di-scultura-in-duomo-san-bartolomeo-e-cristo-alla-colonna/) locates the figure in the retrocoro. Its depth, rear surfaces and precise position remain estimates. The [LASA photographs](https://www.lasamarmo.it/it/progetto/detail/sagrato-portaluppi-piazza-del-duomo/) guide the plaza inlay and paired metro openings.
 
 ## Controls
 
@@ -147,8 +169,10 @@ This is an independent, photo-referenced architectural study. The model uses met
 
 [從米蘭大教堂廣場開始](https://milano.luckyfish.app/?lang=0) · [步行入堂](https://milano.luckyfish.app/?view=7&walk=1&lang=0) · [屋頂露台](https://milano.luckyfish.app/?view=4&lang=0) · [作者網站](https://www.luckyfish.app/)
 
-拖曳環顧，使用 WASD 或手機搖桿移動。按 G 開始導覽，Esc 停止，F 切換步行與飛行。點左下角景名可搜尋 155 個觀景點及尖塔編號。右上方可調整日照、天氣、畫質與行人數量，按 H 隱藏介面，按 C 拍攝。
+拖曳環顧，使用 WASD 或手機搖桿移動。按 G 開始導覽，Esc 停止，F 切換步行與飛行。點左下角景名可搜尋 168 個觀景點及尖塔編號。右上方可調整日照、天氣、畫質與行人數量，按 H 隱藏介面，按 C 拍攝。
 
 這是依公開照片建立的建築研究模型。缺少多角度資料的造像、窗格、地下室和周邊立面仍有推估。上方每張圖都可以直接進入對應的 3D 視角。
+
+[第 165 景](https://milano.luckyfish.app/?view=165&date=2025-03-22&hour=11.2833&hold=1&lang=0)可看彩光落在大理石束柱上。第 156 至 161 景可看側廊與翼廊彩窗、唱經席後方的聖巴多羅買像。第 162 至 164 景可看地鐵口、西側宮殿與廣場。第 166 至 168 景可看柱腳與 V03 的窗頂和銘帶。
 
 廣場行人預設 96 人，上限 192 人。日夜預設各 150 秒，按 P 暫停或繼續，按 L 切換時段。觀景點 148 至 155 可檢視騎馬像、浮雕、南北拱廊、周邊建築和鋪面。另可從[王宮前庭](https://milano.luckyfish.app/?view=94&lang=0&walk=1)、[南側雙樓](https://milano.luckyfish.app/?view=104&lang=0&walk=1)或[拱廊下](https://milano.luckyfish.app/?view=92&lang=0&walk=1)開始步行。

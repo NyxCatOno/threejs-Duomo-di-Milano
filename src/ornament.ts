@@ -174,6 +174,7 @@ export function tracery(
   h: number,
   lanes = 4,
   west = false,
+  windowId = 0,
 ) {
   const top = sill + h - w * 0.78;
   const high = top - sill;
@@ -193,10 +194,28 @@ export function tracery(
   // Iron saddle bars and the deep interior reveal on each side light.
   if (w > 4.7 && w < 5 && lanes === 3) {
     const registers = Math.round(high / 2.43);
-    repeat(registers * 2 - 1, (i) => {
-      const y = sill + (high * (i + 1)) / (registers * 2);
-      b.box('lead', x, y, z - 0.082, w, i % 2 ? 0.069 : 0.029, 0.042);
-    });
+    // Positions of the transverse iron armatures in upright reference proofs.
+    const seams =
+      windowId === 3
+        ? [
+            ...[187, 287, 387, 488, 590, 694].map((y) => 1 - (2732 * y) / 799 / 4608),
+            ...[0, 109, 219, 328, 438].map((y) => ((1 - y / 545) * 1876) / 4608),
+          ]
+        : windowId === 7
+          ? [158, 239, 318, 399, 481, 564, 648, 732, 816, 903].map((y) => 1 - y / 935)
+          : windowId === 36
+            ? [182, 304, 427, 490, 617].map((y) => (810 - y) / 801)
+            : windowId === 15
+              ? [181, 247, 318].map(
+                  (y) => 1 - ((((y - 18) * 1.32) / (376 + 0.32 * (y - 18))) * 16.33) / h,
+                )
+              : [];
+    for (const t of seams) b.box('lead', x, sill + t * h, z - 0.082, w, 0.047, 0.042);
+    if (!windowId)
+      repeat(registers * 2 - 1, (i) => {
+        const y = sill + (high * (i + 1)) / (registers * 2);
+        b.box('lead', x, y, z - 0.082, w, i % 2 ? 0.069 : 0.029, 0.042);
+      });
     sides((s) => {
       b.rod('inside', s * (w * 0.5 + 0.09), sill + high / 2, z - 0.984, 0.164, high, 1, 10);
       b.rod('trim', s * (w * 0.5 + 0.079), sill + high / 2, z - 0.491, 0.092, high, 1, 10);
@@ -207,6 +226,32 @@ export function tracery(
   repeat(lanes - 1, (i) =>
     b.box('inside', x + (i + 1) * step - w / 2, sill + high * 0.5, z - 0.14, 0.16, high, 0.36),
   );
+  if (windowId === 3 || windowId === 7 || windowId === 36) {
+    const cy = top + 2.59;
+    const radius = windowId === 7 ? 0.86 : 1.1;
+    for (const face of [-1, 1]) {
+      const plane = z + face * 0.154;
+      b.hoop('inside', x, cy, plane, radius, 0.137, 32);
+      b.hoop('trim', x, cy, plane + face * 0.073, radius + 0.107, 0.043, 32);
+      for (let j = -1; j <= 1; j += 1) {
+        const head = top + (j === 0 ? -0.19 : 0.18);
+        const cx = x + j * step;
+        b.arch('inside', cx, head, plane, step * 0.95, 1.04, 0.083, 0.23);
+        b.hoop('trim', cx, head + 0.76, plane, 0.305, 0.052, 18);
+        if (j)
+          b.box(
+            'trim',
+            x + j * step * 0.5,
+            sill + high * 0.5,
+            plane + face * 0.079,
+            0.094,
+            high,
+            0.128,
+          );
+      }
+    }
+    return;
+  }
   b.hoop('inside', x, top + w * 0.49, z - 0.18, w * 0.21, 0.24);
   repeat(12, (i) => {
     const a = (tau * i) / 12;

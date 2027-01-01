@@ -1,3 +1,4 @@
+import { aisleClear, aisleSill } from './aisleWindow.ts';
 import { MaterialLoader } from './textureDelivery.ts';
 import { glazing as drawGlazing } from './piazzaAtlas.ts';
 import { sagrato, granite } from './sagrato.ts';
@@ -121,13 +122,30 @@ export async function materials() {
     light.colorSpace = T.SRGBColorSpace;
     light.anisotropy = 8;
   }
-  const history = await loader.loadAsync('/assets/vetrate.webp');
+  const [history, lancets] = await Promise.all([
+    loader.loadAsync('/assets/vetrate.webp'),
+    loader.loadAsync('/assets/lancets.webp'),
+  ]);
+  lancets.colorSpace = T.SRGBColorSpace;
+  lancets.anisotropy = 8;
   history.colorSpace = T.SRGBColorSpace;
   history.anisotropy = 8;
   const glass = await loader.loadAsync('/assets/quarries.webp');
   glass.wrapS = glass.wrapT = T.RepeatWrapping;
   glass.anisotropy = 8;
-  sampled.splice(0, sampled.length, stone, bump, ashlar, glass, history, panes, sole, ...clerestory);
+  sampled.splice(
+    0,
+    sampled.length,
+    stone,
+    bump,
+    ashlar,
+    glass,
+    history,
+    lancets,
+    panes,
+    sole,
+    ...clerestory,
+  );
   glass.colorSpace = T.SRGBColorSpace;
   const tile = canvas(4096, (context) => pavement(context, floorStone.image));
   floorStone.dispose();
@@ -222,8 +240,8 @@ export async function materials() {
   const recess = smoothstep(0.56, 1.77, p.z).mul(0.27).add(0.74);
   const discolour = mix(vec3(1), mottling.mul(recess), west.mul(smoothstep(11.98, 16.5, p.y)));
   const outsideTone = weathering.mul(mix(0.493, 1.472, nearDoor)).mul(discolour);
-  // Texture coordinates in the clear opening, seen from the nave. One atlas lookup.
-  function glazing(point: typeof p, fallback: T.Node<'vec3'>) {
+  // Texture coordinates in the clear opening, seen from the nave. The leadwork and the transmitted sunlight share this mapping.
+  function glazing(point: typeof p, fallback: T.Node<'vec3'>, blur?: T.Node<'float'>) {
     const u = point.x,
       v = point.y,
       d = point.z.negate();
@@ -253,17 +271,40 @@ export async function materials() {
     region(3, u.sub(end).mul(0.7071), end.add(u).mul(0.7071).sub(19.32), 10.23, 4, 10.52);
     region(4, u.add(0.411), d.sub(155.32), 4.23, 18.41, 2.73);
     region(5, u.add(end).mul(0.7071).add(0.435), end.sub(u).mul(0.7071).sub(19.32), 2.54, 11.63, 1.39);
-    region(6, float(25.6).sub(d), u.sub(29.4), 4.85, 4.55, 8.06);
+
     region(7, d.sub(73.6), u.add(29.4), 4.85, 4.55, 18.76);
-    region(8, float(64).sub(d), u.sub(29.4), 4.85, 13.45, 9.71);
-    region(9, d.sub(35.2), u.add(29.4), 4.85, 14.08, 9.07);
     region(10, d.sub(25.6), u.add(29.4), 4.85, 6.12, 9.02);
     region(13, d.sub(25.6), u.add(29.4), 4.85, 15.14, 6.72);
     region(12, float(112).sub(d), u.sub(41.4), 4.85, 8.42, 7.18);
     // V10. Three photo registers joined at the coats of arms and the lead seam.
     region(14, float(83.2).sub(d), u.sub(41.4), 4.85, 9.14, 7.12);
     region(15, float(83.2).sub(d), u.sub(41.4), 4.85, 16.26, 8.87);
-    return mix(fallback, texture(history, coords).rgb, known);
+    const historical = texture(history, coords);
+    const partial = mix(fallback, (blur ? historical.level(blur) : historical).rgb, known);
+    // V07, V36, V15 (upper section) and V03. The aisle lights
+    // reach to the springing and continue over the curved cap to the apex.
+    const north = float(u.lessThan(0));
+    const transept = float(u.greaterThan(32));
+    const third = float(d.lessThan(44.8)).mul(north.oneMinus()).mul(transept.oneMinus());
+    const across = mix(mix(mix(64, 25.6, third).sub(d), d.sub(35.2), north), u.sub(36), transept);
+    const depth = mix(u.abs().sub(29.4), d.sub(116.2), transept);
+    const local = vec2(
+      across.div(4.85).add(0.5),
+      v.sub(mix(aisleSill, 13.1, transept)).div(mix(aisleClear, 16.33, transept)),
+    );
+    const usePane = float(
+      depth
+        .abs()
+        .lessThan(0.83)
+        .and(local.x.sub(0.5).abs().max(local.y.sub(0.5).abs()).lessThan(0.5)),
+    );
+    const sheets = local
+      .mul(0.997)
+      .add(0.0015)
+      .add(vec2(north.add(transept.mul(2)).add(third.mul(3)), 0))
+      .div(vec2(4, 1));
+    const sheet = texture(lancets, sheets);
+    return mix(partial, (blur ? sheet.level(blur) : sheet).rgb, usePane);
   }
   // Daylight returned from the white marble paving, strongest beside
   // the tall three-light windows. The crypt is below that reflecting plane.
@@ -277,34 +318,62 @@ export async function materials() {
   // Inverse projection of a sun ray onto the side glazing or the east window.
   const dx = sunRay.x.abs().max(0.001),
     dz = sunRay.z.abs().max(0.001);
-  const side = float(29.4).sub(p.x.mul(sunRay.x.sign())).div(dx);
-  const diagonal = float(163.32).add(p.z).sub(p.x.mul(sunRay.x.sign())).div(dx.add(dz));
-  const back = float(155.32).add(p.z).div(dz).min(diagonal);
-  const east = sunRay.z.lessThan(0).and(back.lessThan(side));
-  const hit = p.add(sunRay.mul(mix(side, back, float(east))));
-  const sx = mix(
-    hit.z.negate().sub(1.6).div(9.6).fract().sub(0.5).abs(),
-    hit.x
-      .abs()
-      .sub(
-        float(136)
-          .add(hit.z)
-          .abs()
-          .mul(float(diagonal.lessThan(float(155.32).add(p.z).div(dz)))),
-      )
-      .abs()
-      .div(15),
-    float(east),
+  // Intersect the cruciform plan. Between the two returns a ray can
+  // reach the end of the transept (V10/V14) or its east return (V15).
+  // The old infinite aisle wall stopped those rays twelve metres early.
+  const signedX = p.x.mul(sunRay.x.sign());
+  const side = float(29.4).sub(signedX).div(dx);
+  const arm = float(41.4).sub(signedX).div(dx);
+  const lateralD = p.z.add(sunRay.z.mul(side.max(0))).add(97.6);
+  const inArm = float(lateralD.abs().lessThan(18.6));
+  const endDistance = float(18.6).sub(p.z.add(97.6).mul(sunRay.z.sign())).div(dz);
+  const wall = mix(side, arm.min(endDistance), inArm);
+  const endBay = inArm.mul(float(endDistance.lessThan(arm)));
+  const diagonal = float(163.32).add(p.z).sub(signedX).div(dx.add(dz));
+  const apse = float(155.32).add(p.z).div(dz);
+  const back = apse.min(diagonal);
+  const east = sunRay.z.lessThan(0).and(back.lessThan(wall));
+  const hit = p.add(sunRay.mul(mix(wall, back, float(east))));
+  const distance = hit.z.negate();
+  const centre = distance.sub(97.6).abs();
+  const high = inArm.mul(endBay.oneMinus()).mul(float(centre.lessThan(9.6)));
+  const ordinary = distance.sub(1.6).div(9.6).fract().sub(0.5).abs().mul(9.6);
+  const flank = mix(ordinary, mix(centre.sub(14.4).abs(), centre, high), inArm);
+  const eastLocal = mix(
+    hit.x.abs(),
+    hit.x.abs().sub(distance.sub(136)).abs().mul(0.7071),
+    float(diagonal.lessThan(apse)),
   );
-  const sy = hit.y.sub(mix(4, 5.81, float(east))).div(mix(17, 23.81, float(east)));
-  const open = smoothstep(0, 0.05, sy)
-    .mul(float(1).sub(smoothstep(0.95, 1, sy)))
-    .mul(float(1).sub(smoothstep(0.25, 0.295, sx.add(sy.max(0).pow(5).mul(0.26)))));
+  const across = mix(mix(flank, hit.x.abs().sub(36).abs(), endBay), eastLocal, float(east));
+  const span = mix(mix(4.85, 11.904, high), 10.2, float(east));
+  const shoulder = mix(
+    mix(aisleClear, 23.98, float(distance.greaterThan(116.8))),
+    mix(24.88, 39.76, high),
+    inArm,
+  );
+  const height = mix(shoulder, 24.73, float(east));
+  const rise = mix(span.mul(0.78), 8.36, float(east));
+  const above = hit.y.sub(mix(mix(aisleSill, 4, high), 5.81, float(east)));
+  // Same two-centre arc as the geometric cap. Fade over the reveal,
+  // keeping the lower sill opaque and the crown open above the spring.
+  const sx = across.mul(2).div(span);
+  const arch = sx.add(1);
+  const cap = height.sub(rise).add(rise.mul(float(4).sub(arch.mul(arch)).max(0).div(3).sqrt()));
+  const open = smoothstep(0, 0.13, above)
+    .mul(smoothstep(0, 0.16, cap.sub(above)))
+    .mul(smoothstep(0.94, 1, sx).oneMinus())
+    .mul(smoothstep(1.6, 1.92, distance));
   const glassStudy = texture(
     glass,
     vec2(mix(hit.z, hit.x, float(east)).mul(0.195), hit.y.mul(0.098)),
   ).rgb;
-  const project = glazing(hit, glassStudy)
+  // The image cast by the solar disc spreads with travel. Estimate the
+  // footprint on the photographed panes (about 210 texels per metre).
+  // Only filter the projected light. Direct views retain their native mip.
+  const travel = mix(wall, back, float(east));
+  const penumbra = travel.max(0).mul(1.23).max(1).log2().min(6.6);
+  const project = glazing(hit, glassStudy, penumbra)
+    .pow(1.19)
     .mul(flux)
     .mul(glassGain)
     .mul(open)
@@ -319,7 +388,7 @@ export async function materials() {
     .mul(smoothstep(20, 25, p.x.abs()).oneMinus());
   const intoAisle = normalWorldGeometry.x.mul(p.x.sign());
   const sideKey = intoAisle.mul(0.5).add(0.5);
-  const capitalReturn = mix(vec3(1), vec3(0.555, 0.453, 0.284), aisleShade);
+  const capitalReturn = mix(vec3(1), vec3(0.64, 0.495, 0.271), aisleShade);
   function block(tone: number, inside = false) {
     const m = new T.MeshStandardNodeMaterial({ roughness: 0.74, side: T.DoubleSide });
     m.normalNode = bumpMap(texture(bump, st.mul(0.6)).r.add(edge.mul(0.095)), reliefGain.mul(0.218));
@@ -421,11 +490,15 @@ export async function materials() {
       const innerReturn = mix(0.495, 0.854, westFill)
         .add(sideKey.mul(0.46))
         .add(smoothstep(-4, 4, p.x.negate()).mul(westFill.oneMinus()).mul(0.126))
-        .mul(cornice.mul(-0.253).add(1));
-      const spill = mix(vec3(1), vec3(1.018, 0.877, 0.687).mul(innerReturn), aisleShade);
+        .mul(cornice.mul(-0.184).add(1));
+      const spill = mix(vec3(1), vec3(1.052, 0.923, 0.724).mul(innerReturn), aisleShade);
       m.colorNode = marble.mul(tone).mul(spill);
+      // W138239518 shows the coloured pools breaking at the lobes.
+      // Only the face turned towards the light can receive the image.
+      const receiving = normalWorldGeometry.dot(sunRay).max(0);
+      const distanceGain = smoothstep(11, 28, travel).mul(-0.84).add(1);
       m.emissiveNode = project
-        .mul(0.064)
+        .mul(receiving.mul(distanceGain).mul(2.09))
         .add(flood)
         .add(
           marble
@@ -456,7 +529,12 @@ export async function materials() {
   const floor = block(0.5, true);
   const insets = texture(tile, p.xz.add(vec2(0, 1.6)).div(4.8));
   floor.colorNode = insets.rgb.mul(texture(stone, p.xz.mul(0.32)).rgb).mul(0.72);
-  floor.roughnessNode = float(0.275);
+  // W86136378: grey fissures traverse the light stone, the dark
+  // frames are smoother, and highlights break up at the actual inlay.
+  const lightStone = smoothstep(0.085, 0.64, insets.g);
+  const wear = texture(bump, p.xz.mul(0.32)).r;
+  floor.roughnessNode = lightStone.mul(0.064).add(0.206).add(wear.mul(0.071));
+  floor.normalNode = bumpMap(wear.mul(0.21).add(insets.g.mul(0.052)), reliefGain.mul(0.042));
   const altarLight = p.z.add(103).mul(0.12).pow(2).add(p.x.mul(0.081).pow(2)).add(1).reciprocal();
   const aisleReturn = insets.rgb
     .mul(vec3(0.221, 0.235, 0.268))
@@ -838,10 +916,15 @@ export async function materials() {
   );
   chased.colorSpace = T.SRGBColorSpace;
   chased.anisotropy = 8;
-  const [reliefs, cut, banner, portrait, closeups] = await Promise.all(
-    ['vestry.webp', 'vestry.png', 'banner.webp', 'medeghino.webp', 'allegorie.webp'].map((file) =>
-      loader.loadAsync('/assets/' + file),
-    ),
+  const [reliefs, cut, banner, portrait, closeups, apostle] = await Promise.all(
+    [
+      'vestry.webp',
+      'vestry.png',
+      'banner.webp',
+      'medeghino.webp',
+      'allegorie.webp',
+      'bartolomeo.webp',
+    ].map((file) => loader.loadAsync('/assets/' + file)),
   );
   banner.colorSpace = T.SRGBColorSpace;
   banner.anisotropy = 16;
@@ -876,7 +959,20 @@ export async function materials() {
   allegorie.roughness = 0.38;
   allegorie.bumpMap = closeups;
   allegorie.bumpScale = 0.019;
+  apostle.colorSpace = T.SRGBColorSpace;
+  apostle.anisotropy = 16;
+  const agrate = art(apostle, 0.48);
+  agrate.roughness = 0.61;
+  agrate.bumpMap = apostle;
+  agrate.bumpScale = 0.006;
+  const plinth = art(stone, 0.27);
+  plinth.color.set(0xe6dcc2);
+  plinth.roughness = 0.69;
+  plinth.bumpMap = bump;
+  plinth.bumpScale = 0.016;
   const palette: Palette = {
+    plinth,
+    agrate,
     allegorie,
     breccia,
     patina: castMetal,

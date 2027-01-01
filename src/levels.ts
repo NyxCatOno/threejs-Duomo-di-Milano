@@ -33,7 +33,7 @@ export function levels(b: Yard) {
   span(b, 0, 0, 126.4, 60, 19.2);
   b.rod('floor', 0, -0.14, -136, 21.65, 0.24, 1, 8);
   // Exterior stone aprons avoid crossing the basement ceiling.
-  span(b, 0, -0.9, -159, 620, 318, true);
+  // The western apron is continuous to the city boundary in metro.ts.
   sides((s) => {
     span(b, s * 170, -0.9, 39.2, 280, 78.4, true);
     span(b, s * 176, -0.9, 97.6, 268, 38.4, true);

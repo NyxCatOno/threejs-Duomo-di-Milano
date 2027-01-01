@@ -162,6 +162,19 @@ async function start() {
       152: ['大教堂工坊大樓', 'Veneranda Fabbrica'],
       153: ['廣場石材嵌飾', 'Portaluppi’s paving'],
       154: ['艾曼紐二世迴廊入口', 'Galleria entrance'],
+      155: ['V07 下層彩窗', 'V07 · Lower panels'],
+      156: ['V36 下層彩窗', 'V36 · Lower panels'],
+      157: ['V15 聖馬丁', 'V15 · Saint Martin'],
+      158: ['聖巴多羅買像', 'Saint Bartholomew'],
+      159: ['石雕的書與垂褶', 'The book and drapery'],
+      160: ['聖巴多羅買側面', 'Bartholomew in profile'],
+      161: ['廣場地鐵口與石嵌線', 'Metro stairs and stone inlay'],
+      162: ['西側宮殿與廣場', 'Western palazzi'],
+      163: ['紀念碑與雙側地鐵口', 'Monument and metro entrances'],
+      164: ['投在束柱上的彩光', 'Light through stained glass'],
+      165: ['束柱的多瓣石座', 'Lobed marble plinth'],
+      166: ['V03 上段與窗飾', 'V03 · Upper lights'],
+      167: ['V03 信望愛', 'V03 · Faith, hope and charity'],
     };
     const title = labels[index]?.[lang] || region(views[index].group);
     return title === views[index].name ? 'Milano · Italia' : title;

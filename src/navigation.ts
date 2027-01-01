@@ -1,3 +1,4 @@
+import { apostle } from './bartolomeo.ts';
 import { spiralHeight, stairWall, flight } from './scala.ts';
 import { PerspectiveCamera, Vector3, Vector2, MathUtils } from 'three/webgpu';
 import { eye, inPlan, under } from './levels.ts';
@@ -56,6 +57,7 @@ export function blocked(x: number, d: number, y: number) {
   if (y > 28) return !inPlan(x, d) || d < 2.4 || (Math.abs(d - 97.6) < 11 && a < 11);
   if (d > -3.48 && d < 2.05 && a > 1.95 && a < 33.91) return true;
   if (d > 0 && a < 47) {
+    if (Math.abs(x - apostle.x) < 0.82 && Math.abs(d - apostle.d) < 0.77) return true;
     if (a > 27.95 && a < 34 && d < 79.8) return true;
     if (a > 27.95 && a < 34 && d > 115 && d < 136.9) return true;
     if (d > 116.58 && d < 136.12 && a > 18.45 && a < 20.45) return true;
@@ -75,7 +77,7 @@ export function blocked(x: number, d: number, y: number) {
     if (d > 9.38 && d < 75.9 && a > 1.99 && a < 8.47) return true;
     if (Math.hypot(a - 9.6, d - 107.2) < 2.56) return true;
     if (a < 2.79 && d > 109.8 && d < 117.64) return true;
-    if (pillars.some(([u, r, z]) => (x - u) ** 2 + (d + z) ** 2 < (r + 0.26) ** 2)) return true;
+    if (pillars.some(([u, r, z]) => (x - u) ** 2 + (d + z) ** 2 < (r * 1.38 + 0.16) ** 2)) return true;
   }
   return x < -260 || x > 207 || d > 235 || d < -200 || cityBlocked(x, -d);
 }

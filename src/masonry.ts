@@ -52,6 +52,8 @@ export type Paint =
   | 'brocade'
   | 'repousse'
   | 'allegorie'
+  | 'agrate'
+  | 'plinth'
   | 'breccia'
   | 'patina'
   | 'vestry'

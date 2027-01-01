@@ -1,3 +1,4 @@
+import { roofPlanes, inRoofShadow } from './roofShadow.ts';
 import { renderFrustum, trimInstances } from './instanceVisibility.ts';
 import { tower } from './scala.ts';
 import { aisleScreens, wirePiers } from './pierVisibility.ts';
@@ -56,6 +57,7 @@ export function visibility(
   let partial = false;
   let refresh = false;
   const frustumFor = renderFrustum();
+  const roof = roofPlanes(objects);
   const screenedByShaft = aisleScreens(
     objects
       .filter((m) => m.geometry.userData.range && m.userData.zone !== 'basement')
@@ -92,6 +94,8 @@ export function visibility(
         () => refresh,
       );
     }
+    const beneath =
+      full.max.y < 47.1 && full.max.x - full.min.x < 19.32 && full.max.z - full.min.z < 86.4;
     const sphere = mesh.intersectsFrustum.bind(mesh);
     const zone = mesh.userData.zone;
     const street = skipHiddenStreets && zone === 'city' && !cityShell.has(mesh.name.split('/').at(-1)!);
@@ -107,6 +111,7 @@ export function visibility(
       if (!sphere(frustum)) return false;
       if (!(frustum instanceof T.Frustum)) return true;
       if (!frustum.intersectsBox(full)) return false;
+      if (refresh && beneath && inRoofShadow(full, frustum, roof)) return false;
       if (
         interior &&
         street &&

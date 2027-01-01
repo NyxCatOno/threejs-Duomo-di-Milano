@@ -418,3 +418,68 @@ DSC02631 under CC BY-SA 2.5 Italy. DSC02634 by attribution.
 These two derivative asset files are offered under CC BY-SA 2.5 Italy.
 https://creativecommons.org/licenses/by-sa/2.5/it/
 The depth field is an interpretation, not measured sculpture geometry.
+
+lancets.webp — rectification, independent pane crops and registration for
+V03, V07, V36 and the visible upper panels of V15. Adaptation under CC BY-SA 4.0.
+W128027531 — Milano Duomo window7 016 3259.jpg
+Ludvig14 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Milano_Duomo_window7_016_3259.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+W128031398 — Milano Duomo window36 016 3229.jpg
+Ludvig14 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Milano_Duomo_window36_016_3229.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+W73005127 — Duomo (Milano) 08 Vetrata di San Martino.jpg
+Carlo Dell'Orto · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Duomo_(Milano)_08_Vetrata_di_San_Martino.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+W128026982 — Milano Duomo window3 top 016 3218.jpg
+Ludvig14 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Milano_Duomo_window3_top_016_3218.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+W128026974 — Milano Duomo window3 bottom 016 3212.jpg
+Ludvig14 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Milano_Duomo_window3_bottom_016_3212.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+bartolomeo.webp — crop and tone adjustment, reprojected onto an original
+section model of the marble in the retrocoro, under CC BY 2.0.
+W118097168 — St. Bartholomew (San Bartolomeo), Duomo di Milano (30519708800).jpg
+Dimitris Kamaras from Athens, Greece · CC BY 2.0
+https://commons.wikimedia.org/wiki/File:St._Bartholomew_(San_Bartolomeo),_Duomo_di_Milano_(30519708800).jpg
+https://creativecommons.org/licenses/by/2.0
+
+W118097180 — St. Bartholomew (San Bartolomeo), Duomo di Milano (30519697720).jpg
+Dimitris Kamaras from Athens, Greece · CC BY 2.0
+https://commons.wikimedia.org/wiki/File:St._Bartholomew_(San_Bartolomeo),_Duomo_di_Milano_(30519697720).jpg
+https://creativecommons.org/licenses/by/2.0
+
+W118097174 — St. Bartholomew (San Bartolomeo), Duomo di Milano (30185643203).jpg
+Dimitris Kamaras from Athens, Greece · CC BY 2.0
+https://commons.wikimedia.org/wiki/File:St._Bartholomew_(San_Bartolomeo),_Duomo_di_Milano_(30185643203).jpg
+https://creativecommons.org/licenses/by/2.0
+
+W118097192 — St. Bartholomew (San Bartolomeo), Duomo di Milano -detail- (30820580845).jpg
+Dimitris Kamaras from Athens, Greece · CC BY 2.0
+https://commons.wikimedia.org/wiki/File:St._Bartholomew_(San_Bartolomeo),_Duomo_di_Milano_-detail-_(30820580845).jpg
+https://creativecommons.org/licenses/by/2.0
+
+Stone inlay study, geometry and colour inferred from other views.
+W86136378 — Duomo (Milan) 29-07-26.jpg
+Øyvind Holmstad · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Duomo_(Milan)_29-07-26.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+W138239518 — Riflessi delle vetrate.jpg
+Abbrey82 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Riflessi_delle_vetrate.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+W50976797 — Interior of the Duomo (166).jpg
+Darafsh · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Interior_of_the_Duomo_(166).jpg
+https://creativecommons.org/licenses/by-sa/3.0

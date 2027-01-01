@@ -8,6 +8,7 @@ export type Block = {
   name?: string;
 };
 export const tailored = [1329872350, 416169906, 139242416, 416169903];
+export const metro = { x: 41.25, z: 106.3, w: 3.34, l: 4.1 };
 export const terrace = { x: -59.82, start: 6.5, count: 7, pitch: 3.816 };
 export const portici: [number, number, number, number, number][] = [
   [-65, -15, 32, 8, 29],
@@ -55,6 +56,8 @@ export function prepare(blocks: Block[]) {
   return buildings;
 }
 export function cityBlocked(x: number, z: number) {
+  if (Math.abs(Math.abs(x) - metro.x) < metro.w + 0.43 && Math.abs(z - metro.z) < metro.l + 0.73)
+    return true;
   if (
     Math.abs(x - terrace.x) < 2.13 &&
     z > terrace.start - terrace.pitch / 2 - 0.24 &&

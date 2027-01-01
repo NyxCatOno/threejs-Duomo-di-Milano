@@ -1,3 +1,4 @@
+import { aisleClear, aisleSill } from './aisleWindow.ts';
 import { easternBay, choirRoof, galleryTop } from './apse.ts';
 import { placeSpires } from './spires.ts';
 import {
@@ -38,15 +39,22 @@ function lace(
   carveLace(b, x, y, z, w, h, rise, sign);
   b.zone = zone;
 }
-function lancet(b: Yard, width: number, height: number, big = false, panes = big ? 6 : 3) {
-  const sill = big ? 4 : 4.55,
+function lancet(
+  b: Yard,
+  width: number,
+  height: number,
+  big = false,
+  panes = big ? 6 : 3,
+  windowId = 0,
+) {
+  const sill = big ? 4 : aisleSill,
     w = big ? width * 0.62 : 4.85,
-    h = height - 7.22;
+    h = height === 28.9 ? aisleClear : height - 7.22;
   b.box('stone', 0, sill / 2, -0.78, width, sill, 1.84);
   b.box('stone', 0, (height + h + sill) / 2, -0.78, width, height - h - sill, 1.84);
   sides((s) => b.box('stone', (s * (width + w)) / 4, sill + h / 2, -0.78, (width - w) / 2, h, 1.84));
   crown(b, w, w * 0.78, 0.13, sill + h - w * 0.78, 1.84);
-  tracery(b, 0, sill, -0.6, w, h, panes);
+  tracery(b, 0, sill, -0.6, w, h, panes, false, windowId);
   [0, 1, 2.8, height - 0.72].forEach((v) => coping(b, 0, v, -0.55, width, 1.98));
   rail(b, 0, height - 0.13, 0.25, width, 1.32);
   lace(b, -width / 2, height + 1.11, 0.29, width, 1.9, 0, 1);
@@ -249,7 +257,16 @@ export function exterior(b: Yard) {
     b.zone = s < 0 ? 'north' : 'south';
     repeat(8, (i) => {
       const d = 1.6 + i * 9.6;
-      b.at([s * 30, 0, -d - 4.8], (s * PI) / 2, () => lancet(b, 9.6, 28.9));
+      b.at([s * 30, 0, -d - 4.8], (s * PI) / 2, () =>
+        lancet(
+          b,
+          9.6,
+          28.9,
+          false,
+          3,
+          s > 0 && i === 6 ? 7 : s < 0 && i === 3 ? 36 : s > 0 && i === 2 ? 3 : 0,
+        ),
+      );
       b.at([s * 30, 0, -d], (s * PI) / 2, () => {
         strut(b, 29.21);
         if (s > 0 && i === 1) {
@@ -303,7 +320,7 @@ export function exterior(b: Yard) {
     sides((k) => {
       const d = cross + k * 19.2;
       b.at([s * 36, 0, -d], k < 0 ? 0 : PI, () => {
-        lancet(b, 12.28, 32.1);
+        lancet(b, 12.28, 32.1, false, 3, s > 0 && k > 0 ? 15 : 0);
         sides((a) => {
           b.at([a * 5.7, 0, 0], 0, () => strut(b, 32.1));
         });

@@ -122,6 +122,33 @@ function portico(b: Yard, len: number, n: number, h: number) {
     const x = u + w / 2;
     round(b, x, 5, 0, w - 1.27, 2.61, 1.72, 0.31);
     b.arch('pietra', x, 5, 0.94, w - 1.11, 2.73, 0.108, 0.44, false);
+    // Rusticated voussoirs, a projecting key and narrow inner soffit
+    // bands pick up different light from the north and south porticoes.
+    b.fine(() => {
+      const r = (w - 1.24) * 0.5;
+      repeat(17, (j) => {
+        const angle = ((j + 0.5) * PI) / 17;
+        const key = j === 8;
+        const a = x + (r + 0.093) * cos(angle),
+          y = 5 + 2.697 * sin(angle);
+        b.box(
+          'pietra',
+          a,
+          y,
+          key ? 1.166 : 1.083,
+          0.336,
+          key ? 0.663 : 0.302,
+          key ? 0.34 : 0.182,
+          angle - PI / 2,
+          j % 2 ? 0.989 : 0.861,
+        );
+      });
+      for (const dz of [-1.36, -4.68]) b.arch('pietra', x, 5, dz, w - 1.32, 2.427, 0.123, 0.291, false);
+      for (const k of [-1, 1]) {
+        b.box('pietra', x + k * w * 0.339, 7.977, 0.672, 0.274, 0.414, 0.528);
+        b.box('pietra', x + k * w * 0.332, 7.749, 0.694, 0.361, 0.106, 0.546);
+      }
+    });
     b.arch('pietra', x, 5, -5.69, w - 1.36, 2.41, 0.27, 0.61, false);
     b.box('pietra', u, 2.5, -5.96, 0.89, 7, 1.02);
     b.box('pietra', u, 7.01, -3, 0.68, 1.04, 5.2);
@@ -459,8 +486,36 @@ function palace(
         );
       } else if (ornate || Math.abs(a) < 10) pilaster(b, a - pitch / 2, 0.42, 4.57, h - 6.5, 0.43);
       repeat(rows, (j) => {
-        const y = 2 + ((h - 6.18) * j) / (rows - 1);
-        if (carminati && i === Math.floor(n / 2) && j < 3) {
+        const y = carminati ? [2, 5.51, 10.31, 15.87, 20.98][j] : 2 + ((h - 6.18) * j) / (rows - 1);
+        // Carminati has a dark mezzanine below the first continuous
+        // balustrade, then two different tiers of pediments and an attic.
+        if (carminati && j === 1 && (n === 2 || i !== Math.floor(n / 2))) {
+          b.box('pietra', a, 5.53, 0.45, pitch, 2.1, 0.57, 0, 0.64);
+          windowBay(b, a, 5.54, 0.81, 1.53, 1.47);
+          return;
+        }
+        if (carminati && (j === 3 || (j === 2 && i !== Math.floor(n / 2)))) {
+          windowBay(b, a, y, 0.42, 1.56, 3.09);
+          if (j === 2) {
+            sides((k) =>
+              b.box('pietra', a + 0.583 * k, y + 2.049, 0.74, 1.32, 0.193, 0.833, -k * 0.283),
+            );
+          } else {
+            b.arch('pietra', a, y + 1.787, 0.78, 2.24, 0.39, 0.16, 0.63, false);
+          }
+          if ((i === 3 || i === 11 || n === 2) && j === 2) {
+            b.box('pietra', a, y - 1.7, 1.06, 2.93, 0.24, 1.56);
+            for (const v of [0.75, 1.5]) b.box('iron', a, y - v, 1.81, 2.84, 0.055, 0.077);
+            repeat(15, (k) => b.box('iron', a + (k - 7) * 0.197, y - 1.14, 1.79, 0.038, 0.86, 0.064));
+            sides((k) => b.box('iron', a + 1.391 * k, y - 0.75, 1.31, 0.064, 0.06, 1.08));
+          }
+          sides((k) => {
+            b.box('pietra', a + k * 0.907, y + 1.503, 0.771, 0.217, 0.427, 0.46);
+            b.box('pietra', a + k * 0.721, y - 1.905, 0.59, 0.241, 0.443, 0.62);
+          });
+          return;
+        }
+        if (carminati && n > 2 && i === Math.floor(n / 2) && j < 3) {
           if (!j) {
             b.box('dark', 0, 1.81, 0.41, 3.41, 5.46, 0.46);
             b.put(glazedCrown, 'dark', [0, 4.54, 0.48], [3.41, 1.74, 1]);
@@ -518,8 +573,19 @@ function palace(
       b.box('pietra', 0, 6.67, 0.89, len, 0.25, 1.61);
       b.box('pietra', 0, 7.69, 1.54, len, 0.19, 0.35);
       repeat(n * 9, (k) => b.put(baluster, 'pietra', [len * ((k + 0.5) / (n * 9) - 0.5), 6.8, 1.54]));
-      [15.36, 19.48, 22.8].forEach((y) => b.box('pietra', 0, y, 0.53, len, 0.21, 0.8));
+      [13.48, 19.04, 22.8].forEach((y) => b.box('pietra', 0, y, 0.53, len, 0.21, 0.8));
       b.box('intonaco', 0, h + 0.18, -0.41, len, 2.16, 1.34);
+      repeat(n, (i) => {
+        const a = (i - (n - 1) / 2) * pitch;
+        b.box('pietra', a, h + 0.18, 0.253, pitch - 0.48, 1.42, 0.137, 0, 0.78);
+        b.box('intonaco', a, h + 0.18, 0.34, pitch - 0.715, 1.18, 0.098);
+        for (const y of [h + 1.52, h + 2.07]) b.box('iron', a, y, -0.34, pitch, 0.041, 0.05);
+        repeat(5, (j) => b.box('iron', a + (j - 2) * pitch * 0.2, h + 1.74, -0.34, 0.032, 0.72, 0.047));
+        if (i % 4 === 2) {
+          b.box('pietra', a, h + 1.76, -1.85, 0.79, 1.41, 0.86);
+          b.box('pietra', a, h + 2.53, -1.85, 0.93, 0.168, 1.043);
+        }
+      });
       b.box('pietra', 0, h + 1.29, -0.41, len + 0.64, 0.25, 1.77);
       repeat(n + 1, (k) => b.box('pietra', (k - n / 2) * pitch, h + 0.26, 0.21, 0.36, 2.16, 0.37));
     }

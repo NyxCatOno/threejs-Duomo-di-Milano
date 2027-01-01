@@ -1,5 +1,6 @@
 import { prepareTextures, loadImage } from './textureDelivery.ts';
 import { loadRosa, castRosa } from './rosa.ts';
+import { bartolomeo } from './bartolomeo.ts';
 import { medeghino } from './medeghino.ts';
 import { sacristies } from './vestry.ts';
 import { sundial } from './meridian.ts';
@@ -35,7 +36,7 @@ import { materials, flux, sunRay } from './materials.ts';
 import { west } from './west.ts';
 import { exterior } from './exterior.ts';
 import { focusCapitals } from './niches.ts';
-import { interior } from './interior.ts';
+import { interior, pierLights } from './interior.ts';
 import sculpture from './sculpture.ts';
 import { piazza, factoryClock } from './piazza.ts';
 import { levels } from './levels.ts';
@@ -86,6 +87,8 @@ export async function createEngine(
   effigies(b, forms);
   sacristies(b);
   medeghino(b);
+  bartolomeo(b);
+  pierLights(b);
   b.flush();
   progress(3);
   const facadeClock = factoryClock(scene);

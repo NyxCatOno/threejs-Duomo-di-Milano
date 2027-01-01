@@ -1,3 +1,4 @@
+import { apron, stations } from './metro.ts';
 import { terraceFurniture } from './caffe.ts';
 import * as T from 'three/webgpu';
 import type { Rosa } from './rosa.ts';
@@ -9,7 +10,7 @@ import { palazzi } from './palazzi.ts';
 import type { Block } from './streets.ts';
 export function piazza(b: Yard, data: Block[], rosa: Rosa) {
   b.zone = 'city';
-  b.box('paving', 0, -1.012, 0, 1500, 0.22, 1500);
+  b.put(apron(), 'paving', [0, -1.12, 0]);
   city(b, data);
   palazzi(b);
   monument(b, rosa);
@@ -39,6 +40,7 @@ export function piazza(b: Yard, data: Block[], rosa: Rosa) {
     }),
   );
   terraceFurniture(b);
+  stations(b);
 }
 
 // The central clock shares the civil time selected in the sky panel.

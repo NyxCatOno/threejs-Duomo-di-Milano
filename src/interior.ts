@@ -5,6 +5,43 @@ import { cross } from './exterior.ts';
 import { ambulatory, sacristyScreen, sanctuaryRails } from './ambulatory.ts';
 import { capital } from './niches.ts';
 export const pillars: Point[] = [];
+// Eight short engaged shafts share a continuous fillet at the foot.
+// The alternating rolls and coves follow W138239518, scaled to our
+// existing pier radius. Each point is height, radius and lobe depth.
+const footProfile = [
+  [-0.019, 1.338, 0.03],
+  [0.082, 1.338, 0.03],
+  [0.114, 1.306, 0.031],
+  [0.131, 1.305, 0.038],
+  [0.175, 1.316, 0.042],
+  [0.204, 1.332, 0.047],
+  [0.261, 1.323, 0.048],
+  [0.31, 1.279, 0.054],
+  [0.336, 1.227, 0.054],
+  [0.372, 1.2, 0.063],
+  [0.407, 1.202, 0.064],
+  [0.438, 1.229, 0.064],
+  [0.458, 1.228, 0.064],
+  [0.484, 1.187, 0.057],
+  [0.518, 1.174, 0.061],
+  [0.554, 1.188, 0.074],
+  [0.6, 1.216, 0.076],
+  [0.652, 1.204, 0.078],
+  [0.678, 1.157, 0.077],
+  [0.71, 1.109, 0.072],
+  [0.754, 1.092, 0.074],
+  [0.795, 1.129, 0.082],
+  [0.831, 1.131, 0.084],
+  [0.867, 1.073, 0.089],
+  [0.92, 1.032, 0.093],
+  [0.95, 0.951, 0.092],
+];
+export const pierFoot = grid(80, footProfile.length - 1, (u, v) => {
+  const [y, r, lobe] = footProfile[Math.round(v * (footProfile.length - 1))];
+  const angle = u * tau;
+  const radius = r + lobe * cos(angle * 8);
+  return [radius * sin(angle), y, radius * cos(angle)];
+});
 function pier(b: Yard, x: number, d: number, height: number, main = false) {
   const r = main ? 1.475 : 1.275;
   pillars.push([x, r, -d]);
@@ -14,19 +51,14 @@ function pier(b: Yard, x: number, d: number, height: number, main = false) {
     const u = x + cos(a) * r * 0.759,
       v = -d + sin(a) * r * 0.759;
     b.rod('inside', u, height * 0.5, v, r * 0.241, height, 1, 12);
-    b.rod('inside', u, 1.03, v, r * 0.294, 1.84, 1, 12);
+    b.rod('inside', u, 0.57, v, r * 0.288, 0.665, 1, 12);
     if (height > 24) {
       b.rod('inside', u, 24.26, v, 0.353, 0.33, 1.05, 10);
     }
   });
   capital(b, x, d, r, pillars.length - 1);
-  [
-    [0.2, 1.34, 0.4],
-    [0.54, 1.29, 0.31],
-    [1.71, 1.2, 0.16],
-    [1.91, 1.17, 0.17],
-    [17.92, 1.08, 0.15],
-  ].forEach(([y, s, h]) => b.rod('inside', x, y, -d, r * s, h, 1.035, 16));
+  b.put(pierFoot, 'inside', [x, 0, -d], [r, r, r]);
+  b.rod('inside', x, 17.92, -d, r * 1.08, 0.15, 1.035, 16);
 }
 function pointed(x: number) {
   return Math.sqrt(Math.max(0, (4 - (1 + Math.abs(x)) ** 2) / 3));
@@ -365,4 +397,32 @@ export function interior(b: Yard) {
   ambulatory(b);
   altar(b);
   sanctuaryRails(b);
+}
+
+// W138239518. Pairs of cylindrical luminaires at two different pitches
+// on the outer lobes of the nave piers. Brass feet and steel wall plates.
+export function pierLights(b: Yard) {
+  b.zone = 'nave';
+  const pitch = PI / 8;
+  for (const side of [-1, 1]) {
+    repeat(8, (i) =>
+      b.at([19.2 * side, 4.43, -11.2 - i * 9.6], (side * PI) / 2, () => {
+        sides((k) =>
+          b.at([0, 0, 0], k * pitch, () => {
+            b.box('bronze', 0, 0, 1.105, 0.139, 0.776, 0.134);
+            b.box('lead', 0, 0, 1.182, 0.081, 1.052, 0.045);
+            for (const dir of [-1, 1]) {
+              b.ball('bronze', 0, dir * 0.494, 1.16, 0.069, 0.085, 0.11);
+              b.bar('bronze', [0, dir * 0.494, 1.181], [0, dir * 0.527, 1.334], 0.035, 8);
+              const y = dir * 0.186,
+                rise = dir > 0 ? 0.198 : -0.063;
+              b.bar('lead', [0, y, 1.165], [0, y + rise, 1.484], 0.134, 12);
+              b.bar('bronze', [0, y + rise, 1.484], [0, y + rise * 1.053, 1.501], 0.132, 12);
+              b.bar('lamp', [0, y + rise * 1.06, 1.506], [0, y + rise * 1.105, 1.522], 0.1, 12);
+            }
+          }),
+        );
+      }),
+    );
+  }
 }

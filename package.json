@@ -7,7 +7,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test test/*.mjs",
-    "assets": "node scripts/stone.mjs && node scripts/clouds.mjs && node scripts/candoglia.mjs && node scripts/floor-stone.mjs && node scripts/saints.mjs && node scripts/glass.mjs && node scripts/windows.mjs && node scripts/quarries.mjs && node scripts/portal.mjs && node scripts/portalStone.mjs && node scripts/carvings.mjs && node scripts/roof.mjs && node scripts/capitals.mjs && node scripts/carved-heads.mjs && node scripts/repousse.mjs && node scripts/vestry.mjs && node scripts/banner.mjs && node scripts/meridian.mjs && node scripts/medeghino.mjs",
+    "assets": "node scripts/stone.mjs && node scripts/clouds.mjs && node scripts/candoglia.mjs && node scripts/floor-stone.mjs && node scripts/saints.mjs && node scripts/glass.mjs && node scripts/windows.mjs && node scripts/quarries.mjs && node scripts/portal.mjs && node scripts/portalStone.mjs && node scripts/carvings.mjs && node scripts/roof.mjs && node scripts/capitals.mjs && node scripts/carved-heads.mjs && node scripts/repousse.mjs && node scripts/vestry.mjs && node scripts/banner.mjs && node scripts/meridian.mjs && node scripts/medeghino.mjs && node scripts/lancets.mjs && node scripts/bartolomeo.mjs",
     "check:render": "node scripts/inspect.mjs && node scripts/inspect.mjs gl && node scripts/inspect.mjs mobile",
     "check:camera": "node scripts/camera.mjs"
   },
