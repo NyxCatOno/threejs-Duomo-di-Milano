@@ -6,7 +6,7 @@ export const manifest: Manifest = typeof __MILANO_TEXTURES__ === 'undefined' ? {
 // The public snapshot holds the same compressed images as the deployed site.
 // Never send the active camera URL or credentials to the secondary origin.
 const mirror =
-  'https://raw.githubusercontent.com/NyxCatOno/threejs-Duomo-di-Milano/058f6f02db164a9b598cdd66a6289203e4e7e194/public';
+  'https://raw.githubusercontent.com/NyxCatOno/threejs-Duomo-di-Milano/0fdfa0941571437e6be3f4c7543cd3b3f1cd0fe5/public';
 
 async function request(url: string, signal: AbortSignal) {
   const response = await fetch(url, {

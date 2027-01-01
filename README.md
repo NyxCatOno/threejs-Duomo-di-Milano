@@ -150,7 +150,7 @@ With the same preview running, `node scripts/compare-walk.mjs --sun` forces a sh
 
 The production build splits textures of 1.5 MB or larger into content-addressed files under `dist/textures/`. The browser reassembles the original encoded bytes before decoding. Run `node scripts/verify-textures.mjs` after building to check the deployed format against the source images.
 
-On HTTPS the browser checks each texture against its SHA-256 digest. Only a timed-out image request can trigger a download of that same image from this project's [pinned public snapshot](https://github.com/NyxCatOno/threejs-Duomo-di-Milano/tree/058f6f02db164a9b598cdd66a6289203e4e7e194/public). The request omits credentials and the referring URL. A mismatch discards the bytes and retries the primary site. Update the snapshot in `src/textureBytes.ts` after publishing changes to the source textures.
+On HTTPS the browser checks each texture against its SHA-256 digest. Only a timed-out image request can trigger a download of that same image from this project's [pinned public snapshot](https://github.com/NyxCatOno/threejs-Duomo-di-Milano/tree/0fdfa0941571437e6be3f4c7543cd3b3f1cd0fe5/public). The request omits credentials and the referring URL. A mismatch discards the bytes and retries the primary site. Update the snapshot in `src/textureBytes.ts` after publishing changes to the source textures.
 
 The live site serves `dist/` through [Cloudflare Workers static assets](wrangler.jsonc). The custom domain belongs to this deployment. Change the Worker name and domain before deploying a fork.
 
