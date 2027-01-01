@@ -236,6 +236,7 @@ export async function createEngine(
   // Controlled visual comparisons can alternate both paths within the
   // same GPU context at the same camera and simulation instant.
   let allowPartial = true;
+  const compareSun = diagnosing && options.has('pair') && options.has('compareSun');
   if (diagnosing && options.has('pair')) {
     canvas.addEventListener('compare-ranges', (event) => {
       allowPartial = (event as CustomEvent<boolean>).detail;
@@ -293,20 +294,16 @@ export async function createEngine(
     statues(camera.position, limit);
     focusCarvings(camera.position);
     const { x, y, z } = camera.position;
-    const enclosed =
-      cull &&
-      inside &&
-      y > 0 &&
-      y < 24 &&
-      z < -3 &&
-      z > -141 &&
-      Math.abs(x) < 25 &&
-      !sun.shadow.needsUpdate;
+    // Hold the light fixed for pixel comparisons, but exercise the shadow draw.
+    if (compareSun) sun.shadow.needsUpdate = true;
+    const interiorView = cull && inside && y > 0 && y < 24 && z < -3 && z > -141 && Math.abs(x) < 25;
+    const refresh = interiorView && sun.shadow.needsUpdate;
+    const enclosed = interiorView && !refresh;
     floorKey =
       enclosed && limit !== 500 && weather !== 4 && weather !== 6
         ? [revision, day, time, weather, exposure, limit, canvas.width, canvas.height].join('|')
         : '';
-    gate?.(enclosed, allowPartial);
+    gate?.(enclosed, allowPartial, refresh);
     if (hidden !== enclosed) {
       hidden = enclosed;
       for (const mesh of exteriorDetail) mesh.layers.set(enclosed ? 1 : 0);

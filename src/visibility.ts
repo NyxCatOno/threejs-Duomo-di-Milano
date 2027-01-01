@@ -54,6 +54,7 @@ export function visibility(
 ) {
   let interior = false;
   let partial = false;
+  let refresh = false;
   const frustumFor = renderFrustum();
   const screenedByShaft = aisleScreens(
     objects
@@ -82,7 +83,14 @@ export function visibility(
       full.union(item);
     }
     if (cropPiers && boxes.length > 2 && !local.userData.range && mesh.instanceColor) {
-      trimInstances(mesh, boxes, step, () => partial, frustumFor);
+      trimInstances(
+        mesh,
+        boxes,
+        step,
+        () => partial,
+        frustumFor,
+        () => refresh,
+      );
     }
     const sphere = mesh.intersectsFrustum.bind(mesh);
     const zone = mesh.userData.zone;
@@ -138,7 +146,8 @@ export function visibility(
       return false;
     };
   }
-  return (active: boolean, allowPartial = true) => {
+  return (active: boolean, allowPartial = true, shadowUpdate = false) => {
+    refresh = allowPartial && shadowUpdate;
     interior = active;
     // Past the crossing the close choir, rails and canopy overlap. At
     // those angles the small saving is outweighed by visible changes in

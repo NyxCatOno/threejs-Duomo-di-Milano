@@ -124,6 +124,8 @@ Browser checks use a local Chrome installation and the development server on por
 
 For an interior walk with a moving sun and 96 pedestrians, start the preview on port 5187, then run `CROWD=1 CONTROLS=1 DETAIL=1 node scripts/walk-through.mjs walking 300 31 3 28 41`. Omit `CROWD=1` for the six-person fixed-light comparison. Check the per-frame intervals and the slowest rolling 60 frames in `research/detail/walking.json`.
 
+With the same preview running, `node scripts/compare-walk.mjs --sun` forces a shadow update at 20 stationary camera positions and compares paired renders. It checks every RGB pixel and records the submitted triangle counts in `tmp/detail/sun/check.json`. This check uses a controlled clock and does not measure frame rate.
+
 The production build splits textures of 1.5 MB or larger into content-addressed files under `dist/textures/`. The browser reassembles the original encoded bytes before decoding. Run `node scripts/verify-textures.mjs` after building to check the deployed format against the source images.
 
 On HTTPS the browser checks each texture against its SHA-256 digest. Only a timed-out image request can trigger a download of that same image from this project's [pinned public snapshot](https://github.com/NyxCatOno/threejs-Duomo-di-Milano/tree/058f6f02db164a9b598cdd66a6289203e4e7e194/public). The request omits credentials and the referring URL. A mismatch discards the bytes and retries the primary site. Update the snapshot in `src/textureBytes.ts` after publishing changes to the source textures.

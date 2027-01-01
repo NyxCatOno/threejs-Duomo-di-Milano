@@ -36,11 +36,18 @@ export function trimInstances(
   step: number,
   inside: () => boolean,
   getFrustum: ReturnType<typeof renderFrustum>,
+  shadowUpdate = () => false,
 ) {
   const { count, geometry } = mesh;
   mesh.onBeforeRender = (_renderer, _scene, camera) => {
+    // During a light update use each pass's projection, including the
+    // orthographic shadow camera. Never reuse the eye's range for a shadow.
+    const trim =
+      camera instanceof T.PerspectiveCamera
+        ? inside() || shadowUpdate()
+        : camera instanceof T.OrthographicCamera && shadowUpdate();
     mesh.count =
-      inside() && mesh.geometry === geometry && camera instanceof T.PerspectiveCamera
+      trim && mesh.geometry === geometry
         ? visiblePrefix(boxes, getFrustum(camera), step, count)
         : count;
   };

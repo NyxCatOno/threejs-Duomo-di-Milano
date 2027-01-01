@@ -178,3 +178,40 @@ test('Each iteration uses the original whole-building denominator and preserves 
     assert.ok(round.views.every((id) => views[id - 1]));
   }
 });
+
+test('A sunlight refresh trims off-screen instances independently in each camera', () => {
+  const direct = new T.PerspectiveCamera(50, 1, 0.1, 30);
+  const light = new T.OrthographicCamera(-2, 2, 2, -2, 0.1, 30);
+  const boxes = [-8, -5, 8, 10].map((z) =>
+    new T.Box3().setFromCenterAndSize(new T.Vector3(0, 0, z), new T.Vector3(1, 1, 1)),
+  );
+  const batch = new T.InstancedMesh(new T.BoxGeometry(), new T.MeshBasicMaterial(), 4);
+  let refresh = false;
+  trimInstances(
+    batch,
+    boxes,
+    1,
+    () => false,
+    renderFrustum(),
+    () => refresh,
+  );
+  const draw = (camera, expected) => {
+    camera.updateMatrixWorld();
+    batch.onBeforeRender(null, null, camera);
+    assert.equal(batch.count, expected);
+    batch.onAfterRender();
+    assert.equal(batch.count, 4);
+  };
+  draw(light, 4);
+  refresh = true;
+  draw(light, 2);
+  draw(direct, 2);
+  direct.rotation.y = Math.PI;
+  draw(direct, 4);
+  light.position.z = 13;
+  draw(light, 4);
+  light.position.z = -6;
+  draw(light, 1);
+  refresh = false;
+  draw(light, 4);
+});

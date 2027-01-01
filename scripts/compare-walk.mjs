@@ -12,16 +12,19 @@ const browser = await chromium.launch({
 const runs = [];
 const errors = [];
 const replay = process.argv.includes('--replay');
-const paired = process.argv.includes('--paired');
+const compareSun = process.argv.includes('--sun');
+const paired = compareSun || process.argv.includes('--paired');
 const relit = process.argv.includes('--relit');
-if (relit) assert.ok(paired);
-const output = relit
-  ? 'tmp/atlas/paired/'
-  : paired
-    ? 'tmp/detail/paired/'
-    : replay
-      ? 'tmp/detail/replay/'
-      : 'tmp/detail/routes/';
+if (relit) assert.ok(paired && !compareSun);
+const output = compareSun
+  ? 'tmp/detail/sun/'
+  : relit
+    ? 'tmp/atlas/paired/'
+    : paired
+      ? 'tmp/detail/paired/'
+      : replay
+        ? 'tmp/detail/replay/'
+        : 'tmp/detail/routes/';
 await mkdir(output, { recursive: true });
 try {
   for (const mode of paired ? ['paired'] : ['full', 'active']) {
@@ -45,7 +48,8 @@ try {
     await p.goto(
       root +
         '?view=31&fixed=1&mode=2&qa=1&continuous=1&date=2025-06-04&hour=16.4&hold=1&population=6&pace=0' +
-        (paired ? '&pair=1' : mode === 'full' ? '&allDetails=1' : ''),
+        (paired ? '&pair=1' : mode === 'full' ? '&allDetails=1' : '') +
+        (compareSun ? '&compareSun=1' : ''),
     );
     await p.waitForSelector('#ui:not([hidden])', { timeout: 40000 });
     await p.waitForFunction(() => Number(document.getElementById('world').dataset.draws) >= 6);
@@ -60,6 +64,7 @@ try {
       }
       await p.keyboard.press('h');
       await p.waitForTimeout(view === 31 ? 2000 : 710);
+      const steps = compareSun ? [16, 22] : [35, 62];
       let previous = await p.locator('#world').getAttribute('data-xyz');
       for (let i = 1; i <= 5; i++) {
         const [xyz, triangles] = await p.evaluate(
@@ -76,7 +81,7 @@ try {
             const { dataset } = document.getElementById('world');
             return [dataset.xyz, +dataset.triangles];
           },
-          { n: view === 41 ? 35 : 62, code: view === 41 && i > 3 ? 'KeyS' : 'KeyW' },
+          { n: steps[view === 41 ? 0 : 1], code: view === 41 && i > 3 ? 'KeyS' : 'KeyW' },
         );
         assert.notEqual(xyz, previous, 'Camera did not move on route ' + view);
         previous = xyz;
@@ -141,19 +146,27 @@ try {
   for (const view of [31, 3, 28, 41])
     assert.equal(new Set(runs.filter((r) => r.view === view).map((r) => r.xyz)).size, 5);
   await writeFile(
-    relit
-      ? 'research/detail/light/paired.json'
-      : paired
-        ? 'research/detail/routes-paired.json'
-        : replay
-          ? 'research/detail/routes-second.json'
-          : 'research/detail/routes.json',
+    compareSun
+      ? 'tmp/detail/sun/check.json'
+      : relit
+        ? 'research/detail/light/paired.json'
+        : paired
+          ? 'research/detail/routes-paired.json'
+          : replay
+            ? 'research/detail/routes-second.json'
+            : 'research/detail/routes.json',
     JSON.stringify(
       { purpose: 'Fixed physics steps for image comparison only', paired, runs, errors },
       null,
       2,
     ) + '\n',
   );
+  if (compareSun) {
+    for (const run of runs) {
+      assert.equal(run.changed, 0, 'Different pixels at ' + run.xyz);
+      assert.ok(run.triangles[1] <= run.triangles[0]);
+    }
+  }
 } finally {
   await browser.close();
 }
