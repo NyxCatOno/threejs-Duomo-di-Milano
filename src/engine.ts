@@ -1,3 +1,4 @@
+import { prepareTextures } from './textureDelivery.ts';
 import { loadRosa, castRosa } from './rosa.ts';
 import { medeghino } from './medeghino.ts';
 import { sacristies } from './vestry.ts';
@@ -56,6 +57,7 @@ export async function createEngine(
   renderer.shadowMap.type = T.PCFShadowMap;
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(39, innerWidth / innerHeight, 0.12, 2000);
+  prepareTextures();
   const lighting = lights(scene);
   const img = new Image();
   img.src = '/assets/lunette-low.png';

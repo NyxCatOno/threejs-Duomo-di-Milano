@@ -1,3 +1,4 @@
+import { MaterialLoader } from './textureDelivery.ts';
 import { leafScale } from './carvings.ts';
 import * as T from 'three/webgpu';
 import { grid, type Palette, type Yard, repeat, sides, tau, cos, sin } from './masonry.ts';
@@ -8,7 +9,7 @@ export function openAngle(x: number, y: number, z: number) {
   return (1 - T.MathUtils.smoothstep(Math.hypot(x, z - 0.12), 2.87, 5.22)) * Math.PI * 0.481;
 }
 async function casting(name: string) {
-  const loader = new T.TextureLoader();
+  const loader = new MaterialLoader();
   const [color, height] = await Promise.all(
     ['webp', 'png'].map((ext) => loader.loadAsync('/assets/' + name + '.' + ext)),
   );

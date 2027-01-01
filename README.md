@@ -122,6 +122,8 @@ Open [localhost:5186](http://127.0.0.1:5186/). Use a browser with hardware accel
 
 Browser checks use a local Chrome installation and the development server on port 5186. Set `URL` to test another server. The optional photograph archive, local research pages and large exports are excluded from Git. The original-image decoding test runs when the archive is present. Asset generation and offline comparison scripts require their source files.
 
+The production build splits textures of 1.5 MB or larger into content-addressed files under `dist/textures/`. The browser reassembles the original encoded bytes before decoding. Run `node scripts/verify-textures.mjs` after building to check the deployed format against the source images.
+
 The live site serves `dist/` through [Cloudflare Workers static assets](wrangler.jsonc). The custom domain belongs to this deployment. Change the Worker name and domain before deploying a fork.
 
 The street meshes are generated with `node scripts/piazza-crowd.mjs` and `node scripts/rosa.mjs`. To rebuild the frieze, put the credited DSC02631 and DSC02634 photographs in a local directory as `1701516.jpg` and `1701539.jpg`. Run `node scripts/rosa-relief.mjs path/to/directory`. Keep original photographs outside the public assets.

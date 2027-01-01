@@ -1,3 +1,4 @@
+import { MaterialLoader } from './textureDelivery.ts';
 import { glazing as drawGlazing } from './piazzaAtlas.ts';
 import { sagrato, granite } from './sagrato.ts';
 import { installFigures } from './wallFigures.ts';
@@ -60,7 +61,7 @@ export function filterStoneAndGlass(level: number) {
     }
 }
 export async function materials() {
-  const loader = new T.TextureLoader();
+  const loader = new MaterialLoader();
   const bronzeImage = loader.loadAsync('/assets/rosa-frieze.webp');
   const [soffitMap, soffitHeight] = await Promise.all(
     ['webp', 'png'].map((ext) => loader.loadAsync('/assets/soffit.' + ext)),

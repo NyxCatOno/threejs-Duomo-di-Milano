@@ -1,3 +1,4 @@
+import { MaterialLoader } from './textureDelivery.ts';
 import * as T from 'three/webgpu';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { grid } from './masonry.ts';
@@ -81,7 +82,7 @@ export function reliefFields(pixels: Uint8ClampedArray, size: number, resolution
   return merged;
 }
 export async function carvedFields(scene: T.Scene) {
-  const loader = new T.TextureLoader();
+  const loader = new MaterialLoader();
   const [map, height] = await Promise.all(
     ['webp', 'png'].map((ext) => loader.loadAsync('/assets/carvings.' + ext)),
   );

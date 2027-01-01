@@ -1,3 +1,4 @@
+import { MaterialLoader } from './textureDelivery.ts';
 import { asHeight } from './heightmap.ts';
 import * as T from 'three/webgpu';
 import {
@@ -30,7 +31,7 @@ export function instant(day: string, hour: number) {
   return new Date(noon + ms - offset(ms - offset(0) * 3600000) * 3600000);
 }
 export async function lights(scene: T.Scene) {
-  const vapour = asHeight(await new T.TextureLoader().loadAsync('/assets/vapour.png'));
+  const vapour = asHeight(await new MaterialLoader().loadAsync('/assets/vapour.png'));
   vapour.wrapS = vapour.wrapT = T.RepeatWrapping;
   vapour.anisotropy = 4;
   const sky = new SkyMesh();
