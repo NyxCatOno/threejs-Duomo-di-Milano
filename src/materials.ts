@@ -480,11 +480,11 @@ export async function materials() {
         .mul(lanternGain),
     );
   const paving = block(0.42);
-  const design = canvas(2048, sagrato),
+  const design = canvas(3072, sagrato),
     flags = canvas(2048, granite);
   design.wrapS = design.wrapT = T.ClampToEdgeWrapping;
   sampled.push(design, flags);
-  const inlayUV = vec2(p.x.div(128).add(0.5), p.z.div(-128).add(1));
+  const inlayUV = vec2(p.x.div(192).add(0.5), p.z.add(16).div(-192).add(1));
   const slabs = texture(flags, p.xz.div(15.6)).rgb;
   const graniteGrain = texture(bump, p.xz.mul(1.25)).r;
   const grit = texture(bump, p.xz.mul(0.32)).r;

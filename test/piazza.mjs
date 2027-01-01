@@ -93,3 +93,16 @@ test('The city can cull the apron independently of the eastern façades', async 
     [-177, 107],
   );
 });
+
+test('Covered seating leaves both the arcade and the open promenade walkable', async () => {
+  const { terrace } = await import('../src/streets.ts');
+  const city = JSON.parse(await readFile('public/milano.json', 'utf8'));
+  prepare(city.buildings);
+  for (let i = 0; i < terrace.count; i++) {
+    const z = terrace.start + i * terrace.pitch;
+    assert.ok(cityBlocked(terrace.x, z));
+    assert.ok(cityBlocked(terrace.x + 1.85, z));
+    assert.ok(!cityBlocked(-56, z));
+    assert.ok(!cityBlocked(-68, z));
+  }
+});

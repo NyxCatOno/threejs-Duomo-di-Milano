@@ -40,7 +40,7 @@ for (const [name, replies, mirrorRequests] of scenarios) {
     for (const { url, options } of mirror) {
       assert.match(
         url,
-        /^https:\/\/raw\.githubusercontent\.com\/NyxCatOno\/Duomo-di-Milano\/[a-f0-9]{40}\/public\/assets\/example\.webp$/,
+        /^https:\/\/raw\.githubusercontent\.com\/NyxCatOno\/threejs-Duomo-di-Milano\/[a-f0-9]{40}\/public\/assets\/example\.webp$/,
       );
       assert.equal(options.credentials, 'omit');
       assert.equal(options.referrerPolicy, 'no-referrer');

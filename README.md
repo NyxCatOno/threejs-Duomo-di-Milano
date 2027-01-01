@@ -103,8 +103,8 @@ On a touchscreen, drag to look around, use the left thumbstick to move and pinch
 Use Node.js 24 and npm. The repository includes the textures, compressed geometry and visitor assets needed to run the scene.
 
 ```sh
-git clone https://github.com/NyxCatOno/Duomo-di-Milano.git
-cd Duomo-di-Milano
+git clone https://github.com/NyxCatOno/threejs-Duomo-di-Milano.git
+cd threejs-Duomo-di-Milano
 npm ci
 npm run dev -- --port 5186 --strictPort
 ```
@@ -122,9 +122,11 @@ Open [localhost:5186](http://127.0.0.1:5186/). Use a browser with hardware accel
 
 Browser checks use a local Chrome installation and the development server on port 5186. Set `URL` to test another server. The optional photograph archive, local research pages and large exports are excluded from Git. The original-image decoding test runs when the archive is present. Asset generation and offline comparison scripts require their source files.
 
+For an interior walk with a moving sun and 96 pedestrians, start the preview on port 5187, then run `CROWD=1 CONTROLS=1 DETAIL=1 node scripts/walk-through.mjs walking 300 31 3 28 41`. Omit `CROWD=1` for the six-person fixed-light comparison. Check the per-frame intervals and the slowest rolling 60 frames in `research/detail/walking.json`.
+
 The production build splits textures of 1.5 MB or larger into content-addressed files under `dist/textures/`. The browser reassembles the original encoded bytes before decoding. Run `node scripts/verify-textures.mjs` after building to check the deployed format against the source images.
 
-On HTTPS the browser checks each texture against its SHA-256 digest. Only a timed-out image request can trigger a download of that same image from this project's [pinned public snapshot](https://github.com/NyxCatOno/Duomo-di-Milano/tree/058f6f02db164a9b598cdd66a6289203e4e7e194/public). The request omits credentials and the referring URL. A mismatch discards the bytes and retries the primary site. Update the snapshot in `src/textureBytes.ts` after publishing changes to the source textures.
+On HTTPS the browser checks each texture against its SHA-256 digest. Only a timed-out image request can trigger a download of that same image from this project's [pinned public snapshot](https://github.com/NyxCatOno/threejs-Duomo-di-Milano/tree/058f6f02db164a9b598cdd66a6289203e4e7e194/public). The request omits credentials and the referring URL. A mismatch discards the bytes and retries the primary site. Update the snapshot in `src/textureBytes.ts` after publishing changes to the source textures.
 
 The live site serves `dist/` through [Cloudflare Workers static assets](wrangler.jsonc). The custom domain belongs to this deployment. Change the Worker name and domain before deploying a fork.
 
@@ -147,4 +149,4 @@ This is an independent, photo-referenced architectural study. The model uses met
 
 這是依公開照片建立的建築研究模型。缺少多角度資料的造像、窗格、地下室和周邊立面仍有推估。上方每張圖都可以直接進入對應的 3D 視角。
 
-廣場行人預設 96 人，上限 192 人。日夜預設各 150 秒，按 P 暫停或繼續，按 L 切換時段。觀景點 148 至 155 可檢視騎馬像、浮雕、南北拱廊、周邊建築和鋪面。
+廣場行人預設 96 人，上限 192 人。日夜預設各 150 秒，按 P 暫停或繼續，按 L 切換時段。觀景點 148 至 155 可檢視騎馬像、浮雕、南北拱廊、周邊建築和鋪面。另可從[王宮前庭](https://milano.luckyfish.app/?view=94&lang=0&walk=1)、[南側雙樓](https://milano.luckyfish.app/?view=104&lang=0&walk=1)或[拱廊下](https://milano.luckyfish.app/?view=92&lang=0&walk=1)開始步行。

@@ -1,9 +1,11 @@
+import { portici, terrace } from './streets.ts';
+
 // Piazza del Duomo. Coordinates on the apron in metres, z positive towards
 // the monument. Nested frames follow Portaluppi's stone inlay, not a street grid.
 export function sagrato(c: CanvasRenderingContext2D) {
   c.save();
-  c.scale(8, 8);
-  c.translate(64, 0);
+  c.scale(1024 / 192, 1024 / 192);
+  c.translate(96, 16);
   const fill = (x: number, z: number, w: number, h: number, tone: string) => {
     c.fillStyle = tone;
     c.fillRect(x - w / 2, z - h / 2, w, h);
@@ -14,7 +16,7 @@ export function sagrato(c: CanvasRenderingContext2D) {
     pearl = '#aba597',
     pink = '#a48275',
     ash = '#77746e';
-  fill(0, 64, 130, 130, grey);
+  fill(0, 80, 194, 194, grey);
   fill(0, 65, 102, 114, black);
   fill(0, 65, 101.2, 113.2, pearl);
   fill(0, 65, 100.3, 112.3, grey);
@@ -55,7 +57,67 @@ export function sagrato(c: CanvasRenderingContext2D) {
   fill(0.61, 107.46, 26.5, 24.5, white);
   fill(0.61, 107.46, 25.9, 23.9, '#764c40');
   fill(0.61, 107.46, 19.8, 19.8, '#503934');
-  // The outside of the texture clamps to plain granite beyond the forecourt.
+  // The inlay also carries the sheltered paving, apron joints and wear around
+  // the column bases. The expanded field keeps the same 16 texels per metre.
+  const contact = (x: number, z: number, a: number, b: number, alpha: number) => {
+    c.save();
+    c.translate(x, z);
+    c.scale(a, b);
+    const spot = c.createRadialGradient(0, 0, 0.08, 0, 0, 1);
+    spot.addColorStop(0, 'rgba(27,21,17,' + alpha + ')');
+    spot.addColorStop(0.5, 'rgba(48,38,33,' + alpha * 0.37 + ')');
+    spot.addColorStop(1, 'rgba(48,38,33,0)');
+    c.fillStyle = spot;
+    c.fillRect(-1, -1, 2, 2);
+    c.restore();
+  };
+  for (const sign of [-1, 1]) {
+    fill(sign * 52.2, 65, 0.19, 118, black);
+    fill(sign * 52.45, 65, 0.25, 118, pearl);
+    for (let i = 0; i < 5; i++) {
+      const z = 9 + i * 24;
+      contact(sign * 50, z, 1.5, 1.5, 0.85);
+      const x = sign * 52.21;
+      for (let k = 0; k < 3; k++) {
+        const center = z + (k - 1) * 0.77;
+        fill(x, center, 0.31, 0.75, '#3d3c38');
+        for (let j = -4; j <= 4; j++) fill(x, center + j * 0.075, 0.25, 0.036, '#77746f');
+      }
+    }
+    fill(0.61 + sign * 9.4, 107.46, 0.7, 19.41, '#453532');
+    contact(0.61 + sign * 8.96, 107.46, 2.77, 16, 0.7);
+  }
+  for (const [x, start, end, n] of portici) {
+    const dir = Math.sign(x);
+    const pitch = (end - start) / n;
+    for (let i = 0; i < n; i++) {
+      const z = start + (i + 0.5) * pitch;
+      const mid = x + dir * 2.94;
+      fill(mid, z, 7.31, pitch, '#615b53');
+      fill(mid, z, 6.71, pitch - 0.35, '#ada394');
+      fill(mid, z, 6.44, pitch - 0.56, '#7e766d');
+      fill(mid, z, 6.03, pitch - 0.88, '#968d7e');
+      contact(x + dir * 5.84, z, 3.1, pitch * 1.16, 0.67);
+    }
+    for (let i = 0; i <= n; i++) {
+      const z = start + i * pitch;
+      contact(x, z, 2.45, 2.51, 0.76);
+      contact(x, z, 1.65, 1.65, 0.63);
+    }
+    fill(x - dir * 1.06, (start + end) * 0.5, 0.18, end - start, black);
+    fill(x - dir * 1.36, (start + end) * 0.5, 0.36, end - start, pearl);
+  }
+  for (let i = 0; i < terrace.count; i++) {
+    const z = terrace.start + i * terrace.pitch;
+    contact(terrace.x, z, 3.32, 3.91, 0.55);
+    for (const side of [-1, 1]) {
+      for (const sign of [-1, 1]) contact(terrace.x + side * 0.837, z + sign * 0.897, 0.84, 1.08, 0.64);
+    }
+  }
+  for (let i = 0; i < 20; i++) contact(-45 + 3.84 * i, 171.94, 5.5, 3.53, 0.4);
+  // All clamped edges fade back to the base stone colour.
+  fill(0, -15, 192, 2, grey);
+
   c.restore();
 }
 

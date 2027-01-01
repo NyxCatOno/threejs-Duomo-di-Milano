@@ -63,7 +63,7 @@ try {
       await page.waitForTimeout(350);
       await page.screenshot({ path: dir + '/' + name + '.jpg', quality: 96 });
     };
-    const links = ['https://github.com/NyxCatOno/Duomo-di-Milano', 'https://www.luckyfish.app/'];
+    const links = ['https://github.com/NyxCatOno/threejs-Duomo-di-Milano', 'https://www.luckyfish.app/'];
     async function checkLinks(container, visible) {
       const anchors = page.locator(container + ' .project-link');
       assert.equal(await anchors.count(), 2);

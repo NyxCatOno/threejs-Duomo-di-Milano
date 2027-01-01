@@ -94,6 +94,12 @@ const baluster = new T.LatheGeometry(
   7,
 );
 const awning = new T.BoxGeometry();
+// Curved retractable shop shades beneath the western loggia.
+const shopShade = grid(24, 8, (u, v) => {
+  const a = u * PI;
+  const r = (0.035 + 0.965 * v) * (0.99 + 0.01 * cos(12 * a));
+  return [-0.5 * cos(a), r * sin(a) * 1.29 + 0.16 * (1 - r), (1 - v * v) * 1.24];
+});
 const tilt = new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), 0.248);
 function portico(b: Yard, len: number, n: number, h: number) {
   const w = len / n;
@@ -349,6 +355,43 @@ function galleria(b: Yard) {
       });
     });
     round(b, 0, 17.41, -5.94, 14.38, 7.73, 11.91, 0.65);
+    // The outer arch is wider at the crown. Face the radial joints onto
+    // the square, leaving the central and two side passages open.
+    repeat(23, (i) => {
+      const a = (PI * (i + 1)) / 24;
+      b.box(
+        'pietra',
+        -7.79 * cos(a),
+        17.41 + 8.23 * sin(a),
+        0.47,
+        i === 11 ? 1.52 : 0.97,
+        i === 11 ? 0.72 : 0.072,
+        1.03,
+        -a,
+      );
+    });
+    sides((sign) => {
+      for (const x of [8.31, 15.09]) {
+        b.rod('pietra', x * sign, 23.91, 0.93, 0.73, 0.95, 1.4, 16);
+        b.fine(() =>
+          repeat(12, (j) => {
+            const a = (tau * j) / 12;
+            b.ball(
+              'pietra',
+              x * sign + 0.886 * cos(a),
+              24.01,
+              0.93 + 0.886 * sin(a),
+              0.184,
+              0.47,
+              0.191,
+            );
+          }),
+        );
+        for (const y of [-0.55, 2.95, 3.23, 15.6, 17.34]) {
+          b.box('pietra', sign * x, y, 0.72, 2.17, 0.162, y < 3.4 ? 2.8 : 1.32);
+        }
+      }
+    });
     [14.59, 15.54, 16.39].forEach((w) =>
       b.arch('pietra', 0, 17.41, 0.37, w, w * 0.531, 0.21, 0.91, false),
     );
@@ -443,6 +486,12 @@ function palace(
         if (!j && (carminati || haas)) {
           shop(b, a, -0.032, pitch - 0.62, 4.74);
           b.arch('pietra', a, 2.51, 0.52, pitch - 0.74, 1.337, 0.235, 0.63, false);
+          if (carminati && (i < 4 || (i >= 10 && i <= 13))) {
+            b.put(shopShade, 'shutter', [a, 2.41, 0.59], [pitch - 0.841, 1, 1]);
+            b.box('shutter', a, 2.411, 1.813, pitch - 0.884, 0.192, 0.068);
+            b.box('gold', a, 2.332, 1.849, pitch - 0.88, 0.029, 0.04);
+            sides((s) => b.bar('iron', [a + s * 1.36, 1.62, 0.61], [a + s * 1.36, 2.42, 1.78], 0.034));
+          }
           b.box('pietra', a - pitch / 2, 1.37, 0.41, 0.63, 4.78, 0.64);
           return;
         }
@@ -530,6 +579,17 @@ function arengario(b: Yard, center: number, width: number) {
                 );
                 b.box('shop', x, (y + base) / 2, 0.063, w, y - base, 0.17);
                 b.box('iron', x, (y + base) / 2, 0.21, 0.11, y - base, 0.19);
+                b.box('iron', x, y, 0.227, w, 0.11, 0.149);
+                b.box('bronze', x, base + (k ? 1.26 : 2.82), 0.242, w, 0.09, 0.113);
+                sides((s) => {
+                  b.box('bronze', x + s * w * 0.317, (y + base) / 2, 0.19, 0.054, y - base, 0.134);
+                  if (!k) b.box('gold', x + s * 0.135, 0.39, 0.32, 0.044, 1.04, 0.11);
+                });
+              } else {
+                b.box('bronze', x, base + 0.99, 0.064, w, 0.083, 0.119);
+                repeat(9, (q) =>
+                  b.box('iron', x + (q - 4) * w * 0.105, base + 0.48, 0.06, 0.042, 0.96, 0.072),
+                );
               }
               if (i === n - 1)
                 b.box(

@@ -1,3 +1,4 @@
+import { terraceFurniture } from './caffe.ts';
 import * as T from 'three/webgpu';
 import type { Rosa } from './rosa.ts';
 import { type Yard, repeat, sides, PI, random, cos, sin, tau } from './masonry.ts';
@@ -37,6 +38,7 @@ export function piazza(b: Yard, data: Block[], rosa: Rosa) {
       b.ball('streetLamp', x, 7.6, z, 0.28, 0.34, 0.28);
     }),
   );
+  terraceFurniture(b);
 }
 
 // The central clock shares the civil time selected in the sky panel.

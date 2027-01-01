@@ -14,8 +14,11 @@ const profiling = process.env.QUEUE === '1';
 const controls = process.env.CONTROLS === '1';
 const rows = [];
 const profiles = views.length ? views.map(Number) : [3, 31, 41];
+const crowd = process.env.CROWD === '1';
 const base =
-  '?mode=2&fixed=1&continuous=1&qa=1&date=2025-06-04&hour=16.4&hold=1&population=6&pace=100' +
+  '?mode=2&fixed=1&continuous=1&qa=1&date=2025-06-04&hour=16.4' +
+  (crowd ? '&hold=0&population=96' : '&hold=1&population=6') +
+  '&pace=100' +
   (process.env.PARAM || '');
 try {
   for (const view of profiles) {
