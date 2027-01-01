@@ -1,3 +1,4 @@
+import { loadRosa, castRosa } from './rosa.ts';
 import { medeghino } from './medeghino.ts';
 import { sacristies } from './vestry.ts';
 import { sundial } from './meridian.ts';
@@ -35,7 +36,7 @@ import { exterior } from './exterior.ts';
 import { focusCapitals } from './niches.ts';
 import { interior } from './interior.ts';
 import sculpture from './sculpture.ts';
-import { piazza } from './piazza.ts';
+import { piazza, factoryClock } from './piazza.ts';
 import { levels } from './levels.ts';
 
 export async function createEngine(
@@ -60,13 +61,14 @@ export async function createEngine(
   img.src = '/assets/lunette-low.png';
   const plaque = new Image();
   plaque.src = '/assets/meridian.webp';
-  const [palette, , map, sun, forms, indices] = await Promise.all([
+  const [palette, , map, sun, forms, indices, rosa] = await Promise.all([
     materials(),
     img.decode(),
     fetch('/milano.json').then((r) => r.json()),
     lighting,
     loadForms(),
     fetch('/visitors/capital-indices.json').then((r) => r.json() as Promise<number[][]>),
+    loadRosa(),
     plaque.decode(),
   ]);
   const temp = document.createElement('canvas');
@@ -82,12 +84,13 @@ export async function createEngine(
   interior(b);
   levels(b);
   sculpture(b);
-  piazza(b, map.buildings);
+  piazza(b, map.buildings, castRosa(rosa, forms));
   effigies(b, forms);
   sacristies(b);
   medeghino(b);
   b.flush();
   progress(3);
+  const facadeClock = factoryClock(scene);
   const dial = sundial(scene, plaque);
   let revision = 0;
   const invalidate = () => {
@@ -283,6 +286,7 @@ export async function createEngine(
   function draw(day: string, time: number, weather: number, exposure = 0, limit = 150) {
     const inside = sun.illuminate(camera.position, day, time, weather);
     dial(sunRay.value, flux.value);
+    facadeClock(time);
     renderer.toneMappingExposure = (inside ? 1.13 : 0.905) * 2 ** exposure;
     plazaMirror(reflected && !inside && camera.position.y > -0.8 && (weather === 4 || weather === 5));
     naveMirror(reflected && inside && camera.position.y > 0.05 && camera.position.y < 25);

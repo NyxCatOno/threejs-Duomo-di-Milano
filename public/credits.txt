@@ -408,3 +408,13 @@ https://creativecommons.org/licenses/by-sa/2.5/it/deed.en
 
 Milan interface adapted from the local Atlantis project.
 Copyright (c) 2026 NyxCatOno. See /visitors/LICENSE.txt for MITNC-1.0 terms.
+
+rosa-frieze.webp and rosa-frieze.bin — rectified, recoloured and displaced
+detail studies of the bronze relief on the Vittorio Emanuele II monument.
+Photographs DSC02631 and DSC02634 by Giovanni Dall'Orto, 15 January 2007.
+https://commons.wikimedia.org/wiki/File:DSC02631_-_Milano_-_Monumento_a_Vittorio_Emanuele_II_in_Piazza_Duomo_-_Foto_Giovanni_Dall%27Orto_15-jan_2007.jpg
+https://commons.wikimedia.org/wiki/File:DSC02634_-_Milano_-_Monumento_a_Vittorio_Emanuele_II_in_Piazza_Duomo_-_Foto_Giovanni_Dall%27Orto_15-jan_2007.jpg
+DSC02631 under CC BY-SA 2.5 Italy. DSC02634 by attribution.
+These two derivative asset files are offered under CC BY-SA 2.5 Italy.
+https://creativecommons.org/licenses/by-sa/2.5/it/
+The depth field is an interpretation, not measured sculpture geometry.

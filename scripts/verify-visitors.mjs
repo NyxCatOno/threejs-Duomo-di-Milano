@@ -77,7 +77,7 @@ try {
     await page.waitForTimeout(550);
     assert.equal(await time(), t);
     await setting('還原此頁預設值');
-    assert.equal((await saved()).people, 6);
+    assert.equal((await saved()).people, 96);
     assert.equal((await saved()).speed, 100);
     await setting('← 探索設定');
     await setting('建築光影與材質');

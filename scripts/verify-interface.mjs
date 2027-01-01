@@ -113,15 +113,15 @@ try {
       await layout(page, dimensions);
       await page.setViewportSize(viewport);
       await page.click('#settings');
-      assert.equal(await page.locator('#quality').inputValue(), '2');
+      assert.equal(await page.locator('#quality').inputValue(), '75');
       assert.equal(await page.locator('[data-adaptive=false]').getAttribute('aria-pressed'), 'true');
       if (!lang) {
         await shot(touch ? 'MobileSettings' : 'Settings');
-        await page.click('[data-people="24"]');
-        assert.equal(await page.locator('#density').inputValue(), '24');
-        await page.click('[data-people="6"]');
+        await page.click('[data-people="100"]');
+        assert.equal(await page.locator('#density').inputValue(), '100');
+        await page.click('[data-people="50"]');
         await page.click('[data-adaptive=true]');
-        assert.equal(await page.locator('#quality').inputValue(), '2');
+        assert.equal(await page.locator('#quality').inputValue(), '75');
         await page.click('[data-adaptive=false]');
         await page.click('#advanced-toggle');
         await page.waitForSelector('#advanced-panel:not([hidden])');

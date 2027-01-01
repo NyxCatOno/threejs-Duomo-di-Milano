@@ -1,3 +1,5 @@
+import { glazing as drawGlazing } from './piazzaAtlas.ts';
+import { sagrato, granite } from './sagrato.ts';
 import { installFigures } from './wallFigures.ts';
 import { asHeight } from './heightmap.ts';
 import { installNiches } from './niches.ts';
@@ -6,6 +8,8 @@ import { inlay, fan } from './inlay.ts';
 import * as T from 'three/webgpu';
 import {
   attribute,
+  instanceIndex,
+  varying,
   positionWorld as p,
   normalWorldGeometry,
   cameraPosition,
@@ -35,6 +39,9 @@ function canvas(size: number, draw: (c: CanvasRenderingContext2D) => void) {
   t.anisotropy = 8;
   return t;
 }
+export const shopLight = uniform(1),
+  streetLight = uniform(1),
+  pavingDetail = uniform(1);
 export const reliefGain = uniform(1);
 export const glassGain = uniform(1);
 export const lanternGain = uniform(1);
@@ -54,6 +61,7 @@ export function filterStoneAndGlass(level: number) {
 }
 export async function materials() {
   const loader = new T.TextureLoader();
+  const bronzeImage = loader.loadAsync('/assets/rosa-frieze.webp');
   const [soffitMap, soffitHeight] = await Promise.all(
     ['webp', 'png'].map((ext) => loader.loadAsync('/assets/soffit.' + ext)),
   );
@@ -471,26 +479,49 @@ export async function materials() {
         .mul(lanternGain),
     );
   const paving = block(0.42);
-  const slab = p.xz.mul(vec2(0.94, 1.6));
-  const seams = slab
-    .add(vec2(slab.y.floor().mul(0.5), 0))
-    .fract()
-    .sub(0.5)
-    .abs();
-  const border = p.xz.div(12).fract().sub(0.5).abs();
-  const mark = border.x.max(border.y);
+  const design = canvas(2048, sagrato),
+    flags = canvas(2048, granite);
+  design.wrapS = design.wrapT = T.ClampToEdgeWrapping;
+  sampled.push(design, flags);
+  const inlayUV = vec2(p.x.div(128).add(0.5), p.z.div(-128).add(1));
+  const slabs = texture(flags, p.xz.div(15.6)).rgb;
+  const graniteGrain = texture(bump, p.xz.mul(1.25)).r;
   const grit = texture(bump, p.xz.mul(0.32)).r;
-  paving.colorNode = texture(stone, p.xz.mul(0.13))
-    .rgb.mul(grit.add(0.35))
-    .mul(vec3(0.37, 0.37, 0.378))
-    .mul(
-      float(1)
-        .sub(smoothstep(0.479, 0.5, seams.x.max(seams.y)))
-        .mul(0.43)
-        .add(0.57),
+  const dust = texture(stone, p.xz.mul(0.29)).r.mul(0.38).add(0.78);
+  const flecks = graniteGrain.mul(0.32).add(0.86);
+  paving.colorNode = texture(design, inlayUV)
+    .rgb.mul(slabs.mul(0.98).add(0.13))
+    .mul(flecks)
+    .mul(dust)
+    .mul(wet.mul(-0.41).add(1));
+  // Distance to the nearest of the ten five-arm candelabra. Evaluate one
+  // falloff even at maximum population, without ten new shadow maps.
+  const nearest = p.z.sub(9).div(24).round().clamp(0, 4).mul(24).add(9);
+  const offsetFromLamp = vec2(p.x.abs().sub(50), p.z.sub(nearest));
+  const pool = offsetFromLamp.dot(offsetFromLamp).div(47).add(1).pow(-1.62);
+  const northArcade = p.x.add(68).abs();
+  const southArcade = p.x.sub(65).abs();
+  const shopPool = northArcade
+    .mul(northArcade)
+    .div(28)
+    .add(1)
+    .reciprocal()
+    .mul(smoothstep(-18, -12, p.z))
+    .add(
+      southArcade
+        .mul(southArcade)
+        .div(28)
+        .add(1)
+        .reciprocal()
+        .mul(smoothstep(76, 82, p.z)),
     )
-    .mul(mix(1, 1.94, float(mark.greaterThan(0.465))))
-    .mul(wet.mul(-0.45).add(1));
+    .mul(smoothstep(154, 162, p.z).oneMinus());
+  const spill = pool.mul(streetLight).mul(0.24).add(shopPool.mul(shopLight).mul(0.161));
+  paving.emissiveNode = texture(design, inlayUV)
+    .rgb.mul(slabs)
+    .mul(vec3(1, 0.621, 0.299))
+    .mul(spill)
+    .mul(night);
   const rainCell = p.xz.mul(2.38);
   const phase = rainCell.floor().dot(vec2(74.44, 96.893)).sin().mul(971.4).fract();
   const life = phase.add(rainClock.mul(1.53)).fract();
@@ -502,7 +533,10 @@ export async function materials() {
     .mul(delta.mul(delta).mul(-318).exp())
     .mul(life.oneMinus())
     .mul(raining);
-  paving.normalNode = bumpMap(grit.add(rings.mul(0.106)), float(0.192));
+  paving.normalNode = bumpMap(
+    grit.mul(0.28).add(graniteGrain.mul(0.094)).add(slabs.r.mul(0.43)).add(rings.mul(0.23)),
+    pavingDetail.mul(0.081),
+  );
   paving.roughnessNode = grit.mul(0.23).add(0.52).sub(wet.mul(0.49));
   const windowMat = new T.MeshStandardNodeMaterial({
     metalness: 0.25,
@@ -533,6 +567,8 @@ export async function materials() {
   diaper.emissiveNode = paleBlue.mul(glassGain).mul(uniformIndoor).mul(night.mul(-0.91).add(1));
   const petal = pbr(0xf1e8cd);
   petal.emissive.set(0x746350);
+  const streetLamp = new T.MeshStandardNodeMaterial({ color: 0xe7dcc6, roughness: 0.39 });
+  streetLamp.emissiveNode = vec3(1, 0.694, 0.369).mul(night.mul(4.1).add(0.18)).mul(streetLight);
   const light = pbr(0xffebc7);
   light.emissive.set(0xffcc80);
   light.emissiveIntensity = 3;
@@ -647,9 +683,85 @@ export async function materials() {
     c.fillText('A   VITTORIO   EMANUELE   II.   I   MILANESI', 512, 52, 957);
   });
   const stucco = new T.MeshStandardNodeMaterial({ roughness: 0.84, side: T.DoubleSide });
-  const stuccoGrain = texture(stone, st.mul(vec2(0.048, 0.029))).rgb;
-  stucco.colorNode = stuccoGrain.mul(vec3(0.994, 0.737, 0.476)).mul(tint.mul(0.095).add(0.967));
-  stucco.normalNode = bumpMap(texture(bump, st.mul(0.56)).r, float(0.089));
+  const wallNoise = texture(bump, st.mul(vec2(0.11, 0.056))).r;
+  const lime = texture(stone, st.mul(0.25)).r.mul(0.093).add(0.93);
+  const rainwash = texture(bump, st.mul(vec2(0.21, 0.017))).r;
+  const limeWash = wallNoise.mul(0.24).add(0.76).mul(rainwash.mul(0.19).add(0.9)).mul(lime);
+  const foot = smoothstep(-1, 4, p.y).mul(0.27).add(0.73);
+  stucco.colorNode = limeWash.mul(vec3(0.824, 0.615, 0.441)).mul(foot);
+  stucco.normalNode = bumpMap(texture(bump, st.mul(0.89)).r, float(0.044));
+  const intonaco = new T.MeshStandardNodeMaterial({ roughness: 0.89 });
+  intonaco.colorNode = limeWash.mul(vec3(0.77, 0.484, 0.382)).mul(foot);
+  intonaco.normalNode = stucco.normalNode;
+  const pietra = new T.MeshStandardNodeMaterial({ roughness: 0.76, side: T.DoubleSide });
+  pietra.colorNode = limeWash
+    .mul(vec3(0.78, 0.692, 0.552))
+    .mul(edge.mul(0.42).add(0.58))
+    .mul(foot);
+  pietra.normalNode = bumpMap(texture(bump, st.mul(0.71)).r.add(edge.mul(0.23)), float(0.056));
+  const shutter = new T.MeshStandardNodeMaterial({ roughness: 0.78 });
+  const louvers = p.y.mul(81).sin().mul(0.21).add(0.76);
+  shutter.colorNode = vec3(0.074, 0.095, 0.078).mul(louvers).mul(limeWash);
+  shutter.normalNode = bumpMap(louvers, float(0.024));
+  function windowFinish(store: boolean) {
+    const atlas = canvas(2048, (c) => drawGlazing(c, store));
+    sampled.push(atlas);
+    const index = varying(instanceIndex.toFloat()).mul(0.618034).fract().mul(16).floor();
+    const origin = vec2(index.mod(4), index.div(4).floor());
+    const surface = texture(atlas, uv().mul(0.975).add(0.0125).add(origin).mul(0.25)).rgb;
+    const mat = new T.MeshStandardNodeMaterial({ roughness: 0.265, metalness: 0.16 });
+    const view = cameraPosition.sub(p).normalize();
+    const grazing = float(1).sub(view.dot(normalWorld).abs()).pow(3);
+    const sky = view.y.negate().add(0.17).clamp(0, 0.6);
+    const reflection = vec3(0.24, 0.33, 0.39).mul(grazing.add(0.074)).mul(sky).mul(night.oneMinus());
+    mat.colorNode = surface.mul(store ? 0.78 : 1.07).add(reflection);
+    const lit = store ? night.mul(1.38).add(0.31) : night.mul(smoothstep(8, 11, index)).mul(2.1);
+    mat.emissiveNode = surface
+      .mul(store ? vec3(1, 0.84, 0.58) : vec3(1, 0.55, 0.23))
+      .mul(lit)
+      .mul(shopLight);
+    return mat;
+  }
+  const sash = windowFinish(false),
+    boutique = windowFinish(true);
+  const procession = await bronzeImage;
+  procession.colorSpace = T.SRGBColorSpace;
+  procession.anisotropy = 12;
+  const rosaFrieze = new T.MeshStandardMaterial({
+    map: procession,
+    roughness: 0.62,
+    metalness: 0.31,
+    bumpMap: procession,
+    bumpScale: 0.079,
+    side: T.DoubleSide,
+  });
+  const verderame = new T.MeshStandardNodeMaterial({
+    roughness: 0.55,
+    metalness: 0.43,
+    side: T.DoubleSide,
+  });
+  const sculptUV = vec2(p.z.add(p.x.mul(0.63)), p.y.add(p.x.mul(0.29)));
+  const patination = texture(stone, sculptUV.mul(0.67))
+    .r.mul(0.71)
+    .add(texture(bump, sculptUV.mul(1.84)).r.mul(0.33));
+  const oxide = smoothstep(0.42, 0.79, patination.add(normalWorld.y.mul(0.125)));
+  const tarnish = texture(bump, sculptUV.mul(vec2(3.2, 0.64))).r;
+  verderame.colorNode = mix(vec3(0.052, 0.048, 0.034), vec3(0.189, 0.323, 0.263), oxide)
+    .mul(tarnish.mul(0.73).add(0.52))
+    .mul(normalWorld.y.mul(0.23).add(0.82));
+  verderame.normalNode = bumpMap(tarnish, float(0.037));
+  const lionStone = new T.MeshStandardNodeMaterial({ roughness: 0.75, side: T.DoubleSide });
+  lionStone.colorNode = vec3(0.682, 0.63, 0.518)
+    .mul(patination.mul(0.44).add(0.645))
+    .mul(normalWorld.y.mul(0.18).add(0.84))
+    .mul(smoothstep(0.88, 4.13, p.y).mul(0.32).add(0.68));
+  lionStone.normalNode = bumpMap(texture(bump, sculptUV.mul(1.48)).r, float(0.041));
+  const granito = new T.MeshStandardNodeMaterial({ roughness: 0.83 });
+  granito.colorNode = vec3(0.462, 0.379, 0.316)
+    .mul(edge.mul(0.48).add(0.52))
+    .mul(texture(bump, st.mul(1.52)).r.mul(0.58).add(0.71))
+    .mul(foot);
+  granito.normalNode = bumpMap(texture(bump, st.mul(1.71)).r.add(edge.mul(0.17)), float(0.059));
   // Mottled gilded copper. The reflected sky and ground turn with the viewer.
   const gilt = new T.MeshStandardNodeMaterial({ metalness: 0.79, side: T.DoubleSide });
   const goldGrain = texture(bump, st.mul(3.63)).r;
@@ -786,10 +898,21 @@ export async function materials() {
     }),
     fan: new T.MeshStandardMaterial({ map: canvas(1024, fan), roughness: 0.59, metalness: 0.18 }),
     district,
+    terracotta: pbr(0xb07454),
+    sash,
+    boutique,
+    intonaco,
+    pietra,
+    shutter,
+    rosso: pbr(0x954c36),
     shop,
     clay,
     iron: pbr(0x273330, 0.51, 0.38),
     stucco,
+    granito,
+    rosaFrieze,
+    verderame,
+    lionStone,
     copper: pbr(0x545747, 0.51, 0.55),
     canopy: new T.MeshStandardMaterial({
       color: 0x87b8c0,
@@ -840,6 +963,7 @@ export async function materials() {
     slate: pbr(0x76695f),
     lead: pbr(0x37352e, 0.55, 0.4),
     lamp: light,
+    streetLamp,
   };
   return palette;
 }

@@ -1,3 +1,5 @@
+import { advanceSun } from './dayCycle.ts';
+import { capacity } from './itinerary.ts';
 import { FramePacing } from './framePacing.ts';
 import './style.css';
 import {
@@ -91,7 +93,9 @@ async function start() {
     people = await visitors(scene);
   const { config } = render;
   if (q.has('mode')) config.mode = Math.round(number('mode', 2, 0, 3));
-  if (q.has('population')) config.people = Math.round(number('population', 0, 0, 24));
+  if (q.has('population') || q.has('density')) config.pedestrians = true;
+  if (q.has('population')) config.people = Math.round(number('population', 0, 0, capacity));
+  if (q.has('density')) config.people = Math.round((capacity * number('density', 50, 0, 100)) / 100);
   if (q.has('pace')) config.speed = Math.round(number('pace', 100, 0, 160));
   const backend = 'isWebGPUBackend' in renderer.backend ? 'WebGPU' : 'WebGL 2';
   let reference = registration.find((s) => s.file === q.get('ref'));
@@ -101,8 +105,15 @@ async function start() {
     /^\d{4}-\d\d-\d\d$/.test(q.get('date') || '') && Number.isFinite(Date.parse(q.get('date')!))
       ? q.get('date')!
       : (reference?.date ?? '2026-09-21');
-  let hour = number('hour', reference?.hour ?? 17.21, 0, 23.999),
-    paused = q.get('hold') !== '0',
+  let hour = number('hour', reference?.hour ?? 9, 0, 23.999),
+    paused = q.has('hold')
+      ? q.get('hold') === '1'
+      : Boolean(
+          reference ||
+          q.has('hour') ||
+          q.has('fixed') ||
+          matchMedia('(prefers-reduced-motion: reduce)').matches,
+        ),
     weather = Math.round(number('weather', 0, 0, 6));
   let panel = '',
     capturing = false,
@@ -143,6 +154,14 @@ async function start() {
       144: ['和平寓意像', 'Allegory of Peace'],
       145: ['武備寓意像', 'Allegory of the Militia'],
       146: ['紀念碑頂飾', 'Monument crest'],
+      147: ['維托里奧・埃馬努埃萊二世騎馬像', 'Equestrian monument'],
+      148: ['石獅與青銅浮雕', 'Lions and bronze frieze'],
+      149: ['北側拱廊', 'Northern porticoes'],
+      150: ['南側拱廊', 'Southern porticoes'],
+      151: ['卡爾米納蒂宮', 'Palazzo Carminati'],
+      152: ['大教堂工坊大樓', 'Veneranda Fabbrica'],
+      153: ['廣場石材嵌飾', 'Portaluppi’s paving'],
+      154: ['艾曼紐二世迴廊入口', 'Galleria entrance'],
     };
     const title = labels[index]?.[lang] || region(views[index].group);
     return title === views[index].name ? 'Milano · Italia' : title;
@@ -344,7 +363,7 @@ async function start() {
   function apply() {
     render.apply();
     for (const k of Object.keys(movement) as (keyof typeof movement)[]) nav.motion[k] = config[k];
-    people.count(config.people);
+    people.count(config.pedestrians ? config.people : 0);
     engine.invalidate();
     el('stats').hidden = !config.stats;
   }
@@ -633,6 +652,16 @@ async function start() {
         sync();
       });
       dial.id = 'dial';
+      const cycles = [150, 300, 600, 1200, 86400];
+      select(
+        t('日夜循環', 'Day cycle', 'Ciclo giorno e notte'),
+        ['2.5 min', '5 min', '10 min', '20 min', '24 h'],
+        cycles.indexOf(config.cycle),
+        (i) => {
+          config.cycle = cycles[i];
+          apply();
+        },
+      );
       select(
         t('天氣', 'Weather', 'Meteo'),
         [
@@ -656,6 +685,7 @@ async function start() {
       const choose = (mode: number) => {
         if (config.mode === mode) return;
         config.mode = mode;
+        if (mode === 3) config.auto = false;
         config.scale = 0;
         config.shadow = 0;
         config.detail = 0;
@@ -671,9 +701,10 @@ async function start() {
         append('small', description, tab);
         tab.dataset.adaptive = String(adaptive);
         tab.setAttribute('aria-pressed', String(fixed !== adaptive));
-        tab.toggleAttribute('disabled', adaptive && config.mode === 3);
+
         tab.onclick = () => {
-          if (config.auto === adaptive) return;
+          if (config.auto === adaptive && config.mode !== 3) return;
+          if (adaptive && config.mode === 3) config.mode = 2;
           config.auto = adaptive;
           apply();
           refresh();
@@ -681,54 +712,63 @@ async function start() {
       }
       scaleMode(
         false,
-        t('固定畫質', 'Fixed', 'Fissa'),
+        t('電影級', 'Cinematic', 'Cinema'),
         t('維持解析度', 'Keep resolution', 'Risoluzione fissa'),
       );
       scaleMode(
         true,
         t('效能', 'Performance', 'Prestazioni'),
-        config.mode === 3
-          ? t('電影級鎖定畫質', 'Locked in Film', 'Bloccata in Cinema')
-          : t('動態解析度', 'Adaptive scale', 'Scala dinamica'),
+        t('動態解析度 · 60 FPS', 'Adaptive · 60 FPS', 'Adattiva · 60 FPS'),
       );
       const presets = append('div', '');
       presets.className = 'presets';
       target = append('section', '', presets);
       const peopleLabel = t('廣場行人', 'Visitors', 'Visitatori');
-      const visitorsControl = range(peopleLabel, config.people, 0, 24, 1, (value) => {
-        config.people = value;
-        for (const btn of crowds.querySelectorAll('button'))
-          btn.setAttribute('aria-pressed', String(Number(btn.dataset.people) === value));
-        apply();
-      });
+      const visitorsControl = range(
+        peopleLabel,
+        Math.round((config.people * 100) / capacity),
+        0,
+        100,
+        1,
+        (value) => {
+          config.people = Math.round((value * capacity) / 100);
+          config.pedestrians = true;
+          for (const btn of crowds.querySelectorAll('button'))
+            btn.setAttribute('aria-pressed', String(Number(btn.dataset.people) === value));
+          apply();
+        },
+        (v) => v + '% · ' + Math.round((v * capacity) / 100),
+      );
       visitorsControl.id = 'density';
       const crowds = append('div', '');
       crowds.className = 'choices';
-      [t('無人', 'Empty', 'Nessuno'), t('少量', 'Few', 'Pochi'), t('滿額', 'Full', 'Tutti')].forEach(
-        (name, i) => {
-          const count = [0, 6, 24][i];
-          const btn = append('button', name, crowds);
-          btn.dataset.people = String(count);
-          btn.setAttribute('aria-pressed', String(count === config.people));
-          btn.onclick = () => {
-            visitorsControl.value = String(count);
-            visitorsControl.dispatchEvent(new Event('input'));
-          };
-        },
-      );
+      [t('無人', 'Empty', 'Nessuno'), '50%', t('滿額', 'Full', 'Tutti')].forEach((name, i) => {
+        const count = [0, 50, 100][i];
+        const btn = append('button', name, crowds);
+        btn.dataset.people = String(count);
+        btn.setAttribute(
+          'aria-pressed',
+          String(count === Math.round((config.people * 100) / capacity)),
+        );
+        btn.onclick = () => {
+          visitorsControl.value = String(count);
+          visitorsControl.dispatchEvent(new Event('input'));
+        };
+      });
       target = append('section', '', presets);
       const qualityLabel = t('畫質預設', 'Quality preset', 'Qualità');
+      const levels = [0, 4, 1, 2, 3];
       const choice = range(
         qualityLabel,
-        config.mode,
+        levels.indexOf(config.mode) * 25,
         0,
-        3,
-        1,
+        100,
+        25,
         () => {},
-        (v) => profiles[v],
+        (v) => profiles[levels[v / 25]] + ' · ' + v + '%',
       );
       choice.id = 'quality';
-      choice.onchange = () => choose(+choice.value);
+      choice.onchange = () => choose(levels[+choice.value / 25]);
       const choices = append('div', '');
       choices.className = 'choices';
       [0, 1, 2, 3].forEach((i) => {
@@ -773,6 +813,8 @@ async function start() {
           shadow: 0,
           detail: 0,
           stats: false,
+          cycle: 300,
+          extended: true,
           auto: !q.has('fixed'),
         });
         apply();
@@ -825,11 +867,11 @@ async function start() {
         },
         (v) => v + '%',
       );
-      const shadows = [1024, 2048, 3072, 4096];
+      const shadows = [0, 1024, 1536, 2048, 3072, 4096];
       select(
         t('陰影', 'Shadows', 'Ombre'),
-        shadows.map(String),
-        shadows.indexOf(config.shadow || budget.shadow),
+        shadows.map((n) => (n ? String(n) : t('自動', 'Auto', 'Auto'))),
+        shadows.indexOf(config.shadow),
         (i) => {
           config.shadow = shadows[i];
           apply();
@@ -857,6 +899,10 @@ async function start() {
       );
       target = append('section', '', advancedPanel);
       append('h3', t('視角與動態', 'View & movement', 'Vista e movimento'));
+      check(t('顯示幀時間及超時', 'Show frame times', 'Tempi dei fotogrammi'), config.extended, (v) => {
+        config.extended = v;
+        apply();
+      });
       range(
         t('步行速度', 'Walking speed', 'Velocità a piedi'),
         config.walking,
@@ -928,7 +974,23 @@ async function start() {
       );
       action(t('← 探索設定', '← Settings', '← Impostazioni'), () => open('settings'));
       if (plaza) {
-        range(t('廣場行人', 'Visitors', 'Visitatori'), config.people, 0, 24, 1, (v) => {
+        check(t('顯示行人', 'Show visitors', 'Mostra passanti'), config.pedestrians, (v) => {
+          config.pedestrians = v;
+          apply();
+        });
+        range(
+          t('人物精細距離', 'Portrait detail', 'Dettaglio volti'),
+          config.portraits,
+          8,
+          60,
+          2,
+          (v) => {
+            config.portraits = v;
+            apply();
+          },
+          (v) => v + ' m',
+        );
+        range(t('廣場行人', 'Visitors', 'Visitatori'), config.people, 0, capacity, 1, (v) => {
           config.people = v;
           apply();
         });
@@ -974,6 +1036,9 @@ async function start() {
           ['lantern', t('柱廊補光', 'Pier lighting', 'Luce dei pilastri')],
           ['occlusion', t('接觸陰影', 'Contact shading', 'Ombre di contatto')],
           ['glow', t('高光暈染', 'Highlight bloom', 'Alone luminoso')],
+          ['street', t('廣場路燈', 'Street lamps', 'Lampioni')],
+          ['shop', t('櫥窗與室內燈光', 'Window lighting', 'Luci delle vetrine')],
+          ['granite', t('廣場石材凹凸', 'Paving relief', 'Rilievo della piazza')],
         ] as const;
         adjustments.forEach(([key, label]) =>
           range(
@@ -1338,7 +1403,7 @@ async function start() {
           note(paused ? 'Ⅱ' : '▷');
           break;
         case 'KeyL':
-          hour = [6, 8, 12, 16, 18.6, 19.4, 22].find((v) => v > hour + 0.1) ?? 6;
+          hour = [5.95, 9, 12, 17.4, 20, 23.99].find((v) => v > hour + 0.01) ?? 5.95;
           clock();
           open('');
           sync();
@@ -1350,7 +1415,7 @@ async function start() {
           photo();
           break;
         case 'KeyM':
-          config.mode = (config.mode + 1) % 4;
+          config.mode = [4, 2, 3, 0, 1][config.mode];
           config.detail = 0;
           config.shadow = 0;
           config.scale = 0;
@@ -1430,7 +1495,13 @@ async function start() {
   const diagnose = q.has('qa');
   const pacing = new FramePacing();
   const stats = el('stats');
-  document.addEventListener('visibilitychange', () => pacing.reset());
+  let measured = 0;
+  document.addEventListener('visibilitychange', () => {
+    last = performance.now();
+    lastStats = last;
+    measured = 0;
+    pacing.reset();
+  });
   const tick = (now: number) => {
     const elapsed = (now - last) * 0.001;
     last = now;
@@ -1438,7 +1509,8 @@ async function start() {
       // The first rAF timestamp can precede the end of compileAsync.
       // A negative physics step reverses damping and can poison velocity.
       const dt = Math.max(0, Math.min(0.076, elapsed));
-      if (!paused) hour = (hour + dt * 0.045) % 24;
+      if (!paused && !document.hidden)
+        hour = advanceSun(date, hour, Math.max(0, elapsed), config.cycle);
       const minute = Math.floor(hour * 60 + 0.0001);
       if (minute !== lastMinute) {
         lastMinute = minute;
@@ -1491,38 +1563,45 @@ async function start() {
         config.speed / 100,
         config.look,
         weather === 4 || weather === 5,
+        config.portraits,
       );
-      if (diagnose) canvas.dataset.pedestrians = people.seconds.toFixed(4);
+      if (diagnose) {
+        canvas.dataset.pedestrians = people.seconds.toFixed(4);
+        canvas.dataset.population = String(config.pedestrians ? config.people : 0);
+      }
       const active = dirty() || walkers;
       if (active) {
         draw();
         render.frame(elapsed, now);
+        measured++;
       }
       if (active && config.stats && !document.hidden) pacing.sample(now);
       else pacing.reset();
-      const updateStats = now - lastStats > 400;
-      if (updateStats) lastStats = now;
-      if (updateStats) {
-        const summary = [
-          backend,
-          canvas.width + ' × ' + canvas.height,
-          active
-            ? Math.round(1000 / render.average) + ' fps · ' + render.average.toFixed(1) + ' ms'
-            : t('靜止省電', 'Idle', 'In pausa'),
-        ].join('   ·   ');
+      if (now - lastStats >= 600) {
+        const rate = Math.round((measured * 1000) / (now - lastStats));
+        measured = 0;
+        lastStats = now;
+        const summary =
+          (config.extended ? backend + ' · ' : '') +
+          rate +
+          ' FPS · ' +
+          canvas.width +
+          ' × ' +
+          canvas.height;
         const { frames, worst, late } = pacing.read();
-        const extra = frames
-          ? '\n' +
-            t('最慢', 'Slowest', 'Più lento') +
-            ' ' +
-            worst.toFixed(1) +
-            ' ms · ' +
-            t('超時', 'Late', 'In ritardo') +
-            ' ' +
-            late +
-            '/' +
-            frames
-          : '';
+        const extra =
+          frames && config.extended
+            ? '\n' +
+              t('最慢', 'Slowest', 'Più lento') +
+              ' ' +
+              worst.toFixed(1) +
+              ' ms · ' +
+              t('超時', 'Late', 'In ritardo') +
+              ' ' +
+              late +
+              '/' +
+              frames
+            : '';
         if (stats.textContent !== summary + extra) stats.textContent = summary + extra;
       }
       if (!el('load').hidden) {
@@ -1534,8 +1613,11 @@ async function start() {
     requestAnimationFrame(tick);
   };
   progress(6);
+  people.advance(camera, 0, 0, config.look, weather === 4 || weather === 5, config.portraits);
   await renderer.compileAsync(scene, camera);
-  tick(performance.now());
+  last = performance.now();
+  lastStats = last;
+  tick(last);
 }
 start().catch((e) => {
   console.error(e);

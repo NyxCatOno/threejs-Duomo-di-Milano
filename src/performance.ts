@@ -1,14 +1,27 @@
-import { filterStoneAndGlass, reliefGain, glassGain, lanternGain } from './materials.ts';
+import { capacity } from './itinerary.ts';
+import {
+  streetLight,
+  shopLight,
+  pavingDetail,
+  filterStoneAndGlass,
+  reliefGain,
+  glassGain,
+  lanternGain,
+} from './materials.ts';
 import type { createEngine } from './engine.ts';
 
-export const profiles = ['Performance', 'High', 'Ultra', 'Cinematic'];
+export const profiles = ['Performance', 'High', 'Ultra', 'Cinematic', 'Balanced'];
 export const preset = [
   { height: 1140, shadow: 1024, detail: 49, scale: 95 },
   { height: 1080, shadow: 2048, detail: 95, scale: 100 },
   { height: 1440, shadow: 3072, detail: 165, scale: 100 },
   { height: 2160, shadow: 4096, detail: 400, scale: 100 },
+  { height: 1080, shadow: 1536, detail: 72, scale: 100 },
 ];
 export const accents = {
+  street: 100,
+  shop: 100,
+  granite: 100,
   relief: 100,
   glass: 100,
   lantern: 100,
@@ -19,7 +32,13 @@ export const accents = {
   filter: 8,
 };
 export const movement = { walking: 100, flight: 100, sensitivity: 100, sway: 100 };
-export const visitorsDefault = { people: 6, speed: 100, look: true };
+export const visitorsDefault = {
+  people: capacity / 2,
+  speed: 100,
+  look: true,
+  pedestrians: true,
+  portraits: 24,
+};
 export function quality(e: Awaited<ReturnType<typeof createEngine>>) {
   let config = {
     mode: innerWidth < 740 ? 0 : 2,
@@ -31,12 +50,14 @@ export function quality(e: Awaited<ReturnType<typeof createEngine>>) {
     ...movement,
     auto: true,
     stats: false,
+    cycle: 300,
+    extended: true,
   };
   try {
     const saved = JSON.parse(localStorage.getItem('milano.render') || '{}');
     if (
-      [0, 1, 2, 3].includes(saved.mode) &&
-      [0, 1024, 2048, 3072, 4096].includes(saved.shadow) &&
+      [0, 1, 2, 3, 4].includes(saved.mode) &&
+      [0, 1024, 1536, 2048, 3072, 4096].includes(saved.shadow) &&
       saved.scale >= 0 &&
       saved.scale <= 150 &&
       saved.detail >= 0 &&
@@ -52,12 +73,19 @@ export function quality(e: Awaited<ReturnType<typeof createEngine>>) {
         scale: Number(saved.scale),
         auto: saved.auto !== false,
         stats: saved.stats === true,
-        people: numeric('people', 6, 24),
+        people: numeric('people', visitorsDefault.people, capacity),
+        pedestrians: saved.pedestrians !== false,
+        portraits: Math.max(8, numeric('portraits', 24, 60)),
+        cycle: [150, 300, 600, 1200, 86400].includes(saved.cycle) ? saved.cycle : 300,
+        extended: saved.extended !== false,
         speed: numeric('speed', 100, 160),
         look: saved.look !== false,
         mirror: saved.mirror !== false,
         glass: numeric('glass', 100, 180),
         lantern: numeric('lantern', 100, 180),
+        street: numeric('street', 100, 180),
+        shop: numeric('shop', 100, 180),
+        granite: numeric('granite', 100, 180),
         relief: numeric('relief', 100, 180),
         occlusion: numeric('occlusion', 100, 180),
         glow: numeric('glow', 100, 180),
@@ -110,6 +138,9 @@ export function quality(e: Awaited<ReturnType<typeof createEngine>>) {
     }
     filterStoneAndGlass(config.filter);
     e.sun.setHaze(config.haze / 100);
+    streetLight.value = config.street / 100;
+    shopLight.value = config.shop / 100;
+    pavingDetail.value = config.granite / 100;
     reliefGain.value = config.relief / 100;
     glassGain.value = config.glass / 100;
     lanternGain.value = config.lantern / 100;

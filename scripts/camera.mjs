@@ -44,7 +44,7 @@ try {
   }
   await page.click('#close');
   await page.click('#sky');
-  const sel = page.locator('select');
+  const sel = page.locator('select').last();
   for (const i of [4, 6, 3, 5, 2, 1, 0]) {
     await sel.selectOption({ index: i });
     await page.waitForTimeout(180);
@@ -53,8 +53,10 @@ try {
   await page.click('#settings');
   for (const i of [0, 1, 2, 3]) {
     await page.locator('[data-quality="' + i + '"]').click();
-    assert.equal(await page.locator('#quality').inputValue(), String(i));
-    assert.equal(await page.locator('[data-adaptive="true"]').isDisabled(), i === 3);
+    assert.equal(await page.locator('#quality').inputValue(), String([0, 50, 75, 100][i]));
+    assert.equal(await page.locator('[data-adaptive="true"]').isDisabled(), false);
+    if (i === 3)
+      assert.equal(await page.locator('[data-adaptive="false"]').getAttribute('aria-pressed'), 'true');
     await page.waitForTimeout(580);
   }
   await page.locator('select').first().selectOption({ index: 1 });

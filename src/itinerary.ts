@@ -1,4 +1,5 @@
-// Four visitors can use each circuit. All distances are in metres.
+// Four visitors per circuit and lane. Keep the original first 24 portrait locations.
+export const capacity = 192; // All distances are in metres.
 // The circuits avoid the steps (z <= 8.4), lamps and Vittorio Emanuele monument.
 const circuits = [
   // centre X, Z, straight half-length, turn radius, bearing, initial offset
@@ -9,6 +10,14 @@ const circuits = [
   [-7, 56, 23, 5.6, 0.048, -11],
   [1, 73, 27.5, 6, -0.029, -24],
 ];
+const promenade = [
+  [-41, 48, 31, 4.1, -1.565, 13],
+  [41, 49, 31, 4.1, 1.565, -17],
+  [-25, 103, 14, 4.2, 1.56, 8],
+  [25, 103, 14, 4.2, -1.56, 2],
+  [-1, 133, 39, 5.7, -0.037, 13],
+  [0, 152, 38, 5.7, 0.024, -25],
+];
 const { PI, sin, cos } = Math;
 const wrap = (n: number, period: number) => ((n % period) + period) % period;
 const ramp = (t: number) => {
@@ -17,9 +26,12 @@ const ramp = (t: number) => {
 };
 
 export function route(id: number, seconds: number) {
-  const [cx, cz, straight, radius, bearing, offset] = circuits[id % circuits.length];
+  const lane = Math.floor(id / 24);
+  const lines = lane % 2 ? promenade : circuits;
+  const [cx, cz, straight, r, bearing, offset] = lines[id % circuits.length];
+  const radius = r - [0, 0.96, 1.92, 2.88][lane >> 1];
   const length = 2 * straight + PI * radius;
-  const into = id % 3 === 1 ? -1 : 1;
+  const into = (id % 3 === 1 ? -1 : 1) * (lane & 2 ? -1 : 1);
   const circuit = id % circuits.length;
   const period = 17 + circuit * 1.63;
   const pause = 3.3 + (circuit % 4) * 0.66;
@@ -43,7 +55,8 @@ export function route(id: number, seconds: number) {
   const x = wrap(elapsed, period);
   const stride = Math.max(0, Math.min(1, x / 0.8, (walk - x) / 0.8));
   const observe = ramp((x - walk + 0.5) / 1.21) * ramp((period - x) / 0.92);
-  const start = straight + offset + (Math.floor(id / circuits.length) * length) / 2;
+  const start =
+    straight + offset + (Math.floor((id % 24) / circuits.length) * length) / 2 + lane * 5.77;
   const s = wrap(start + distance * into, length * 2);
   const k = s > length ? -1 : 1;
   const u = s % length;

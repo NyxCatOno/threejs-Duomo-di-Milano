@@ -16,6 +16,7 @@ export type Paint =
   | 'wood'
   | 'dark'
   | 'lamp'
+  | 'streetLamp'
   | 'paving'
   | 'glass'
   | 'red'
@@ -60,12 +61,23 @@ export type Paint =
   | 'inlay'
   | 'fan'
   | 'district'
+  | 'sash'
+  | 'boutique'
+  | 'intonaco'
+  | 'pietra'
+  | 'shutter'
+  | 'rosso'
+  | 'terracotta'
   | 'clay'
   | 'shop'
   | 'iron'
   | 'canopy'
   | 'crest'
   | 'copper'
+  | 'verderame'
+  | 'rosaFrieze'
+  | 'lionStone'
+  | 'granito'
   | 'stucco'
   | 'effigy'
   | 'figure';
@@ -122,7 +134,11 @@ export class Yard {
     tint = 1,
   ) {
     const matrix = new T.Matrix4().compose(vec(pos), rot, vec(scale)).premultiply(this.frame);
-    const key = [this.zone, this.detail, geo.uuid, m].join('/');
+    // A shared bounding box for both civic elevations spans the entire nave.
+    // Split at the west apron so the native frustum test can reject the
+    // piazza as a unit, independently in the main, reflection and shadow passes.
+    const part = this.zone === 'city' && matrix.elements[14] > 4 ? 'piazza-' + geo.uuid : geo.uuid;
+    const key = [this.zone, this.detail, part, m].join('/');
     let b = this.batches.get(key);
     if (!b) {
       b = { geo, paint: m, matrices: [], colors: [] };
@@ -267,9 +283,16 @@ export class Yard {
       mesh.name = key;
       mesh.userData.zone = key.split('/')[0];
       mesh.userData.detail = +key.split('/')[1];
-      mesh.castShadow = !['lamp', 'glass', 'diaper', 'floor', 'paving', 'canopy', 'text'].includes(
-        paint,
-      );
+      mesh.castShadow = ![
+        'lamp',
+        'streetLamp',
+        'glass',
+        'diaper',
+        'floor',
+        'paving',
+        'canopy',
+        'text',
+      ].includes(paint);
       mesh.receiveShadow = paint !== 'lamp';
       mesh.computeBoundingSphere();
       this.scene.add(mesh);

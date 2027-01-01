@@ -13,11 +13,11 @@
 
 Start in Piazza del Duomo, [walk through the bronze doors](https://milano.luckyfish.app/?view=7&walk=1&lang=1) and look up at the figures carved around the columns. From the nave, follow the side aisles to the stained glass or jump to the roof for a view between the spires.
 
-The cathedral and its surroundings form one continuous Three.js scene. Choose from **147 viewpoints**, look up a spire by number, change the light and weather, or frame a 4K or 8K still. The viewer runs in the browser with WebGPU and a WebGL 2 fallback.
+The cathedral and its surroundings form one continuous Three.js scene. Choose from **155 viewpoints**, look up a spire by number, change the light and weather, or frame a 4K or 8K still. The viewer runs in the browser with WebGPU and a WebGL 2 fallback.
 
 ## A closer look
 
-Each image opens its viewpoint in the live scene. All seven images on this page are renders from the project.
+Each image opens its viewpoint in the live scene. All eleven images on this page are renders from the project.
 
 <table>
   <tr>
@@ -50,6 +50,26 @@ Each image opens its viewpoint in the live scene. All seven images on this page 
       <br><strong>143 · Monumento al Medeghino</strong><br>South transept
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://milano.luckyfish.app/?view=148&amp;hour=14.4&amp;hold=1&amp;density=100&amp;lang=1"><img src="docs/images/rosa.webp" alt="The equestrian monument and bronze frieze"></a>
+      <br><strong>148 · Vittorio Emanuele II</strong><br>The equestrian monument and bronze frieze
+    </td>
+    <td width="50%" align="center">
+      <a href="https://milano.luckyfish.app/?view=150&amp;hour=14.4&amp;hold=1&amp;density=100&amp;lang=1"><img src="docs/images/portici.webp" alt="Arcades facing Piazza del Duomo"></a>
+      <br><strong>150 · Portici settentrionali</strong><br>Arcades facing Piazza del Duomo
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://milano.luckyfish.app/?view=153&amp;hour=14.4&amp;hold=1&amp;density=100&amp;lang=1"><img src="docs/images/fabbrica.webp" alt="Corinthian order and clock"></a>
+      <br><strong>153 · Veneranda Fabbrica</strong><br>Corinthian order and clock
+    </td>
+    <td width="50%" align="center">
+      <a href="https://milano.luckyfish.app/?view=154&amp;hour=14.4&amp;hold=1&amp;density=100&amp;lang=1"><img src="docs/images/sagrato.webp" alt="Patterned stone paving from above"></a>
+      <br><strong>154 · Sagrato di Portaluppi</strong><br>Patterned stone paving from above
+    </td>
+  </tr>
 </table>
 
 ## Controls
@@ -70,6 +90,13 @@ Each image opens its viewpoint in the live scene. All seven images on this page 
 | Save a PNG at the selected resolution | C |
 
 On a touchscreen, drag to look around, use the left thumbstick to move and pinch to zoom. Open **?** for camera tools, sharing and project links. Settings include language, resolution, shadows, reflections, walking speed and visitor density.
+
+### People, time and rendering
+
+- Use the population slider for 0–100% of the 192 available walkers. The default is 50%. Piazza activity also lets you set an exact count, freeze movement and choose the distance at which detailed faces appear.
+- Solar time starts at 09:00. The default five-minute cycle gives daylight and night 150 seconds each, using sunrise and sunset for the selected date in Milan. Choose a different duration in the sky panel. Reduced motion and fixed reference views start paused.
+- In Settings, fixed resolution keeps the selected scale. Performance mode can adjust resolution as you walk. Frame statistics count rendered frames every 600 ms. The optional second line reports the slowest frame and the number over 16.67 ms in the recent sample. A target of 60 FPS does not guarantee consistent frame pacing.
+- For a repeatable shot, add `?view=148&hour=14.4&hold=1&density=100&pace=0&mode=2&fixed=1`. The legacy `population` parameter takes an absolute count. If both parameters are supplied, `density` wins.
 
 ## Run locally
 
@@ -97,11 +124,14 @@ Browser checks use a local Chrome installation and the development server on por
 
 The live site serves `dist/` through [Cloudflare Workers static assets](wrangler.jsonc). The custom domain belongs to this deployment. Change the Worker name and domain before deploying a fork.
 
+The street meshes are generated with `node scripts/piazza-crowd.mjs` and `node scripts/rosa.mjs`. To rebuild the frieze, put the credited DSC02631 and DSC02634 photographs in a local directory as `1701516.jpg` and `1701539.jpg`. Run `node scripts/rosa-relief.mjs path/to/directory`. Keep original photographs outside the public assets.
+
 ## Sources and scope
 
 This is an independent, photo-referenced architectural study. The model uses metres. Unseen surfaces, individual sculptures, portions of the stained glass, underground rooms and surrounding façades remain approximate. The lighting is simulated. The reconstruction is unsuitable for surveying, conservation decisions or on-site navigation.
 
 - [Photograph catalogue](references/sources.json) and [asset credits](public/credits.txt) identify authors, source pages, adaptations and licence terms.
+- The pavement study follows [the stone supplier’s photographs of the Portaluppi design](https://www.lasamarmo.it/it/progetto/detail/sagrato-portaluppi-piazza-del-duomo/). The clock and columns draw on the [regional architectural inventory](https://lombardiabeniculturali.it/architetture/schede/LMD80-00240/). The equestrian figures are original mesh studies of [Ercole Rosa’s monument](https://commons.wikimedia.org/wiki/Category:Monument_to_Victor_Emmanuel_II_(Milan)). Frieze colour and relief files have their own attribution and licence in [credits](public/credits.txt).
 - Street and building data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 - The visitor system and interface draw on [Atlantis](https://github.com/NyxCatOno/Atlantis). See the [applicable licence](public/visitors/LICENSE.txt) and [third-party notices](public/licenses.txt).
 
@@ -109,6 +139,8 @@ This is an independent, photo-referenced architectural study. The model uses met
 
 [從米蘭大教堂廣場開始](https://milano.luckyfish.app/?lang=0) · [步行入堂](https://milano.luckyfish.app/?view=7&walk=1&lang=0) · [屋頂露台](https://milano.luckyfish.app/?view=4&lang=0) · [作者網站](https://www.luckyfish.app/)
 
-拖曳環顧，使用 WASD 或手機搖桿移動。按 G 開始導覽，Esc 停止，F 切換步行與飛行。點左下角景名可搜尋 147 個觀景點及尖塔編號。右上方可調整日照、天氣、畫質與行人數量，按 H 隱藏介面，按 C 拍攝。
+拖曳環顧，使用 WASD 或手機搖桿移動。按 G 開始導覽，Esc 停止，F 切換步行與飛行。點左下角景名可搜尋 155 個觀景點及尖塔編號。右上方可調整日照、天氣、畫質與行人數量，按 H 隱藏介面，按 C 拍攝。
 
 這是依公開照片建立的建築研究模型。缺少多角度資料的造像、窗格、地下室和周邊立面仍有推估。上方每張圖都可以直接進入對應的 3D 視角。
+
+廣場行人預設 96 人，上限 192 人。日夜預設各 150 秒，按 P 暫停或繼續，按 L 切換時段。觀景點 148 至 155 可檢視騎馬像、浮雕、南北拱廊、周邊建築和鋪面。

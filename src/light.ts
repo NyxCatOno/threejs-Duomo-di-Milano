@@ -103,7 +103,8 @@ export async function lights(scene: T.Scene) {
     lastTime = NaN,
     lastWeather = -1,
     lastInterior = false,
-    lastBuried = false;
+    lastBuried = false,
+    shadowCentre = -70;
   function illuminate(p: T.Vector3, day: string, hour: number, weather: number) {
     const { x, y, z } = p;
     const inside =
@@ -119,6 +120,14 @@ export async function lights(scene: T.Scene) {
       (under(x, -z) && y < 0);
     const buried = under(x, -z) && y < -0.32;
     sky.position.copy(p);
+    // A single 218 m shadow frustum cannot cover both the apse and the
+    // far end of the piazza. Hysteresis keeps it fixed across the steps.
+    const centre = z > 32 ? 80 : z < 10 ? -70 : shadowCentre;
+    if (centre !== shadowCentre) {
+      shadowCentre = centre;
+      shadow.needsUpdate = true;
+      lastTime = NaN;
+    }
     if (
       day === lastDay &&
       hour === lastTime &&
@@ -147,7 +156,7 @@ export async function lights(scene: T.Scene) {
     coverage.value = cloud;
     veil.value = cloud * cloud * 0.64 + 0.038;
     sky.cloudDensity.value = 0;
-    sun.target.position.set(0, 26, -70);
+    sun.target.position.set(0, 26, shadowCentre);
     sun.position.copy(sun.target.position).addScaledVector(beam, 228);
     sun.color.set(0xfff5e6).lerp(new T.Color(0xffa05d), gold ** 2);
     sun.intensity = t * clear * (3.17 - gold * 0.49);

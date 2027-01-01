@@ -2,7 +2,8 @@ import * as T from 'three/webgpu';
 import { attribute, float, mix, smoothstep, texture, uv, vec2, vec3 } from 'three/tsl';
 import { piazzaShadow } from './piazzaShadow.ts';
 import { route, stepAt } from './itinerary.ts';
-import { loadForms, visitorBody } from './visitorMesh.ts';
+import { streetWardrobe } from './streetCrowd.ts';
+import { articulate, loadForms, visitorBody } from './visitorMesh.ts';
 
 const { sin, cos, PI } = Math;
 export function pose(
@@ -98,8 +99,9 @@ function footShadow() {
 }
 
 export default async function visitors(scene: T.Scene) {
-  const [forms, atlas] = await Promise.all([
+  const [forms, wardrobe, atlas] = await Promise.all([
     loadForms(),
+    streetWardrobe(),
     new T.TextureLoader().loadAsync('/visitors/complexions.webp'),
   ]);
   atlas.colorSpace = T.SRGBColorSpace;
@@ -138,28 +140,45 @@ export default async function visitors(scene: T.Scene) {
   material.roughnessNode = response.w;
   const contact = footShadow();
   const patch = new T.PlaneGeometry(0.88, 1.27).rotateX(-PI / 2);
-  const crowd = new T.Group();
+  const distant = new T.MeshStandardMaterial({
+    vertexColors: true,
+    roughness: 0.77,
+    side: T.DoubleSide,
+  });
+  const portraits = new Map<number, T.BufferGeometry>();
+  class Crowd extends T.Group {
+    override updateMatrixWorld(force?: boolean) {
+      if (this.visible) super.updateMatrixWorld(force);
+    }
+  }
+  const crowd = new Crowd();
+  const entrance = new T.Box3(new T.Vector3(-3.5, -1, -2), new T.Vector3(3.5, 9, 2));
   scene.add(crowd);
   const people: T.SkinnedMesh[] = [];
-  const projections: ReturnType<typeof piazzaShadow>[] = [];
+  const projections: (ReturnType<typeof piazzaShadow> | undefined)[] = [];
+  let total = 0;
+  const variant = (id: number) => (id + Math.floor(id / 48) * 17) % 48;
   const volume = new T.Frustum();
   const test = new T.Sphere(new T.Vector3(), 1.35);
   const projection = new T.Matrix4();
   let time = 0;
   let previous = false;
-  function count(total: number) {
+  function count(next: number) {
+    total = next;
     while (people.length < total) {
       const id = people.length;
-      const person = visitorBody(id, forms[id % forms.length], material);
+      const person = articulate(id, wardrobe[variant(id)], distant);
+
+      person.visible = false;
       const shadow = new T.Mesh(patch, contact);
       shadow.position.y = 0.02;
       person.add(shadow);
-      projections.push(piazzaShadow(person));
+
       people.push(person);
       crowd.add(person);
     }
     people.forEach((person, id) => {
-      person.visible = id < total;
+      if (id >= total) person.visible = false;
     });
     crowd.visible = total > 0;
   }
@@ -171,8 +190,9 @@ export default async function visitors(scene: T.Scene) {
     speed: number,
     look: boolean,
     wet: boolean,
+    closeRange = 24,
   ) {
-    if (!crowd.visible) {
+    if (total === 0) {
       previous = false;
       return false;
     }
@@ -182,21 +202,59 @@ export default async function visitors(scene: T.Scene) {
       projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
       camera.coordinateSystem,
     );
+    const eye = camera.position;
+    const inNave = eye.z < -2 && eye.z > -126 && Math.abs(eye.x) < 17 && eye.y < 9;
+    if (inNave && !volume.intersectsBox(entrance)) {
+      const changed = crowd.visible;
+      crowd.visible = false;
+      previous = false;
+      return changed;
+    }
+    crowd.visible = true;
     let any = false;
     people.forEach((person, id) => {
-      if (!person.visible) return;
+      if (id >= total) return;
       const path = route(id, time);
       test.center.set(path.x, 0, path.z);
+      // The west door is the only opening onto the square at this height.
+      if (inNave) {
+        const t = eye.z / (eye.z - path.z);
+        if (Math.abs(eye.x * (1 - t) + path.x * t) > 3.2 + 1.35 * t) {
+          person.visible = false;
+          return;
+        }
+      }
       const visible = volume.intersectsSphere(test);
-      if (visible || wet) pose(person, id, time, path, look);
-      person.layers.set(visible || wet ? 0 : 2);
-      person.children.forEach((child) => {
-        child.layers.mask = person.layers.mask;
-      });
-      projections[id](
-        visible && !wet && camera.position.distanceToSquared(test.center) < 80 ** 2,
-        time,
-      );
+      person.visible = visible || (wet && camera.position.z > 0);
+      if (!person.visible) return;
+      const distance = eye.distanceToSquared(test.center);
+      const key = variant(id);
+      const close = distance < (closeRange + (person.material === material ? 3 : 0)) ** 2;
+      if (close && person.material !== material) {
+        let portrait = portraits.get(key);
+        if (!portrait) {
+          portrait = visitorBody(key, forms[key % forms.length], material).geometry;
+          portraits.set(key, portrait);
+        }
+        // Only the eyes move in UV space. Keep a private UV buffer per visitor.
+        if (!person.userData.detail) {
+          const unique = new T.BufferGeometry();
+          unique.setIndex(portrait.index);
+          for (const [name, attr] of Object.entries(portrait.attributes))
+            unique.setAttribute(name, name === 'uv' ? attr.clone() : attr);
+          unique.userData.eyes = portrait.userData.eyes;
+          person.userData.detail = unique;
+        }
+        person.geometry = person.userData.detail;
+        person.material = material;
+      } else if (!close && person.material === material) {
+        person.geometry = wardrobe[key];
+        person.material = distant;
+      }
+      pose(person, id, time, path, look);
+      const casts = visible && !wet && distance < 45 ** 2;
+      if (casts) projections[id] ??= piazzaShadow(person);
+      projections[id]?.(casts, time);
       any ||= visible;
     });
     const moving = (any || previous || wet) && speed > 0;

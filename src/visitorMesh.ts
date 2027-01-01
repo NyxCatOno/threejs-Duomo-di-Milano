@@ -524,7 +524,16 @@ export function visitorBody(id: number, form: Form, material: T.Material) {
   geometry.setAttribute('skinWeight', new T.Float32BufferAttribute(weights, 4));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
-  const mesh = new T.SkinnedMesh(geometry, material);
+  return articulate(id, geometry, material);
+}
+// Do not visit off-camera skeletons on each interior frame.
+class Visitor extends T.SkinnedMesh {
+  override updateMatrixWorld(force?: boolean) {
+    if (this.visible) super.updateMatrixWorld(force);
+  }
+}
+export function articulate(id: number, geometry: T.BufferGeometry, material: T.Material) {
+  const mesh = new Visitor(geometry, material);
   const bones: T.Bone[] = [];
   function bone(parent: number, x: number, y: number, z = 0) {
     const link = new T.Bone();
