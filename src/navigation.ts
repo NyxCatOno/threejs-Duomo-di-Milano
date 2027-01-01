@@ -167,7 +167,7 @@ export function controls(camera: PerspectiveCamera, canvas: HTMLCanvasElement) {
       Math.abs(pos.y - eye - floor(pos.x, -pos.z, pos.y - eye)) < 0.03 &&
       !blocked(pos.x, -pos.z, pos.y - eye);
   }
-  // Preserve the two authored portrait compositions as the original models
+  // Preserve the authored portrait and full-length compositions as the models
   // walk around the square. Manual navigation always takes over immediately.
   function portrait(id: number, seconds: number) {
     const first = route(id, 0);

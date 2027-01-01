@@ -93,7 +93,7 @@ test('All six skinned figures lean, swing opposite legs, look and blink independ
     const person = visitorBody(id, form, new T.MeshStandardMaterial());
     const { skinIndex, skinWeight } = person.geometry.attributes;
     const { bones } = person.skeleton;
-    assert.equal(bones.length, 15);
+    assert.equal(bones.length, 31);
     assert.ok(skinIndex.array.every((i) => i < bones.length));
     for (let i = 0; i < skinWeight.count; i += 1)
       assert.ok(Math.abs(skinWeight.getX(i) + skinWeight.getY(i) - 1) < 1e-5);

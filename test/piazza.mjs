@@ -50,7 +50,7 @@ test('Street portraits keep the skeleton and normalized weights', async () => {
   for (const geo of forms) {
     assert.ok(geo.index.count > 3000 && geo.index.count < 9000);
     assert.ok(Math.max(...geo.index.array) < geo.attributes.position.count);
-    assert.ok(Math.max(...geo.attributes.skinIndex.array) < 15);
+    assert.ok(Math.max(...geo.attributes.skinIndex.array) < 31);
     const w = geo.attributes.skinWeight.array;
     for (let i = 0; i < w.length; i += 4)
       assert.ok(Math.abs(w[i] + w[i + 1] + w[i + 2] + w[i + 3] - 1) < 1e-5);

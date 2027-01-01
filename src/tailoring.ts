@@ -10,6 +10,14 @@ const { smoothstep, lerp } = MathUtils;
 // on the pelvis, each panel follows its thigh below the hip crease.
 export function coatWeights(model: Needlework, x: number, y: number) {
   const i = model.weights.length - 4;
+  if (y > 1.315 && Math.abs(x) > 0.103) {
+    const lift = smoothstep(y, 1.315, 1.437) * smoothstep(Math.abs(x), 0.103, 0.193);
+    model.joints[i] = 1;
+    model.joints[i + 1] = x < 0 ? 25 : 26;
+    model.weights[i] = 1 - lift;
+    model.weights[i + 1] = lift;
+    return;
+  }
   const lower = y < 0.948;
   const blend = lower
     ? (1 - smoothstep(y, 0.817, 0.948)) * smoothstep(Math.abs(x), 0.002, 0.052)

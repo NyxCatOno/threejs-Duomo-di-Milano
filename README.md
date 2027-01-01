@@ -13,7 +13,7 @@
 
 Start in Piazza del Duomo, [walk through the bronze doors](https://milano.luckyfish.app/?view=7&walk=1&lang=1) and look up at the figures carved around the columns. From the nave, follow the side aisles to the stained glass or jump to the roof for a view between the spires.
 
-The cathedral and its surroundings form one continuous Three.js scene. Choose from **168 viewpoints**, look up a spire by number, change the light and weather, or frame a 4K or 8K still. The viewer runs in the browser with WebGPU and a WebGL 2 fallback.
+The cathedral and its surroundings form one continuous Three.js scene. Choose from **173 viewpoints**, look up a spire by number, change the light and weather, or frame a 4K or 8K still. The viewer runs in the browser with WebGPU and a WebGL 2 fallback.
 
 ## A closer look
 
@@ -119,6 +119,8 @@ On a touchscreen, drag to look around, use the left thumbstick to move and pinch
 - [View 115](https://milano.luckyfish.app/?view=115&dof=1&aperture=2.6&hour=9&lang=1) and [view 116](https://milano.luckyfish.app/?view=116&dof=1&aperture=2.6&hour=9&lang=1) follow two visitors as they cross the square. Move or drag to take control. Their 48 shared outfits use the same walking skeleton at both distances. Nearby faces use finer geometry and the camera can focus on the eyes. The portraits are fictional.
 - Solar time starts at 09:00. The default five-minute cycle gives daylight and night 150 seconds each, using sunrise and sunset for the selected date in Milan. Choose a different duration in the sky panel. Reduced motion and fixed reference views start paused.
 - In Settings, fixed resolution keeps the selected scale. Performance mode can adjust resolution as you walk. Frame statistics count rendered frames every 600 ms. The optional second line reports the slowest frame and the number over 16.67 ms in the recent sample. A target of 60 FPS does not guarantee consistent frame pacing.
+- Views 169–173 follow visitors head to toe. Watch [two walkers greet each other](https://milano.luckyfish.app/?view=169&elapsed=2&density=50&hour=10&hold=1&lang=1), [a visitor shade her eyes](https://milano.luckyfish.app/?view=171&hour=9&hold=1&lang=1), or [a walk in profile](https://milano.luckyfish.app/?view=173&hour=15.7&hold=1&lang=1). Both levels of detail share 31 joints. The foot rolls from heel to toe, the shoulders move against the hips and the wrist turns with the forearm. Gestures depend on the route, daylight and other visitors.
+- `elapsed` sets the starting time of the crowd in seconds, independently of the sun. Pair it with `pace=0` to [pause a greeting](https://milano.luckyfish.app/?view=169&elapsed=4.3&pace=0&density=50&hour=10&hold=1&lang=1). Rebuild the distant meshes with `node scripts/piazza-crowd.mjs` after changing the rig or tailoring.
 - For a repeatable shot, add `?view=148&hour=14.4&hold=1&density=100&pace=0&mode=2&fixed=1`. The legacy `population` parameter takes an absolute count. If both parameters are supplied, `density` wins.
 
 ## Run locally
@@ -170,10 +172,12 @@ This is an independent, photo-referenced architectural study. The model uses met
 
 [從米蘭大教堂廣場開始](https://milano.luckyfish.app/?lang=0) · [步行入堂](https://milano.luckyfish.app/?view=7&walk=1&lang=0) · [屋頂露台](https://milano.luckyfish.app/?view=4&lang=0) · [作者網站](https://www.luckyfish.app/)
 
-拖曳環顧，使用 WASD 或手機搖桿移動。按 G 開始導覽，Esc 停止，F 切換步行與飛行。點左下角景名可搜尋 168 個觀景點及尖塔編號。右上方可調整日照、天氣、畫質與行人數量，按 H 隱藏介面，按 C 拍攝。
+拖曳環顧，使用 WASD 或手機搖桿移動。按 G 開始導覽，Esc 停止，F 切換步行與飛行。點左下角景名可搜尋 173 個觀景點及尖塔編號。右上方可調整日照、天氣、畫質與行人數量，按 H 隱藏介面，按 C 拍攝。
 
 這是依公開照片建立的建築研究模型。缺少多角度資料的造像、窗格、地下室和周邊立面仍有推估。上方每張圖都可以直接進入對應的 3D 視角。
 
 [第 165 景](https://milano.luckyfish.app/?view=165&date=2025-03-22&hour=11.2833&hold=1&lang=0)可看彩光落在大理石束柱上。第 156 至 161 景可看側廊與翼廊彩窗、唱經席後方的聖巴多羅買像。第 162 至 164 景可看地鐵口、西側宮殿與廣場。第 166 至 168 景可看柱腳與 V03 的窗頂和銘帶。
+
+[第 169 景](https://milano.luckyfish.app/?view=169&elapsed=2&density=50&hour=10&hold=1&lang=0)可看路人迎面揮手和點頭。第 170 至 172 景可看攤手、遮陽、指向教堂的動作。[第 173 景](https://milano.luckyfish.app/?view=173&hour=15.7&hold=1&lang=0)從側面跟拍步伐。加上 `elapsed=4.3&pace=0` 可將人物定格在第 4.3 秒，日照時間另計。
 
 廣場行人預設 96 人，上限 192 人。日夜預設各 150 秒，按 P 暫停或繼續，按 L 切換時段。觀景點 148 至 155 可檢視騎馬像、浮雕、南北拱廊、周邊建築和鋪面。另可從[王宮前庭](https://milano.luckyfish.app/?view=94&lang=0&walk=1)、[南側雙樓](https://milano.luckyfish.app/?view=104&lang=0&walk=1)或[拱廊下](https://milano.luckyfish.app/?view=92&lang=0&walk=1)開始步行。

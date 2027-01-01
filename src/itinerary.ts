@@ -84,7 +84,20 @@ export function route(id: number, seconds: number) {
   const observe = ramp((x - walk + 0.5) / 1.21) * ramp((period - x) / 0.92);
   const departing = x < walk / 2;
   const stop = (lap + Number(!departing)) * (walk - 0.8) * pace - origin;
-  const path = { x: 0, z: 0, heading: 0, stride, observe, distance, pace, stop, departing };
+  const path = {
+    x: 0,
+    z: 0,
+    heading: 0,
+    stride,
+    observe,
+    distance,
+    pace,
+    stop,
+    departing,
+    elapsedStop: x - walk,
+    pause,
+    lap,
+  };
   locate(id, distance, path);
   return path;
 }

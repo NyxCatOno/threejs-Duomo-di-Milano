@@ -1,5 +1,13 @@
+import { route } from './itinerary.ts';
 import type { Point } from './masonry.ts';
-export type View = { name: string; group: number; p: Point; target: Point; mm: number };
+export type View = {
+  name: string;
+  group: number;
+  p: Point;
+  target: Point;
+  mm: number;
+  subject?: number;
+};
 export const views: View[] = [];
 export const sections = [
   'Piazza del Duomo',
@@ -23,8 +31,9 @@ function frame(
   y1: number,
   z1: number,
   mm = 24,
+  subject?: number,
 ) {
-  views.push({ name, p: [x, y, z], target: [x1, y1, z1], mm, group });
+  views.push({ name, p: [x, y, z], target: [x1, y1, z1], mm, group, subject });
 }
 frame('Piazza del Duomo', -43, 0.76, 82, 0, 22.6, 0, 22);
 frame('Facciata occidentale', 0, 0.76, 92, 0, 23.6, 0, 28);
@@ -152,8 +161,8 @@ frame('Figure sul contrafforte', 39.2, 7.64, -11.2, 32.83, 8.63, -11.2, 36);
 frame('Mensola scolpita', 38.7, 14.21, -20.8, 32.9, 14.89, -20.8, 36);
 frame('Il gruppo marmoreo', 38.6, 8.1, -30.4, 32.9, 8.31, -30.4, 34);
 group = 0;
-frame('Ritratto sul sagrato', -2.55, 0.731, 12.65, -3.81, 0.619, 12.3, 53);
-frame('Attesa in piazza', -29.32, 0.785, 20.76, -29.52, 0.659, 19.3, 55);
+frame('Ritratto sul sagrato', -2.55, 0.731, 12.65, -3.81, 0.619, 12.3, 53, 0);
+frame('Attesa in piazza', -29.32, 0.785, 20.76, -29.52, 0.659, 19.3, 55, 1);
 group = 1;
 frame('Figura in armatura', 38.5, 8.14, -40.43, 32.94, 8.62, -40.43, 37);
 frame('Spada e panneggio', 39.3, 8.137, -49.6, 32.92, 8.89, -49.6, 32);
@@ -222,3 +231,17 @@ frame('Riflessi sul pilone', 26.44, 1.66, -58.94, 19.2, 4.29, -59.2, 16);
 frame('Base polilobata', 23.56, 1.66, -57.92, 19.2, 0.94, -59.2, 23);
 frame('V03 · Registri superiori', 21.48, 18.83, -25.6, 29.4, 18.83, -25.6, 16);
 frame('V03 · Fede, speranza e carità', 22.48, 12.67, -25.6, 29.4, 12.67, -25.6, 29);
+
+// Author the tracking shot at the route origin. Navigation keeps this
+// distance and bearing through corners until the viewer takes control.
+group = 0;
+function follow(name: string, id: number, bearing: number, height: number) {
+  const { x, z, heading } = route(id, 0);
+  const angle = heading + bearing;
+  frame(name, x + 3.8 * Math.sin(angle), height, z + 3.8 * Math.cos(angle), x, -0.055, z, 33, id);
+}
+follow('Un saluto sul sagrato', 0, -0.045, 0.35);
+follow('Passeggiata sotto i portici', 1, -0.055, 0.48);
+follow('Uno sguardo alle guglie', 7, 0.065, 0.35);
+follow('Indicando la Madonnina', 9, -0.065, 0.21);
+follow('Di profilo in piazza', 5, 1.32, 0.2);

@@ -90,7 +90,7 @@ async function start() {
     sound = ambience(),
     weatherFX = precipitation(scene),
     render = quality(engine),
-    people = await visitors(scene);
+    people = await visitors(scene, number('elapsed', 0, 0, 3600));
   const { config } = render;
   if (q.has('mode')) config.mode = Math.round(number('mode', 2, 0, 3));
   if (q.has('population') || q.has('density')) config.pedestrians = true;
@@ -177,6 +177,11 @@ async function start() {
       165: ['束柱的多瓣石座', 'Lobed marble plinth'],
       166: ['V03 上段與窗飾', 'V03 · Upper lights'],
       167: ['V03 信望愛', 'V03 · Faith, hope and charity'],
+      168: ['廣場揮手致意', 'A greeting on the square'],
+      169: ['拱廊旁散步', 'A walk by the arcades'],
+      170: ['抬頭望尖塔', 'Looking up at the spires'],
+      171: ['指向聖母金像', 'Pointing to the Madonnina'],
+      172: ['廣場側面跟拍', 'In profile on the square'],
     };
     const title = labels[index]?.[lang] || region(views[index].group);
     return title === views[index].name ? 'Milano · Italia' : title;
@@ -335,15 +340,15 @@ async function start() {
       );
     } else nav.go(v);
     focus = camera.position.distanceTo({ x: v.target[0], y: v.target[1], z: v.target[2] });
+    const { subject } = views[current];
     if (
       !reference &&
       !spire &&
       config.pedestrians &&
-      current >= 114 &&
-      current <= 115 &&
-      config.people > current - 114
+      subject !== undefined &&
+      config.people > subject
     ) {
-      nav.portrait(current - 114, people.seconds);
+      nav.portrait(subject, people.seconds);
     }
     adjust();
     caption();

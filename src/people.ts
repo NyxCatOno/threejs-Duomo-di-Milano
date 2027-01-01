@@ -1,3 +1,6 @@
+import { flux } from './materials.ts';
+import { soleShadow } from './soleShadow.ts';
+import { encounter } from './encounters.ts';
 import { MaterialLoader } from './textureDelivery.ts';
 import * as T from 'three/webgpu';
 import { visitorSurface } from './visitorSurface.ts';
@@ -11,28 +14,7 @@ import { articulate, loadForms } from './visitorMesh.ts';
 export { pose };
 const { PI } = Math;
 
-function footShadow() {
-  const canvas = document.createElement('canvas');
-  canvas.width = 128;
-  canvas.height = 128;
-  const c = canvas.getContext('2d')!;
-  const g = c.createRadialGradient(64, 64, 0, 64, 64, 64);
-  g.addColorStop(0, '#160d08a6');
-  g.addColorStop(0.44, '#2117104f');
-  g.addColorStop(1, '#21171000');
-  c.fillStyle = g;
-  c.fillRect(0, 0, 128, 128);
-  return new T.MeshBasicMaterial({
-    map: new T.CanvasTexture(canvas),
-    transparent: true,
-    depthWrite: false,
-    polygonOffset: true,
-    polygonOffsetFactor: -3,
-    polygonOffsetUnits: -3,
-  });
-}
-
-export default async function visitors(scene: T.Scene) {
+export default async function visitors(scene: T.Scene, start = 0) {
   const [forms, wardrobe, atlas] = await Promise.all([
     loadForms(),
     streetWardrobe(),
@@ -41,8 +23,8 @@ export default async function visitors(scene: T.Scene) {
   atlas.colorSpace = T.SRGBColorSpace;
   atlas.anisotropy = 4;
   const material = visitorSurface(atlas);
-  const contact = footShadow();
-  const patch = new T.PlaneGeometry(0.88, 1.27).rotateX(-PI / 2);
+  const contact = soleShadow();
+  const patch = new T.PlaneGeometry(1.27, 1.65).rotateX(-PI / 2);
   const distant = new T.MeshStandardMaterial({
     vertexColors: true,
     roughness: 0.77,
@@ -64,7 +46,8 @@ export default async function visitors(scene: T.Scene) {
   const volume = new T.Frustum();
   const test = new T.Sphere(new T.Vector3(), 1.35);
   const projection = new T.Matrix4();
-  let time = 0;
+  const paths: ReturnType<typeof route>[] = [];
+  let time = start;
   let previous = false;
   function count(next: number) {
     total = next;
@@ -74,7 +57,8 @@ export default async function visitors(scene: T.Scene) {
 
       person.visible = false;
       const shadow = new T.Mesh(patch, contact);
-      shadow.position.y = 0.02;
+      shadow.userData.feet = person.userData.feet;
+      shadow.position.y = 0.012;
       person.add(shadow);
 
       people.push(person);
@@ -119,9 +103,11 @@ export default async function visitors(scene: T.Scene) {
     const zoom = Math.min(2.4, Math.max(1, camera.projectionMatrix.elements[5] / 4.8));
     let changed = false;
     let any = false;
+    const daylight = T.MathUtils.smoothstep(flux.value, 0.025, 0.25);
+    for (let id = 0; id < total; id += 1) paths[id] = route(id, time);
     people.forEach((person, id) => {
       if (id >= total) return;
-      const path = route(id, time);
+      const path = paths[id];
       test.center.set(path.x, 0, path.z);
       // The west door is the only opening onto the square at this height.
       if (inNave) {
@@ -145,10 +131,10 @@ export default async function visitors(scene: T.Scene) {
         person.material = next === detail ? material : distant;
         changed = true;
       }
-      pose(person, id, time, path, look);
+      pose(person, id, time, path, look, encounter(id, path, paths, total), daylight);
       const casts = visible && !wet && distance < 45 ** 2;
       if (casts) projections[id] ??= piazzaShadow(person);
-      projections[id]?.(casts, time);
+      projections[id]?.(casts, time, look, total);
       any ||= visible;
     });
     portraits.end();

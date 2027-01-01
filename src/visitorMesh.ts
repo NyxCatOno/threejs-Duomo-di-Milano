@@ -1,3 +1,5 @@
+import { addDrape, bindDrape } from './visitorDrape.ts';
+import { addHands, bindHands } from './handRig.ts';
 import { visitorScarf } from './visitorScarf.ts';
 import { visitorPack } from './visitorPack.ts';
 import tailoring, { coatWeights } from './tailoring.ts';
@@ -94,6 +96,7 @@ export function visitorBody(id: number, form: Form, material: T.Material) {
   // Keep the two original portrait subjects but give visitor 25 its own face.
   const seed = id === 0 ? 24 : id === 24 ? 0 : id;
   const model = portrait(form, seed, hair, skin);
+  bindHands(model);
   const { positions: vertices, indices, colors, joints, weights, fabric, uv } = model;
   const { smoothstep, lerp } = T.MathUtils;
   const coatRows: number[] = [];
@@ -177,7 +180,7 @@ export function visitorBody(id: number, form: Form, material: T.Material) {
           tint,
           bone,
           occlusion * (0.931 + 3.35 * crease + 0.045 * v),
-          top > 0 ? (sleeve ? 1 : 0) : other,
+          top > 0 ? (sleeve ? (side < 0 ? 25 : 26) : 0) : other,
           top || elbow,
         );
         if (body) coatWeights(model, vertices[vertices.length - 3], yy);
@@ -252,8 +255,10 @@ export function visitorBody(id: number, form: Form, material: T.Material) {
     19,
   );
   tailoring(model, coatRows, coat, hem, id % 3 !== 1, trim);
+  const drapeStart = fabric.length;
   if (id % 6 === 1 || id % 6 === 4) seams.push(...visitorScarf(model, id));
   if (pack) visitorPack(model, id, leather, trim);
+  bindDrape(model, drapeStart);
   for (const s of [-1, 1]) {
     const thigh = s < 0 ? 3 : 8;
     const arm = thigh + 3;
@@ -401,7 +406,21 @@ export function articulate(id: number, geometry: T.BufferGeometry, material: T.M
   }
   bone(2, 0, 0.109, 0.073);
   bone(2, 0, 0.061, 0.02);
+  addHands(bones);
+  // Split the original shoulder and head offsets so the scans retain their
+  // original bind pose. The new joints lead the arm and share the head turn.
+  for (const side of [-1, 1]) {
+    bone(1, side * 0.035, 0.27, 0.008);
+    const upper = bones[side < 0 ? 6 : 11];
+    bones[side < 0 ? 25 : 26].add(upper);
+    upper.position.set(side * 0.16, 0.025, -0.008);
+  }
+  bone(1, 0, 0.351);
+  bones[27].add(bones[2]);
+  bones[2].position.set(0, 0.062, 0.008);
+  addDrape(bones);
   mesh.bind(new T.Skeleton(bones));
+  mesh.userData.feet = [new T.Vector4(), new T.Vector4()];
   mesh.userData.gaze = new T.Vector2();
   mesh.userData.expression = new T.Vector4(0, 0, 0, 0);
   mesh.userData.orientation = new T.Vector4(0, 0, 0, 1);

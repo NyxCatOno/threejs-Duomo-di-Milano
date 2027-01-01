@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import * as T from 'three/webgpu';
 import { route } from '../src/itinerary.ts';
 import { articulate, readPeople, visitorBody } from '../src/visitorMesh.ts';
-import { pose } from '../src/visitorPose.ts';
+import { pose, strideLength } from '../src/visitorPose.ts';
 
 test('Both ends of the skinned sole hold the pavement on straights, bends and while looking up', async () => {
   const bytes = await readFile('public/visitors/people.bin');
@@ -29,7 +29,7 @@ test('Both ends of the skinned sole hold the pavement on straights, bends and wh
       const path = route(id, time);
       pose(body, id, time, path, true);
       body.updateMatrixWorld(true);
-      const cycle = path.distance / ((1.208 + (id % 5) * 0.045) * body.scale.x) + id * 0.347;
+      const cycle = path.distance / (strideLength(id, path.pace) * body.scale.x) + id * 0.347;
       if (path.observe === 1) standing += 1;
       let planted = 0;
       for (const [side, sole] of soles.entries()) {
