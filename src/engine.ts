@@ -119,8 +119,14 @@ export async function createEngine(
   const halo = bloom(rgb, 0.063, 0.32, 1.2);
   const occlusion = uniform(1.7);
   const bloomGain = uniform(1);
+  // Close portraits carry baked soft shadows. Metre-scale GTAO would
+  // otherwise turn each subpixel hair or eyelash into a black speck.
+  const baked = rgb.a.sub(1).clamp();
   const output = vec4(
-    rgb.rgb.mul(ambientResult.pow(occlusion)).add(halo.rgb.mul(bloomGain)).mul(balance),
+    rgb.rgb
+      .mul(mix(ambientResult.pow(occlusion), float(1), baked))
+      .add(halo.rgb.mul(bloomGain))
+      .mul(balance),
     1,
   );
   let reflected = true;

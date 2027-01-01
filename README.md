@@ -17,7 +17,7 @@ The cathedral and its surroundings form one continuous Three.js scene. Choose fr
 
 ## A closer look
 
-Each image opens its viewpoint in the live scene. All eleven images on this page are renders from the project.
+Each image opens its viewpoint in the live scene. All images on this page are renders from the project.
 
 <table>
   <tr>
@@ -116,6 +116,7 @@ On a touchscreen, drag to look around, use the left thumbstick to move and pinch
 ### People, time and rendering
 
 - Use the population slider for 0–100% of the 192 available walkers. The default is 50%. Piazza activity also lets you set an exact count, freeze movement and choose the distance at which detailed faces appear.
+- [View 115](https://milano.luckyfish.app/?view=115&dof=1&aperture=2.6&hour=9&lang=1) and [view 116](https://milano.luckyfish.app/?view=116&dof=1&aperture=2.6&hour=9&lang=1) follow two visitors as they cross the square. Move or drag to take control. Their 48 shared outfits use the same walking skeleton at both distances. Nearby faces use finer geometry and the camera can focus on the eyes. The portraits are fictional.
 - Solar time starts at 09:00. The default five-minute cycle gives daylight and night 150 seconds each, using sunrise and sunset for the selected date in Milan. Choose a different duration in the sky panel. Reduced motion and fixed reference views start paused.
 - In Settings, fixed resolution keeps the selected scale. Performance mode can adjust resolution as you walk. Frame statistics count rendered frames every 600 ms. The optional second line reports the slowest frame and the number over 16.67 ms in the recent sample. A target of 60 FPS does not guarantee consistent frame pacing.
 - For a repeatable shot, add `?view=148&hour=14.4&hold=1&density=100&pace=0&mode=2&fixed=1`. The legacy `population` parameter takes an absolute count. If both parameters are supplied, `density` wins.

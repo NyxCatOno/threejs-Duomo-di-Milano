@@ -121,9 +121,9 @@ async function start() {
     ev = 0,
     kelvin = 5500,
     focus = 25,
-    stop = 8,
+    stop = number('aperture', 8, 1.4, 16),
     vertical = false,
-    depth = false,
+    depth = q.get('dof') === '1',
     af = true,
     size = 3840;
   let lang = initial;
@@ -149,6 +149,8 @@ async function start() {
       3: ['大教堂露台', 'Cathedral terraces'],
       4: ['金色聖母像', 'Golden Madonna'],
       6: ['中央大門', 'Main entrance'],
+      114: ['廣場人物・背包', 'Portrait with backpack'],
+      115: ['廣場人物・圍巾', 'Portrait with scarf'],
       142: ['梅迪奇紀念碑', 'Medici monument'],
       143: ['梅迪奇立像', 'Portrait of Gian Giacomo Medici'],
       144: ['和平寓意像', 'Allegory of Peace'],
@@ -333,6 +335,16 @@ async function start() {
       );
     } else nav.go(v);
     focus = camera.position.distanceTo({ x: v.target[0], y: v.target[1], z: v.target[2] });
+    if (
+      !reference &&
+      !spire &&
+      config.pedestrians &&
+      current >= 114 &&
+      current <= 115 &&
+      config.people > current - 114
+    ) {
+      nav.portrait(current - 114, people.seconds);
+    }
     adjust();
     caption();
     if (update) sync();
@@ -1452,7 +1464,7 @@ async function start() {
   setup();
   bind();
   if (q.get('walk') === '1') el('enter').click();
-  nav.step(0.01);
+  nav.step(0.01, people.seconds, config.pedestrians ? config.people : 0);
   // Captures bypass this test and draw all subpixel samples explicitly.
   const continuous = q.get('continuous') === '1';
   let previousFrame = '';
@@ -1536,7 +1548,11 @@ async function start() {
         }
       }
       render.prepareFrame();
-      const moving = nav.step(dt);
+      const moving = nav.step(
+        dt,
+        people.seconds + (dt * config.speed) / 100,
+        config.pedestrians ? config.people : 0,
+      );
       if (heading !== camera.rotation.y && !el('ui').hidden) {
         heading = camera.rotation.y;
         // The east-facing nave follows -Z, north is -X.

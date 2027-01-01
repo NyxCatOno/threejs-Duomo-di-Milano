@@ -25,13 +25,38 @@ const ramp = (t: number) => {
   return x * x * (3 - 2 * x);
 };
 
-export function route(id: number, seconds: number) {
+const tracks = Array.from({ length: capacity }, (_, id) => {
   const lane = Math.floor(id / 24);
   const lines = lane % 2 ? promenade : circuits;
   const [cx, cz, straight, r, bearing, offset] = lines[id % circuits.length];
   const radius = r - [0, 0.96, 1.92, 2.88][lane >> 1];
   const length = 2 * straight + PI * radius;
   const into = (id % 3 === 1 ? -1 : 1) * (lane & 2 ? -1 : 1);
+  const start =
+    straight + offset + (Math.floor((id % 24) / circuits.length) * length) / 2 + lane * 5.77;
+  return { cx, cz, straight, radius, length, into, start, bearing, dx: cos(bearing), dz: sin(bearing) };
+});
+
+// Sample the same circuit for a visitor and each shoe, including the tight inner bends.
+export function locate(
+  id: number,
+  distance: number,
+  target: { x: number; z: number; heading: number },
+) {
+  const { cx, cz, straight, radius, length, into, start, bearing, dx, dz } = tracks[id];
+  const s = wrap(start + distance * into, length * 2);
+  const k = s >= length ? -1 : 1;
+  const u = s % length;
+  const turn = Math.max(0, (u - 2 * straight) / radius);
+  const a = k * (Math.min(u - straight, straight) + radius * sin(turn));
+  const b = -k * radius * cos(turn);
+  const heading = PI / 2 - bearing - turn + (k * into < 0 ? PI : 0);
+  target.x = cx + a * dx - b * dz;
+  target.z = cz + a * dz + b * dx;
+  target.heading = heading;
+}
+
+export function route(id: number, seconds: number) {
   const circuit = id % circuits.length;
   const period = 17 + circuit * 1.63;
   const pause = 3.3 + (circuit % 4) * 0.66;
@@ -51,28 +76,17 @@ export function route(id: number, seconds: number) {
     return (laps * (walk - 0.8) + travelled) * pace;
   };
   const elapsed = seconds + phase;
-  const distance = integrate(elapsed) - integrate(phase);
-  const x = wrap(elapsed, period);
+  const origin = integrate(phase);
+  const distance = integrate(elapsed) - origin;
+  const lap = Math.floor(elapsed / period);
+  const x = elapsed - lap * period;
   const stride = Math.max(0, Math.min(1, x / 0.8, (walk - x) / 0.8));
   const observe = ramp((x - walk + 0.5) / 1.21) * ramp((period - x) / 0.92);
-  const start =
-    straight + offset + (Math.floor((id % 24) / circuits.length) * length) / 2 + lane * 5.77;
-  const s = wrap(start + distance * into, length * 2);
-  const k = s > length ? -1 : 1;
-  const u = s % length;
-  const turn = Math.max(0, (u - 2 * straight) / radius);
-  const a = k * (Math.min(u - straight, straight) + radius * sin(turn));
-  const b = -k * radius * cos(turn);
-  const heading = PI / 2 - bearing - turn + (k * into < 0 ? PI : 0);
-  return {
-    x: cx + a * cos(bearing) - b * sin(bearing),
-    z: cz + a * sin(bearing) + b * cos(bearing),
-    heading,
-    stride,
-    observe,
-    distance,
-    pace,
-  };
+  const departing = x < walk / 2;
+  const stop = (lap + Number(!departing)) * (walk - 0.8) * pace - origin;
+  const path = { x: 0, z: 0, heading: 0, stride, observe, distance, pace, stop, departing };
+  locate(id, distance, path);
+  return path;
 }
 
 // Plant for half a cycle. The return foot accelerates out of toe-off and

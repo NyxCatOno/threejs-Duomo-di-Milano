@@ -1,82 +1,15 @@
 import { MaterialLoader } from './textureDelivery.ts';
 import * as T from 'three/webgpu';
-import { attribute, float, mix, smoothstep, texture, uv, vec2, vec3 } from 'three/tsl';
+import { visitorSurface } from './visitorSurface.ts';
+import portraitCache from './portraitCache.ts';
+import { pose } from './visitorPose.ts';
 import { piazzaShadow } from './piazzaShadow.ts';
-import { route, stepAt } from './itinerary.ts';
+import { route } from './itinerary.ts';
 import { streetWardrobe } from './streetCrowd.ts';
-import { articulate, loadForms, visitorBody } from './visitorMesh.ts';
+import { articulate, loadForms } from './visitorMesh.ts';
 
-const { sin, cos, PI } = Math;
-export function pose(
-  mesh: T.SkinnedMesh,
-  id: number,
-  seconds: number,
-  path: ReturnType<typeof route>,
-  look: boolean,
-) {
-  const { x, z, heading, stride, observe, distance } = path;
-  const scale = 0.931 + ((id * 13 + 7) % 17) * 0.008;
-  const length = 1.208 + (id % 5) * 0.045;
-  const cycle = distance / (length * scale) + id * 0.347;
-  const swing = sin(2 * PI * cycle) * stride;
-  const idle = seconds * 1.83 + id * 0.782;
-  const breathe = sin(idle);
-  const gaze = look ? observe : 0;
-  const delta = Math.atan2(-x, -z) - heading;
-  const turn = Math.atan2(sin(delta), cos(delta)) * gaze;
-  const { bones } = mesh.skeleton;
-  mesh.position.set(x, -0.908, z);
-  mesh.rotation.y = heading + turn * 0.62;
-  mesh.scale.setScalar(scale);
-  const height = 0.924 - stride * (0.035 + 0.038 * cos(4 * PI * cycle));
-  bones[0].position.set(swing * 0.021 + (1 - stride) * 0.009 * breathe, height, 0);
-  bones[1].rotation.set(0.044 * stride + 0.007 * breathe, 0.092 * swing + turn * 0.135, 0.027 * swing);
-  bones[2].rotation.set(
-    -0.25 * gaze + 0.024 * breathe + 0.011 * sin(4 * PI * cycle),
-    0.11 * sin(idle * 0.64) + turn * 0.245 - 0.07 * swing,
-    0.021 * cos(idle),
-  );
-  const blink = (seconds + id * 1.176) % (3.83 + (id % 5) * 0.15);
-  const patches = mesh.geometry.userData.eyes as [number, number, number][];
-  if (patches?.length) {
-    const coords = mesh.geometry.getAttribute('uv') as T.BufferAttribute;
-    const glance = 0.026 * Math.tanh(8 * sin(idle * 0.84)) + 0.014 * sin(idle * 0.34) + 0.018 * turn;
-    const watch = 0.039 * gaze + 0.009 * Math.tanh(6 * cos(idle * 0.82));
-    for (const [index, u, v] of patches) coords.setXY(index, u - glance, v - watch);
-    const first = patches[0][0];
-    coords.clearUpdateRanges();
-    coords.addUpdateRange(first * 2, 2 * (patches.at(-1)![0] + 1 - first));
-    coords.needsUpdate = true;
-  }
-  bones[13].rotation.x = blink < 0.16 ? 0.49 * sin((PI * blink) / 0.16) : 0;
-  bones[14].rotation.x = 0.009 + 0.007 * sin(idle * 0.67) + gaze * 0.03;
-  bones[0].rotation.y = -0.065 * swing;
-  bones[0].rotation.z = -0.024 * stride * cos(2 * PI * cycle);
-  for (const side of [-1, 1]) {
-    const leg = side < 0 ? 3 : 8;
-    const foot = stepAt(
-      cycle + (side < 0 ? 0 : 0.5),
-      stride,
-      length,
-      height + side * 0.093 * sin(bones[0].rotation.z),
-    );
-    bones[leg].rotation.x = foot.hip;
-    bones[leg + 1].rotation.x = foot.bend;
-    bones[leg + 2].rotation.x = foot.ankle;
-    const point = side === 1 && id % 3 === 0 ? gaze : 0;
-    bones[leg + 3].rotation.set(
-      0.048 + foot.forward * 0.97 - 1.42 * point + 0.029 * breathe,
-      -point * 0.22,
-      side * (0.071 + 0.026 * sin(idle * 0.51) + 0.028 * point),
-    );
-    bones[leg + 4].rotation.set(
-      -0.18 - 0.04 * (id % 4) - Math.max(0, -foot.forward) * 0.63 - point * 0.42,
-      side * 0.06,
-      side * 0.028,
-    );
-    bones[leg + 2].rotation.y = 0.078 * side;
-  }
-}
+export { pose };
+const { PI } = Math;
 
 function footShadow() {
   const canvas = document.createElement('canvas');
@@ -107,38 +40,7 @@ export default async function visitors(scene: T.Scene) {
   ]);
   atlas.colorSpace = T.SRGBColorSpace;
   atlas.anisotropy = 4;
-  const material = new T.MeshStandardNodeMaterial({ side: T.DoubleSide });
-  const response = attribute('response', 'vec4');
-  const tint = attribute('color', 'vec3');
-  const chart = uv().div(response.x.max(0.001));
-  const scan = texture(atlas, chart).rgb;
-  const detail = smoothstep(0.04, 0.96, response.x);
-  const dermis = tint.mul(mix(vec3(1), scan.mul(vec3(0.975, 0.947, 0.903)), detail));
-  const eye = uv().sub(vec2(0.5, 0.512)).mul(6.37);
-  const radius = eye.length();
-  const fibres = eye.x.mul(197).add(eye.y.mul(62)).sin().mul(0.16).add(0.83);
-  const iris = vec3(0.098, 0.055, 0.034)
-    .mul(fibres)
-    .mul(smoothstep(0.3, 0.43, radius))
-    .add(0.008);
-  const tear = mix(iris, tint.mul(0.79), smoothstep(0.95, 1.055, radius))
-    .mul(float(1).sub(smoothstep(0.09, 0.61, eye.y).mul(0.69)))
-    .add(
-      float(1)
-        .sub(smoothstep(0.05, 0.147, eye.sub(vec2(-0.27, 0.26)).length()))
-        .mul(0.85),
-    );
-  // Smooth out the weave when a thread becomes smaller than a pixel.
-  const weave = uv().mul(vec2(1200, 1830));
-  const cloth = weave.x
-    .sin()
-    .mul(weave.y.sin())
-    .mul(0.115)
-    .mul(float(1).sub(smoothstep(0.8, 3.1, weave.fwidth().length())))
-    .mul(response.z)
-    .add(1);
-  material.colorNode = mix(dermis.mul(cloth), tear, response.y);
-  material.roughnessNode = response.w;
+  const material = visitorSurface(atlas);
   const contact = footShadow();
   const patch = new T.PlaneGeometry(0.88, 1.27).rotateX(-PI / 2);
   const distant = new T.MeshStandardMaterial({
@@ -146,7 +48,7 @@ export default async function visitors(scene: T.Scene) {
     roughness: 0.77,
     side: T.DoubleSide,
   });
-  const portraits = new Map<number, T.BufferGeometry>();
+  const portraits = portraitCache(forms);
   class Crowd extends T.Group {
     override updateMatrixWorld(force?: boolean) {
       if (this.visible) super.updateMatrixWorld(force);
@@ -193,6 +95,7 @@ export default async function visitors(scene: T.Scene) {
     wet: boolean,
     closeRange = 24,
   ) {
+    portraits.begin();
     if (total === 0) {
       previous = false;
       return false;
@@ -212,6 +115,9 @@ export default async function visitors(scene: T.Scene) {
       return changed;
     }
     crowd.visible = true;
+    // A long lens can fill the frame with a visitor beyond the walking range.
+    const zoom = Math.min(2.4, Math.max(1, camera.projectionMatrix.elements[5] / 4.8));
+    let changed = false;
     let any = false;
     people.forEach((person, id) => {
       if (id >= total) return;
@@ -230,27 +136,14 @@ export default async function visitors(scene: T.Scene) {
       if (!person.visible) return;
       const distance = eye.distanceToSquared(test.center);
       const key = variant(id);
-      const close = distance < (closeRange + (person.material === material ? 3 : 0)) ** 2;
-      if (close && person.material !== material) {
-        let portrait = portraits.get(key);
-        if (!portrait) {
-          portrait = visitorBody(key, forms[key % forms.length], material).geometry;
-          portraits.set(key, portrait);
-        }
-        // Only the eyes move in UV space. Keep a private UV buffer per visitor.
-        if (!person.userData.detail) {
-          const unique = new T.BufferGeometry();
-          unique.setIndex(portrait.index);
-          for (const [name, attr] of Object.entries(portrait.attributes))
-            unique.setAttribute(name, name === 'uv' ? attr.clone() : attr);
-          unique.userData.eyes = portrait.userData.eyes;
-          person.userData.detail = unique;
-        }
-        person.geometry = person.userData.detail;
-        person.material = material;
-      } else if (!close && person.material === material) {
-        person.geometry = wardrobe[key];
-        person.material = distant;
+      const close = distance < (closeRange * zoom + (person.material === material ? 3 : 0)) ** 2;
+      const warm = distance < (closeRange * zoom + 7) ** 2;
+      const detail = warm ? portraits.get(key, distance, close) : undefined;
+      const next = close && detail ? detail : wardrobe[key];
+      if (person.geometry !== next) {
+        person.geometry = next;
+        person.material = next === detail ? material : distant;
+        changed = true;
       }
       pose(person, id, time, path, look);
       const casts = visible && !wet && distance < 45 ** 2;
@@ -258,9 +151,10 @@ export default async function visitors(scene: T.Scene) {
       projections[id]?.(casts, time);
       any ||= visible;
     });
+    portraits.end();
     const moving = (any || previous || wet) && speed > 0;
     previous = any;
-    return moving;
+    return changed || moving;
   }
   return {
     count,

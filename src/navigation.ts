@@ -4,6 +4,7 @@ import { PerspectiveCamera, Vector3, Vector2, MathUtils } from 'three/webgpu';
 import { eye, inPlan, under } from './levels.ts';
 import { cityBlocked } from './streets.ts';
 import { pillars } from './interior.ts';
+import { route } from './itinerary.ts';
 import type { View } from './views.ts';
 const { clamp } = MathUtils;
 export function floor(x: number, d: number, y: number) {
@@ -86,6 +87,7 @@ export function controls(camera: PerspectiveCamera, canvas: HTMLCanvasElement) {
   const keys = new Set<string>(),
     stick = new Vector2(),
     velocity = new Vector3();
+  let subject: { id: number; heading: number; x: number; z: number; yaw: number } | undefined;
   let sensor = 0;
   let surface = 0;
   let stride = 0;
@@ -97,6 +99,7 @@ export function controls(camera: PerspectiveCamera, canvas: HTMLCanvasElement) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const target = new Vector3();
   function stopRoute() {
+    subject = undefined;
     touring = false;
     targetPoint = undefined;
   }
@@ -164,6 +167,23 @@ export function controls(camera: PerspectiveCamera, canvas: HTMLCanvasElement) {
       Math.abs(pos.y - eye - floor(pos.x, -pos.z, pos.y - eye)) < 0.03 &&
       !blocked(pos.x, -pos.z, pos.y - eye);
   }
+  // Preserve the two authored portrait compositions as the original models
+  // walk around the square. Manual navigation always takes over immediately.
+  function portrait(id: number, seconds: number) {
+    const first = route(id, 0);
+    subject = { id, heading: first.heading, x: pos.x - first.x, z: pos.z - first.z, yaw };
+    follow(seconds);
+  }
+  function follow(seconds: number) {
+    if (!subject) return;
+    const current = route(subject.id, seconds);
+    const angle = current.heading - subject.heading;
+    const c = Math.cos(angle),
+      s = Math.sin(angle);
+    pos.x = current.x + subject.x * c + subject.z * s;
+    pos.z = current.z + subject.z * c - subject.x * s;
+    yaw = subject.yaw + angle;
+  }
   function toggle() {
     if (!walking) {
       const level = floor(pos.x, -pos.z, pos.y - eye);
@@ -186,6 +206,7 @@ export function controls(camera: PerspectiveCamera, canvas: HTMLCanvasElement) {
     tap = undefined;
   };
   canvas.onpointerdown = (e) => {
+    subject = undefined;
     tap = drag.size === 0 ? new Vector2(e.clientX, e.clientY) : undefined;
     canvas.setPointerCapture(e.pointerId);
     drag.set(e.pointerId, new Vector2(e.clientX, e.clientY));
@@ -213,7 +234,7 @@ export function controls(camera: PerspectiveCamera, canvas: HTMLCanvasElement) {
   };
   window.addEventListener('blur', reset);
   window.addEventListener('keyup', (e) => keys.delete(e.code));
-  function step(dt: number) {
+  function step(dt: number, seconds = 0, population = 0) {
     const axis = (a: string, b: string) => Number(keys.has('Key' + a)) - Number(keys.has('Key' + b));
     const fast = keys.has('ShiftLeft') || keys.has('ShiftRight');
     const speed = walking
@@ -233,6 +254,10 @@ export function controls(camera: PerspectiveCamera, canvas: HTMLCanvasElement) {
       -side * Math.sin(yaw) - dz * Math.cos(yaw),
     );
     if (Math.abs(side) + Math.abs(forward) > 0.001) stopRoute();
+    if (subject) {
+      if (subject.id >= population || lift || axis('E', 'Q')) subject = undefined;
+      else follow(seconds);
+    }
     if (targetPoint) {
       const dx = targetPoint.x - pos.x,
         dz = targetPoint.y - pos.z;
@@ -316,6 +341,7 @@ export function controls(camera: PerspectiveCamera, canvas: HTMLCanvasElement) {
   }
   return {
     go,
+    portrait,
     motion,
     step,
     toggle,

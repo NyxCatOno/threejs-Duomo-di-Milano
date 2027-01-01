@@ -390,7 +390,7 @@ function face(g, style, rng, eye) {
   }
 }
 
-function crown(g, style, surface, rng) {
+function crown(g, style, surface, rng, shape) {
   const { hair, female, seed } = style;
   const cut = Math.floor(seed / 2) % 7;
   const tied = female ? cut !== 4 : cut === 3 || cut === 5;
@@ -402,22 +402,47 @@ function crown(g, style, surface, rng) {
   const ribbon = false;
   const ribbonU = (a) => 0.108 + 0.058 * cos(a + seed);
   const band = (a) => 0.237 + 0.283 * cos(a) + 0.013 * sin(2 * a + seed);
-  function scalp(angle, u, offset = 0, ornament = false) {
-    const rim =
+  const parting = 0.19 * sin(3.7 * seed);
+  function contour(angle) {
+    const front = max(0, cos(angle));
+    const sweep = angle - parting * front;
+    return (
       -0.093 +
       0.552 * cos(angle) +
       0.032 * sin(6 * angle + seed) +
-      hairline * max(0, cos(angle)) * (1.1 - 0.52 * cos(angle * 5)) +
+      hairline * front * (1.05 - 0.29 * cos(sweep * 5)) +
       0.048 * sin(2 * angle) * sin(seed * 8.37) -
-      (female ? 0.091 * cos(3 * angle) : 0.038 * cos(4 * angle));
-    // Root clusters have a different sweep on each temple. Hide the change
-    // under the ribbon so the metal and cloth still fit the original skull.
-    const part =
-      0.011 * sin(35 * angle + seed) +
-      0.006 * cos(49 * angle + 2.5 * seed) +
-      0.016 * sin(13 * angle + seed * 0.63) +
-      0.009 * cos(8 * angle + seed);
-    const t = rim + u * (Math.PI * 0.5 - rim) + part * (1 - THREE.MathUtils.smoothstep(u, 0, 0.16));
+      (female ? 0.091 * cos(3 * sweep) : 0.031 * cos(4 * sweep))
+    );
+  }
+  const fringe = (angle) =>
+    0.015 * sin(35 * angle + seed + 0.8 * sin(7 * angle)) +
+    0.009 * cos(49 * angle + 2.5 * seed) +
+    0.023 * sin(13 * angle + seed * 0.63) +
+    0.016 * cos(8 * angle + seed);
+
+  // 把額頭頂點轉回 scalp.js 的橢球座標。陰影跟著髮際與頭型變化，
+  // 只在原始頭部著色，耳輪與鬢角交界處漸淡。
+  const { positions, colors } = g;
+  for (let i = 0; i < shape.face.points.length / 10; i += 1) {
+    const j = i * 3;
+    const y = positions[j + 1];
+    if (y < 1.607) continue;
+    const x = positions[j] / 0.081;
+    const z = (positions[j + 2] + 0.003) / 0.109;
+    const a = Math.atan2(x, z);
+    const t = Math.atan2((y - 1.635) / (shape.top - 1.635), Math.hypot(x, z));
+    const density =
+      THREE.MathUtils.smoothstep(t - contour(a) - fringe(a), -0.14, 0.065) *
+      (1 - THREE.MathUtils.smoothstep(abs(a), 1.28, 1.6));
+    colors[j] *= 1 - 0.56 * density;
+    colors[j + 1] *= 1 - 0.51 * density;
+    colors[j + 2] *= 1 - 0.45 * density;
+  }
+  function scalp(angle, u, offset = 0, ornament = false) {
+    const rim = contour(angle);
+    const t =
+      rim + u * (Math.PI * 0.5 - rim) + fringe(angle) * (1 - THREE.MathUtils.smoothstep(u, 0, 0.16));
     const cushion = 0.0016 + (tied ? 0.008 : 0.013 * volume) * THREE.MathUtils.smoothstep(u, 0, 0.33);
     const fall = THREE.MathUtils.smoothstep(u, 0.72, 1);
     const ripple =
@@ -461,43 +486,57 @@ function crown(g, style, surface, rng) {
     const hue = 0.76 + 0.59 * rng();
     const coil = 5.1 + 3.7 * rng();
     const r = (compact || crop ? 0.00102 : 0.00138) * (0.48 + rng() * 0.91);
-    const direction = sin(a) > 0 ? 1 : -1;
+    const direction = sin(a - parting) > 0 ? 1 : -1;
+    const spread = 0.5 + 0.5 * sin(7 * a + seed + 2.8 * t);
+    const span = (crop ? 0.2 : 0.36) * (0.68 + 0.57 * spread);
+    const base = t * (1 - span);
+    // 較寬的髮綹貼近底層，只有細束稍微浮出輪廓。
+    const loft =
+      (0.0027 + 0.0037 * spread) * (1 - 0.48 * THREE.MathUtils.smoothstep(r, 0.0006, 0.0018));
     const path = [];
     const steps = cos(a) > 0.17 ? 10 : 7;
     for (let k = 0; k <= steps; k += 1) {
       const q = k / steps;
       const round = compact ? coil * q : q * 4.51;
-      const angle = a + direction * (q * (tied ? 1.13 : 0.41) + sin(round) * 0.082);
-      const u = t - q * (tied ? 0.26 : 0.067) + cos(round) * (tied ? 0.029 : 0.095);
+      const swing = q * (tied ? 0.91 : 0.37) * (0.33 + 0.67 * abs(sin(a - parting)));
+      const angle = a + direction * (swing + sin(round) * (0.044 + 0.049 * spread));
+      const u = base + q * span + sin(round) * 0.021 * sin(q * Math.PI);
       const f = sin(q * Math.PI) * THREE.MathUtils.smoothstep(u, -0.01, 0.12);
-      const off = -0.0006 + f * 0.0043 * volume + 0.00081 * sin(q * 11 + a);
-      const p = scalp(angle, max(-0.009 - 0.016 * sin(a * 6.4), min(0.999, u)), off);
+      const off = -0.001 + f * loft * volume + 0.00065 * sin(q * 11 + a);
+      const p = scalp(angle, u, off);
       // A thick ridge emerging from below the hairline reads as a solid
       // painted stripe. Leave fine strands visible in front of its root.
       const taper = 0.19 + 0.81 * THREE.MathUtils.smoothstep(u, 0.014, 0.083);
-      path.push([...p, r * (0.07 + 0.89 * f) * taper, hue * (0.63 + 0.62 * f)]);
+      path.push([...p, r * (0.07 + (0.91 + 0.44 * spread) * f) * taper, hue * (0.57 + 0.82 * f)]);
     }
     filament(g, path, hair, 2, true, h);
   }
   // 柔細的鬢髮與髮際散絲補上較厚的髮束中間，不讓邊界整排截斷。
   const root = sequence(55781 + seed * 8371);
-  for (let i = 0; i < 256; i += 1) {
-    const a = 2.91 * (root() - 0.5);
-    const dir = a > 0 ? 1 : -1;
-    const fringe = 0.5 + 0.5 * cos(21 * a + seed);
-    const start = 0.023 - (0.038 + 0.066 * fringe) * root();
-    const step = 0.058 + 0.21 * root();
-    const length = 0.103 + 0.13 * root();
-    const r = 0.00011 + 0.00009 * root();
-    const hue = 0.71 + 0.74 * root();
-    const path = Array.from({ length: 6 }, (_, k) => {
-      const t = k / 5;
-      const q = sin(Math.PI * t);
-      const sweep = step * t + 0.045 * q * sin(15 * a + seed);
-      const p = scalp(a + dir * sweep, start + length * t, -0.00082 + (0.0036 + 0.0016 * fringe) * q);
-      return [...p, r * (0.08 + 0.92 * q), hue];
-    });
-    filament(g, path, hair, 2);
+  for (let i = 0; i < 32; i += 1) {
+    const center = 2.86 * ((i + root()) / 32 - 0.5);
+    const dir = center > parting ? 1 : -1;
+    const reach = 0.034 + 0.057 * root();
+    const step = 0.065 + 0.19 * root();
+    const curl = 0.054 * sin(15 * center + seed);
+    for (let j = 0; j <= 8; j += 1) {
+      const ridge = j === 0;
+      const a = center + (root() - 0.5) * 0.093;
+      const start = -reach * (ridge ? 0.46 : 0.44 + 0.83 * root());
+      const length = reach + 0.12 + 0.12 * root();
+      const r = ridge ? 0.00145 + 0.00076 * root() : 0.00011 + 0.00013 * root();
+      const hue = 0.71 + 0.74 * root();
+      const drift = (root() - 0.5) * 0.072;
+      const path = Array.from({ length: 6 }, (_, k) => {
+        const t = k / 5;
+        const q = sin(Math.PI * t);
+        const sweep = (step + drift) * t + curl * q;
+        const p = scalp(a + dir * sweep, start + length * t, -0.0014 + (0.0042 + drift * 0.022) * q);
+        const taper = ridge ? q * q : q;
+        return [...p, r * (0.04 + 0.96 * taper), hue * (0.66 + 0.44 * q)];
+      });
+      filament(g, path, hair, 2, ridge, ridge ? i : 0);
+    }
   }
   const loft = plaited ? 128 : 169;
   for (let i = 0; i < loft; i += 1) {
@@ -593,5 +632,5 @@ export default function coiffure(g, style, shape) {
   const rng = sequence(style.seed * 3581 + 93);
   const surface = hairSurface(g, shape.top);
   face(g, style, rng, shape.eye);
-  crown(g, style, surface, rng);
+  crown(g, style, surface, rng, shape);
 }

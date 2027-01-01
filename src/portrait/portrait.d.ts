@@ -7,6 +7,7 @@ export function portrait(
   hair: number,
   tone: number,
 ): {
+  beard: number;
   positions: number[];
   colors: number[];
   indices: number[];

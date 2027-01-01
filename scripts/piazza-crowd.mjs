@@ -38,10 +38,8 @@ for (let id = 0; id < 48; id++) {
       if (v >= count) continue;
       for (let k = 0; k < a.itemSize; k++) {
         const value = a.array[i * a.itemSize + k];
-        const tone =
-          key === 'color' && src.attributes.response.getX(i) > 0 ? value * [0.81, 0.5, 0.36][k] : value;
         array[v * a.itemSize + k] = Math.round(
-          key === 'position' ? tone * 15000 : key === 'skinIndex' ? tone : Math.min(1, tone) * 255,
+          key === 'position' ? value * 15000 : key === 'skinIndex' ? value : Math.min(1, value) * 255,
         );
       }
     }

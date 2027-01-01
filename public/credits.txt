@@ -166,8 +166,11 @@ https://www.makehumancommunity.org/mpfb/faq/build_other_chargen.html
 
 Portraits — local Atlantis project by NyxCatOno (2026).
 visages.bin, portraitShade.bin, complexions.webp (unmodified). Adapted
-people, peopleMesh, lips, identity, braid, scalp and coiffure routines in
-src/portrait. capital-indices.json is a topology reduction from people.bin.
+people, peopleMesh, lips, identity, braid, scalp, coiffure, faceSurface,
+dermis, cornea, hairFibre, textile, eyeMotion and expression routines for
+the Milan portrait meshes, materials and motion in src/portrait and src.
+visitors/street.bin contains reduced versions of the dressed visitors.
+capital-indices.json is a topology reduction from people.bin.
 These derivatives retain the original terms and exclusions, see visitors/LICENSE.txt.
 
 Additional architectural studies. Plates are resized or cropped versions under

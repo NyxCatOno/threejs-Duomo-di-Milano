@@ -111,7 +111,7 @@ test('Each sampled slab and contour can be traced to its licensed source', async
   assert.deepEqual([width, height], [3072, 1536]);
 });
 
-test('All 24 visitors retain skin, separate eye highlights and an animated gaze without shifting face UVs', () => {
+test('All 24 visitors retain skin, separate eye highlights and an animated gaze without shifting any UVs', () => {
   const material = new T.MeshStandardMaterial();
   for (let id = 0; id < 24; id += 1) {
     const body = visitorBody(id, forms[id % 6], material);
@@ -125,12 +125,11 @@ test('All 24 visitors retain skin, separate eye highlights and an animated gaze 
     assert.ok(eyes.length > 100);
     const saved = uv.array.slice();
     pose(body, id, 1.7, route(id, 1.7), true);
-    assert.ok(eyes.some(([i]) => uv.getX(i) !== saved[2 * i]));
-    for (let i = 0; i < uv.count; i += 1)
-      if (response.getX(i) === 1) {
-        assert.equal(uv.getX(i), saved[i * 2]);
-        assert.equal(uv.getY(i), saved[i * 2 + 1]);
-      }
+    assert.ok(body.userData.gaze.length() > 0);
+    const previous = body.userData.gaze.clone();
+    pose(body, id, 3.6, route(id, 3.6), true);
+    assert.ok(body.userData.gaze.distanceTo(previous) > 1e-6);
+    assert.deepEqual(uv.array, saved);
     geometry.dispose();
     body.skeleton.dispose();
   }
