@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import config from '../vite.config.mjs';
@@ -15,9 +16,11 @@ for (const [path, entry] of Object.entries(manifest)) {
   const original = readFileSync('public' + path);
   const parts = entry.urls.map((url) => {
     assert.ok(scripts.includes(url), 'Missing part ' + url);
-    files.add(url);
+    if (url.startsWith('/textures/')) files.add(url);
     return readFileSync('dist' + url);
   });
+  assert.equal(entry.sha256, createHash('sha256').update(original).digest('hex'));
+  assert.ok(scripts.includes(entry.sha256));
   assert.equal(entry.bytes, original.length);
   assert.ok(Buffer.concat(parts).equals(original), 'Bytes changed for ' + path);
   bytes += original.length;

@@ -1,4 +1,4 @@
-import { prepareTextures } from './textureDelivery.ts';
+import { prepareTextures, loadImage } from './textureDelivery.ts';
 import { loadRosa, castRosa } from './rosa.ts';
 import { medeghino } from './medeghino.ts';
 import { sacristies } from './vestry.ts';
@@ -59,19 +59,15 @@ export async function createEngine(
     camera = new T.PerspectiveCamera(39, innerWidth / innerHeight, 0.12, 2000);
   prepareTextures();
   const lighting = lights(scene);
-  const img = new Image();
-  img.src = '/assets/lunette-low.png';
-  const plaque = new Image();
-  plaque.src = '/assets/meridian.webp';
-  const [palette, , map, sun, forms, indices, rosa] = await Promise.all([
+  const [palette, img, map, sun, forms, indices, rosa, plaque] = await Promise.all([
     materials(),
-    img.decode(),
+    loadImage('/assets/lunette-low.png'),
     fetch('/milano.json').then((r) => r.json()),
     lighting,
     loadForms(),
     fetch('/visitors/capital-indices.json').then((r) => r.json() as Promise<number[][]>),
     loadRosa(),
-    plaque.decode(),
+    loadImage('/assets/meridian.webp'),
   ]);
   const temp = document.createElement('canvas');
   temp.width = img.width;

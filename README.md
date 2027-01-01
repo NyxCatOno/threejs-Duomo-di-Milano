@@ -124,6 +124,8 @@ Browser checks use a local Chrome installation and the development server on por
 
 The production build splits textures of 1.5 MB or larger into content-addressed files under `dist/textures/`. The browser reassembles the original encoded bytes before decoding. Run `node scripts/verify-textures.mjs` after building to check the deployed format against the source images.
 
+On HTTPS the browser checks each texture against its SHA-256 digest. Only a timed-out image request can trigger a download of that same image from this project's [pinned public snapshot](https://github.com/NyxCatOno/Duomo-di-Milano/tree/058f6f02db164a9b598cdd66a6289203e4e7e194/public). The request omits credentials and the referring URL. A mismatch discards the bytes and retries the primary site. Update the snapshot in `src/textureBytes.ts` after publishing changes to the source textures.
+
 The live site serves `dist/` through [Cloudflare Workers static assets](wrangler.jsonc). The custom domain belongs to this deployment. Change the Worker name and domain before deploying a fork.
 
 The street meshes are generated with `node scripts/piazza-crowd.mjs` and `node scripts/rosa.mjs`. To rebuild the frieze, put the credited DSC02631 and DSC02634 photographs in a local directory as `1701516.jpg` and `1701539.jpg`. Run `node scripts/rosa-relief.mjs path/to/directory`. Keep original photographs outside the public assets.

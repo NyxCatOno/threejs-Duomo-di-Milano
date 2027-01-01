@@ -1,3 +1,4 @@
+import { MaterialLoader } from './textureDelivery.ts';
 import * as T from 'three/webgpu';
 import { attribute, float, mix, smoothstep, texture, uv, vec2, vec3 } from 'three/tsl';
 import { piazzaShadow } from './piazzaShadow.ts';
@@ -102,7 +103,7 @@ export default async function visitors(scene: T.Scene) {
   const [forms, wardrobe, atlas] = await Promise.all([
     loadForms(),
     streetWardrobe(),
-    new T.TextureLoader().loadAsync('/visitors/complexions.webp'),
+    new MaterialLoader().loadAsync('/visitors/complexions.webp'),
   ]);
   atlas.colorSpace = T.SRGBColorSpace;
   atlas.anisotropy = 4;

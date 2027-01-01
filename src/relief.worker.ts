@@ -1,9 +1,8 @@
+import { textureBytes } from './textureBytes.ts';
 // Relief samples belong to a single tile. Release the decoded bitmap before returning.
 self.onmessage = async ({ data }: { data: string }) => {
   try {
-    const response = await fetch(data);
-    if (!response.ok) throw new Error(String(response.status));
-    const image = await createImageBitmap(await response.blob());
+    const image = await createImageBitmap(await textureBytes(data));
     const { width, height } = image;
     const canvas = new OffscreenCanvas(width, height);
     const c = canvas.getContext('2d')!;

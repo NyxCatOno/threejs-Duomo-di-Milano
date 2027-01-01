@@ -14,7 +14,12 @@ export default defineConfig(({ command }) => {
   for (const file of readdirSync(assets).sort()) {
     if (!/\.(png|webp)$/.test(file)) continue;
     const input = readFileSync(resolve(assets, file));
-    if (input.length < 1500000) continue;
+    const key = '/assets/' + file;
+    const sha256 = createHash('sha256').update(input).digest('hex');
+    if (input.length < 1500000) {
+      manifest[key] = { bytes: input.length, urls: [key], sha256 };
+      continue;
+    }
     const urls = [];
     for (let start = 0; start < input.length; start += 800000) {
       const source = input.subarray(start, start + 800000);
@@ -23,10 +28,16 @@ export default defineConfig(({ command }) => {
       parts.push({ fileName, source });
       urls.push('/' + fileName);
     }
-    const key = '/assets/' + file;
-    manifest[key] = { bytes: input.length, urls };
+    manifest[key] = { bytes: input.length, urls, sha256 };
     originals.push(file);
   }
+  const portrait = '/visitors/complexions.webp';
+  const skin = readFileSync('public' + portrait);
+  manifest[portrait] = {
+    bytes: skin.length,
+    urls: [portrait],
+    sha256: createHash('sha256').update(skin).digest('hex'),
+  };
   return {
     define: { __MILANO_TEXTURES__: JSON.stringify(manifest) },
     plugins: [
