@@ -1,0 +1,410 @@
+DUOMO DI MILANO    /    Photographic sources
+
+Cropped, rectified, resampled or colour-adjusted details of the following images
+are used for relief, stained glass and paintings. No endorsement is implied.
+
+niches.webp, niches.png — detail studies from Columns of Milan Cathedral
+and Chancel and Altar of Milan Cathedral, Nave of Milan Cathedral and Left Nave,
+Milan Cathedral by Julian Lupyan. Perspective correction and inferred local relief.
+The 24 architectural surround samples are reused. Each of the 416 figures has its own geometry.
+https://commons.wikimedia.org/wiki/File:Nave_of_Milan_Cathedral.jpg
+https://commons.wikimedia.org/wiki/File:Left_Nave,_Milan_Cathedral.jpg
+https://commons.wikimedia.org/wiki/File:Columns_of_Milan_Cathedral.jpg
+https://commons.wikimedia.org/wiki/File:Chancel_and_Altar_of_Milan_Cathedral.jpg
+CC0   https://creativecommons.org/publicdomain/zero/1.0/
+
+sole, panes, clerestory-0 through clerestory-2, wing-north, wing-south, frontal, choir-south, passion, saints — Chancel and Altar of Milan Cathedral.jpg by Julian Lupyan
+https://commons.wikimedia.org/wiki/File:Chancel_and_Altar_of_Milan_Cathedral.jpg
+CC0   https://creativecommons.org/publicdomain/zero/1.0/
+
+cast, tympanum, soffit.webp and soffit.png (16 rectified fields) — Door of Milan Cathedral, 2025.jpg by Julian Lupyan
+https://commons.wikimedia.org/wiki/File:Door_of_Milan_Cathedral,_2025.jpg
+CC0   https://creativecommons.org/publicdomain/zero/1.0/
+
+predella.png, predella.webp — Central gate of the Milan Cathedral.jpg by Kiril Simeonovski
+https://commons.wikimedia.org/wiki/File:Central_gate_of_the_Milan_Cathedral.jpg
+CC BY-SA 3.0   https://creativecommons.org/licenses/by-sa/3.0/
+
+vetrate.webp — Milano, Duomo, Vetrata del Vecchio Testamento, navata destra, XV secolo 01.JPG by Carlo Dell'Orto
+https://commons.wikimedia.org/wiki/File:Milano,_Duomo,_Vetrata_del_Vecchio_Testamento,_navata_destra,_XV_secolo_01.JPG
+CC BY-SA 3.0   https://creativecommons.org/licenses/by-sa/3.0/
+
+vetrate.webp — Milano, Duomo, Vetrata delle Glorie della Vergine, di Giovanni da Monte, navata sinistra, XVI secolo 10.JPG by Carlo Dell'Orto
+https://commons.wikimedia.org/wiki/File:Milano,_Duomo,_Vetrata_delle_Glorie_della_Vergine,_di_Giovanni_da_Monte,_navata_sinistra,_XVI_secolo_10.JPG
+CC BY-SA 3.0   https://creativecommons.org/licenses/by-sa/3.0/
+
+vetrate.webp — Milano, Duomo, Vetrata di San Giuseppe di Valerio Perfundavalle da Lovanio, navata sinistra, XVI secolo 11.JPG by Carlo Dell'Orto
+https://commons.wikimedia.org/wiki/File:Milano,_Duomo,_Vetrata_di_San_Giuseppe_di_Valerio_Perfundavalle_da_Lovanio,_navata_sinistra,_XVI_secolo_11.JPG
+CC BY-SA 3.0   https://creativecommons.org/licenses/by-sa/3.0/
+
+vetrate.webp — Milano, Duomo,Vetrate absidali dell'Apocalisse, XIX secolo 07.JPG by Carlo Dell'Orto
+https://commons.wikimedia.org/wiki/File:Milano,_Duomo,Vetrate_absidali_dell'Apocalisse,_XIX_secolo_07.JPG
+CC BY-SA 3.0   https://creativecommons.org/licenses/by-sa/3.0/
+
+vetrate.webp — Milano, Duomo,Vetrate absidali del Vecchio Testamento, XIX secolo 10.JPG by Carlo Dell'Orto
+https://commons.wikimedia.org/wiki/File:Milano,_Duomo,Vetrate_absidali_del_Vecchio_Testamento,_XIX_secolo_10.JPG
+CC BY-SA 3.0   https://creativecommons.org/licenses/by-sa/3.0/
+
+vetrate.webp — Milano, Duomo,Vetrate absidali del Nuovo Testamento, XIX secolo 05.JPG by Carlo Dell'Orto
+https://commons.wikimedia.org/wiki/File:Milano,_Duomo,Vetrate_absidali_del_Nuovo_Testamento,_XIX_secolo_05.JPG
+CC BY-SA 3.0   https://creativecommons.org/licenses/by-sa/3.0/
+
+Adapted images predella.png, predella.webp are shared under
+Creative Commons Attribution-ShareAlike 3.0 Unported.
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Spire numbers, names and approximate marker locations
+Veneranda Fabbrica del Duomo di Milano
+https://www.duomomilano.it/dona/adotta-una-guglia/
+
+Software and font notices are in licenses.txt.
+
+Roof sculpture profiles in statues/roof-*.bin
+Based on silhouettes in View west along Duomo roof, Milan by Daniel Case
+https://commons.wikimedia.org/wiki/File:View_west_along_Duomo_roof,_Milan.jpg
+Cropped and segmented, interpreted as unmeasured volumes and remeshed.
+These adapted profiles are shared under CC BY-SA 3.0 Unported.
+https://creativecommons.org/licenses/by-sa/3.0/
+
+The ten Daniel Case adaptations are roof-0 through roof-9.
+For roof-10 through roof-19 the source is Julian Lupyan's Milan Cathedral, Façade, 2025.
+https://commons.wikimedia.org/wiki/File:Milan_Cathedral,_Fa%C3%A7ade,_2025.jpg
+Source photograph under CC0. The same CC BY-SA 3.0 terms apply to these new mesh files.
+
+Carved fields of the west elevation
+Each source was cropped, rectified, tone-mapped and transformed into a
+shallow relief. The projected depths and positions are estimates.
+Adaptations in carvings.webp, carvings.png and lunette* are shared
+under CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+The following links identify the original photographs and their terms.
+
+carvings, upper and lower side panels, 14 niche and window details — Milan Cathedral, Façade, 2025 by Julian Lupyan
+https://commons.wikimedia.org/wiki/File:Milan_Cathedral,_Fa%C3%A7ade,_2025.jpg
+CC0 https://creativecommons.org/publicdomain/zero/1.0/
+
+carvings, plinth panels — 20170706 MilanoDuomo 9284 (36608021081).jpg by Ray Swi-hymn from Sijhih-Taipei, Taiwan
+https://commons.wikimedia.org/wiki/File:20170706_MilanoDuomo_9284_(36608021081).jpg
+CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/
+
+carvings, jambs and masks — Portale - Duomo (Milano) 2022.jpg by Terragio67
+https://commons.wikimedia.org/wiki/File:Portale_-_Duomo_(Milano)_2022.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+
+carvings, four brackets and winged head — Milano Cattedrale di Santa Maria Nascente Fassade Tympanon.jpg by Zairon
+https://commons.wikimedia.org/wiki/File:Milano_Cattedrale_di_Santa_Maria_Nascente_Fassade_Tympanon.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+
+lunette, stone panel — Milano - Duomo di Milano - 2023-09-15 19-10-22 001.jpg by Liridon
+https://commons.wikimedia.org/wiki/File:Milano_-_Duomo_di_Milano_-_2023-09-15_19-10-22_001.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+
+ambo-north and ambo-south — Chancel and Altar of Milan Cathedral.jpg by Julian Lupyan
+Rectified, tone-mapped and mapped to the corresponding arcs of the two pulpits.
+https://commons.wikimedia.org/wiki/File:Chancel_and_Altar_of_Milan_Cathedral.jpg
+CC0 https://creativecommons.org/publicdomain/zero/1.0/
+
+Milan building footprints © OpenStreetMap contributors, ODbL 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+Derived footprints distributed as milano.json in the site root.
+https://api.openstreetmap.org/api/0.6/map?bbox=9.1866,45.4621,9.1957,45.4665
+Facade details, shop fronts, roofs, inlays and the equestrian monument are
+interpretive 3D studies. Building heights not tagged in the source are estimated.
+
+Additional surface and window studies. Attribution by original work follows.
+
+reference only — Candoglia duomo.jpg by Bramfab
+https://commons.wikimedia.org/wiki/File:Candoglia_duomo.jpg
+CC BY-SA 3.0  http://creativecommons.org/licenses/by-sa/3.0/
+
+ashlar.webp and wall figures — Exterior of the Duomo (Milan) - Statues-2.jpg by Yair Haklai
+https://commons.wikimedia.org/wiki/File:Exterior_of_the_Duomo_(Milan)_-_Statues-2.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0
+
+vetrate.webp V07 — Milano Duomo window7 top 016 3259.jpg by Ludvig14
+https://commons.wikimedia.org/wiki/File:Milano_Duomo_window7_top_016_3259.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0
+
+vetrate.webp V36 — Milano Duomo window36 top 016 3238.jpg by Ludvig14
+https://commons.wikimedia.org/wiki/File:Milano_Duomo_window36_top_016_3238.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0
+
+wall figure — A statue at exterior of the Duomo (Milan)-4.jpg by Yair Haklai
+https://commons.wikimedia.org/wiki/File:A_statue_at_exterior_of_the_Duomo_(Milan)-4.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0
+
+vetrate.webp V32 — Milano Duomo Sant'AmbrogioWindow 016 3286.jpg by Ludvig14
+https://commons.wikimedia.org/wiki/File:Milano_Duomo_Sant%27AmbrogioWindow_016_3286.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0
+
+wall figure — Exterior of the Duomo (Milan) - Statues-3.jpg by Yair Haklai
+https://commons.wikimedia.org/wiki/File:Exterior_of_the_Duomo_(Milan)_-_Statues-3.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0
+
+vetrate.webp V37 — Milano, Duomo, Vetrata di san Michele Arcangelo, navata sinistra, XX secolo 08.JPG by Carlo Dell'Orto
+https://commons.wikimedia.org/wiki/File:Milano,_Duomo,_Vetrata_di_san_Michele_Arcangelo,_navata_sinistra,_XX_secolo_08.JPG
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0
+
+vetrate.webp V03 — Milano Duomo window3 bottom2 016 3212.jpg by Ludvig14
+https://commons.wikimedia.org/wiki/File:Milano_Duomo_window3_bottom2_016_3212.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0
+
+reference only — Statue - Pinnacles of the Duomo - Milan 2014 (2).jpg by José Luiz
+https://commons.wikimedia.org/wiki/File:Statue_-_Pinnacles_of_the_Duomo_-_Milan_2014_(2).jpg
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0
+
+ashlar.webp, saints-wall.webp, saints-wall.png, outlines.json, quarries.webp
+(mosaic of small fragments from vetrate.webp), and the updated vetrate.webp atlas are
+perspective-corrected, cropped, colour-adjusted and/or modelled adaptations.
+The new adaptations are shared under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Visitors — local Atlantis project by NyxCatOno (2026).
+Unmodified visitors/people.bin, including six adult forms based on MakeHuman hm08.
+See visitors/LICENSE.txt for the full licence including redistribution conditions.
+https://www.makehumancommunity.org/mpfb/faq/build_other_chargen.html
+
+Portraits — local Atlantis project by NyxCatOno (2026).
+visages.bin, portraitShade.bin, complexions.webp (unmodified). Adapted
+people, peopleMesh, lips, identity, braid, scalp and coiffure routines in
+src/portrait. capital-indices.json is a topology reduction from people.bin.
+These derivatives retain the original terms and exclusions, see visitors/LICENSE.txt.
+
+Additional architectural studies. Plates are resized or cropped versions under
+the licence of each photograph. Photographic adaptations used in the site are
+distributed under CC BY-SA 4.0. The two are separate from the visitor assets.
+https://creativecommons.org/licenses/by-sa/4.0/
+ashlar.webp, saints-wall.webp, saints-wall.png, outlines.json use masonry and
+seven clothed figures from Yair Haklai's exterior images 4–7.
+vetrate.webp contains perspective-corrected excerpts of Carlo Dell'Orto's
+Saint Catherine (southern transept) and Saint Michael (upper register).
+repousse.webp and repousse.png are rectified crops and inferred relief from Scurolo.
+All other new photographs are for comparison only.
+
+Scurolo — Scurolo of Saint Carlo.jpg
+Carlo Dell'Orto · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Scurolo_of_Saint_Carlo.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+W110485703 — Interior of the Duomo (Milan)-Columns.jpg
+Yair Haklai · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Interior_of_the_Duomo_(Milan)-Columns.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+W110512315 — Exterior of the Duomo (Milan) - Statues-4.jpg
+Yair Haklai · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Exterior_of_the_Duomo_(Milan)_-_Statues-4.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+W25478518 — Milano, Duomo, vetrata con le Storie dei Santi Quattro Coronati, di Pellegrino Tibaldi , navata sinistra, XVI secolo 09.JPG
+Carlo Dell'Orto · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Milano,_Duomo,_vetrata_con_le_Storie_dei_Santi_Quattro_Coronati,_di_Pellegrino_Tibaldi_,_navata_sinistra,_XVI_secolo_09.JPG
+https://creativecommons.org/licenses/by-sa/3.0
+
+W110512427 — Exterior of the Duomo (Milan) - Statues-5.jpg
+Yair Haklai · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Exterior_of_the_Duomo_(Milan)_-_Statues-5.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+W25478517 — Milano, Duomo, Vetrata di san Michele Arcangelo, navata sinistra, XX secolo 07.JPG
+Carlo Dell'Orto · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Milano,_Duomo,_Vetrata_di_san_Michele_Arcangelo,_navata_sinistra,_XX_secolo_07.JPG
+https://creativecommons.org/licenses/by-sa/3.0
+
+W110524018 — Exterior of the Duomo (Milan) - Statues-6.jpg
+Yair Haklai · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Exterior_of_the_Duomo_(Milan)_-_Statues-6.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+W25478513 — Milano, Duomo, Vetrata di santa Caterina, Braccio sud del transetto, XVI secolo 05.JPG
+Carlo Dell'Orto · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Milano,_Duomo,_Vetrata_di_santa_Caterina,_Braccio_sud_del_transetto,_XVI_secolo_05.JPG
+https://creativecommons.org/licenses/by-sa/3.0
+
+W110524062 — Exterior of the Duomo (Milan) - Statues-7.jpg
+Yair Haklai · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Exterior_of_the_Duomo_(Milan)_-_Statues-7.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+W50974112 — Interior of the Duomo (44).jpg
+Darafsh · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Interior_of_the_Duomo_(44).jpg
+https://creativecommons.org/licenses/by-sa/3.0
+
+W29744078 — Milan Cathedral 2013-09-18 (05).jpg
+Max_Ryazanov · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Milan_Cathedral_2013-09-18_(05).jpg
+https://creativecommons.org/licenses/by-sa/3.0
+
+Milan — marble inlay, meridian, V10 and the southern sacristy
+
+Thumbnails are resized from the files below, under their respective terms.
+W178827655: additional wall samples for ashlar.webp, cropped and normalised (CC0).
+W25688047, W25688049: cropped, registered glass panels, vetrate.webp, CC BY-SA 3.0.
+W189095936, W189095937: rectified details, relief data and photo-derived meshes, vestry.webp and vestry.png, CC BY-SA 4.0.
+W84447516, W84447517: marble inlay studies. W148615931, W148615932: solar meridian studies.
+
+W178827655 — Milan Cathedral, floor.jpg
+Gerda Arendt · CC0
+https://commons.wikimedia.org/wiki/File:Milan_Cathedral,_floor.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+W25688047 — Milano, Duomo, Vetrata di san Giacomo Maggiore, navata destra, XVI secolo 03.JPG
+Carlo Dell'Orto · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Milano,_Duomo,_Vetrata_di_san_Giacomo_Maggiore,_navata_destra,_XVI_secolo_03.JPG
+https://creativecommons.org/licenses/by-sa/3.0
+
+W189095937 — Duomo (Milan) - Southern Vestry portal, Hans von Fernach 01.jpg
+Carlo Dell'Orto · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Duomo_(Milan)_-_Southern_Vestry_portal,_Hans_von_Fernach_01.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+W148615931 — Sun beam approaching the meridional line in the Duomo (Milan).jpg
+Alaexis · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Sun_beam_approaching_the_meridional_line_in_the_Duomo_(Milan).jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+W84447516 — Milano Cattedrale di Santa Maria Nascente Innen Langhaus Fußboden 1.jpg
+Zairon · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Milano_Cattedrale_di_Santa_Maria_Nascente_Innen_Langhaus_Fu%C3%9Fboden_1.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+W25688049 — Milano, Duomo, Vetrata di san Giacomo Maggiore, navata destra, XVI secolo 02.JPG
+Carlo Dell'Orto · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Milano,_Duomo,_Vetrata_di_san_Giacomo_Maggiore,_navata_destra,_XVI_secolo_02.JPG
+https://creativecommons.org/licenses/by-sa/3.0
+
+W189095936 — Duomo (Milan) - Southern Vestry portal, Hans von Fernach 02.jpg
+Carlo Dell'Orto · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Duomo_(Milan)_-_Southern_Vestry_portal,_Hans_von_Fernach_02.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+W84447517 — Milano Cattedrale di Santa Maria Nascente Innen Langhaus Fußboden 2.jpg
+Zairon · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Milano_Cattedrale_di_Santa_Maria_Nascente_Innen_Langhaus_Fu%C3%9Fboden_2.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+W148615932 — Sun beam shining through a hole in the roof of the Duomo (Milan).jpg
+Alaexis · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Sun_beam_shining_through_a_hole_in_the_roof_of_the_Duomo_(Milan).jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+Additional photographic records used with the studies above
+
+W178827655: rectified devotional standard and tablets, brightness/flash correction, banner.webp, CC0.
+W84447517: six crops with white normalisation, tarsie.webp and inlay surface, CC BY-SA 4.0.
+W25688048: rectified upper V10 scenes, vetrate.webp, CC BY-SA 3.0.
+W73005119 and W189095938: south lintel and corner crops, relief data and photo-derived meshes, CC BY-SA 4.0.
+W3218062 and W3218065: rectified lunette, heads and medallions in vestry.webp and vestry.png and corresponding relief geometry, CC BY-SA 2.5 Italy. These northern fields are separate from the southern door. W3218064: reference only.
+The field-by-field locations are recorded in research/detail/vestry.json.
+
+W3218062 — 4362 - Milano, Duomo - Giacomo da Campione, Portale sagrestia Nord (1389) - Foto Giovanni Dall'Orto, 6-Dec-2007.jpg
+Giovanni Dall'Orto · CC BY-SA 2.5 it
+https://commons.wikimedia.org/wiki/File:4362_-_Milano,_Duomo_-_Giacomo_da_Campione,_Portale_sagrestia_Nord_(1389)_-_Foto_Giovanni_Dall%27Orto,_6-Dec-2007.jpg
+https://creativecommons.org/licenses/by-sa/2.5/it/deed.en
+
+W3218064 — 4364 - Milano, Duomo - Giacomo da Campione, Portale sagrestia Nord (1389) - Foto Giovanni Dall'Orto, 6-Dec-2007.jpg
+Giovanni Dall'Orto · CC BY-SA 2.5 it
+https://commons.wikimedia.org/wiki/File:4364_-_Milano,_Duomo_-_Giacomo_da_Campione,_Portale_sagrestia_Nord_(1389)_-_Foto_Giovanni_Dall%27Orto,_6-Dec-2007.jpg
+https://creativecommons.org/licenses/by-sa/2.5/it/deed.en
+
+W3218065 — 4365 - Milano, Duomo - Giacomo da Campione, Portale sagrestia Nord (1389) - Foto Giovanni Dall'Orto, 6-Dec-2007.jpg
+Giovanni Dall'Orto · CC BY-SA 2.5 it
+https://commons.wikimedia.org/wiki/File:4365_-_Milano,_Duomo_-_Giacomo_da_Campione,_Portale_sagrestia_Nord_(1389)_-_Foto_Giovanni_Dall%27Orto,_6-Dec-2007.jpg
+https://creativecommons.org/licenses/by-sa/2.5/it/deed.en
+
+W73005119 — Duomo (Milan) - Southern Vestry portal.jpg
+Carlo Dell'Orto · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Duomo_(Milan)_-_Southern_Vestry_portal.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+W189095938 — Duomo (Milan) - Southern Vestry portal, Hans von Fernach 03.jpg
+Carlo Dell'Orto · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Duomo_(Milan)_-_Southern_Vestry_portal,_Hans_von_Fernach_03.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+W25688048 — Milano, Duomo, Vetrata di san Giacomo Maggiore, navata destra, XVI secolo 01.JPG
+Carlo Dell'Orto · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Milano,_Duomo,_Vetrata_di_san_Giacomo_Maggiore,_navata_destra,_XVI_secolo_01.JPG
+https://creativecommons.org/licenses/by-sa/3.0
+
+Northern portal canopy and solar meridian
+
+W3218059: upper shrine, frieze and circular motif, rectified and displaced. Separate Attribution fields of vestry.webp and vestry.png.
+W2149048 and W2149062: Capricorn and returned border on the north wall in meridian.webp. Attribution to Giovanni Dall'Orto.
+W148615931: Cancer and Leo crops on the pavement in meridian.webp, Alaexis, CC BY-SA 4.0. See research/detail/meridian.json for individual regions.
+
+W2149048 — 6849 - Milano - Duomo - Estremità meridiana solare - Foto di Giovanni Dall'Orto - 8-march-2007.jpg
+Giovanni Dall'Orto (G.dallorto) · Attribution
+https://commons.wikimedia.org/wiki/File:6849_-_Milano_-_Duomo_-_Estremit%C3%A0_meridiana_solare_-_Foto_di_Giovanni_Dall%27Orto_-_8-march-2007.jpg
+https://commons.wikimedia.org/wiki/File:6849_-_Milano_-_Duomo_-_Estremit%C3%A0_meridiana_solare_-_Foto_di_Giovanni_Dall%27Orto_-_8-march-2007.jpg#Licensing
+
+W3218059 — 4360 - Milano, Duomo - Giacomo da Campione, Portale sagrestia Nord (1389) - Foto Giovanni Dall'Orto, 6-Dec-2007.jpg
+Giovanni Dall'Orto (G.dallorto) · Attribution
+https://commons.wikimedia.org/wiki/File:4360_-_Milano,_Duomo_-_Giacomo_da_Campione,_Portale_sagrestia_Nord_(1389)_-_Foto_Giovanni_Dall%27Orto,_6-Dec-2007.jpg
+https://commons.wikimedia.org/wiki/File:4360_-_Milano,_Duomo_-_Giacomo_da_Campione,_Portale_sagrestia_Nord_(1389)_-_Foto_Giovanni_Dall%27Orto,_6-Dec-2007.jpg#Licensing
+
+W2149062 — 6849 - Milano - Duomo - Estremità meridiana solare - Foto di Giovanni Dall'Orto - 29-jan-2007.jpg
+Giovanni Dall'Orto (G.dallorto) · Attribution
+https://commons.wikimedia.org/wiki/File:6849_-_Milano_-_Duomo_-_Estremit%C3%A0_meridiana_solare_-_Foto_di_Giovanni_Dall%27Orto_-_29-jan-2007.jpg
+https://commons.wikimedia.org/wiki/File:6849_-_Milano_-_Duomo_-_Estremit%C3%A0_meridiana_solare_-_Foto_di_Giovanni_Dall%27Orto_-_29-jan-2007.jpg#Licensing
+
+
+Medici monument, south transept. All details and measurements are estimates.
+W53644291 — projected as medeghino.webp with tone correction and resampling.
+Architectural fields, UVs, crest and general/upper figure profiles derived
+from Daniel Case's work are available under CC BY-SA 3.0.
+W1584354, W1584359, W1584357 and W1584358 — isolated and rescaled in
+allegorie.webp. Those fields, UVs and seated profiles based on the photos
+of Giovanni Dall'Orto are available under CC BY-SA 2.5 IT.
+The other four works in this section are included for visual comparison.
+Gallery images are resized for display. The same licence as each original
+applies to its preview. Relevant source and licence links follow.
+
+W53644291 — Gian Giacomo Medici grave in Milan Duomo.jpg
+Daniel Case · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Gian_Giacomo_Medici_grave_in_Milan_Duomo.jpg
+https://creativecommons.org/licenses/by-sa/3.0
+
+W50977149 — Interior of the Duomo (184).jpg
+Darafsh · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Interior_of_the_Duomo_(184).jpg
+https://creativecommons.org/licenses/by-sa/3.0
+
+W118097079 — Tomb of Gian Giacomo Medici detto il Medeghino, Duomo di Milano (30820636205).jpg
+Dimitris Kamaras from Athens, Greece · CC BY 2.0
+https://commons.wikimedia.org/wiki/File:Tomb_of_Gian_Giacomo_Medici_detto_il_Medeghino,_Duomo_di_Milano_(30820636205).jpg
+https://creativecommons.org/licenses/by/2.0
+
+W1584346 — IMG 3713 - Milano - Duomo - Monumento Gian Giacomo Medici - Foto di Giovanni Dall'Orto - 13-jan-2007.jpg
+Giovanni Dall'Orto · CC BY-SA 2.5 it
+https://commons.wikimedia.org/wiki/File:IMG_3713_-_Milano_-_Duomo_-_Monumento_Gian_Giacomo_Medici_-_Foto_di_Giovanni_Dall%27Orto_-_13-jan-2007.jpg
+https://creativecommons.org/licenses/by-sa/2.5/it/deed.en
+
+W1584353 — IMG 3714 - Milano - Duomo - Monumento Gian Giacomo Medici - Foto di Giovanni Dall'Orto - 13-jan-2007.jpg
+Giovanni Dall'Orto · CC BY-SA 2.5 it
+https://commons.wikimedia.org/wiki/File:IMG_3714_-_Milano_-_Duomo_-_Monumento_Gian_Giacomo_Medici_-_Foto_di_Giovanni_Dall%27Orto_-_13-jan-2007.jpg
+https://creativecommons.org/licenses/by-sa/2.5/it/deed.en
+
+W1584354 — IMG 3716 - Milano - Duomo - Monumento Gian Giacomo Medici - Foto di Giovanni Dall'Orto - 13-jan-2007.jpg
+Giovanni Dall'Orto · CC BY-SA 2.5 it
+https://commons.wikimedia.org/wiki/File:IMG_3716_-_Milano_-_Duomo_-_Monumento_Gian_Giacomo_Medici_-_Foto_di_Giovanni_Dall%27Orto_-_13-jan-2007.jpg
+https://creativecommons.org/licenses/by-sa/2.5/it/deed.en
+
+W1584357 — IMG 3718 - Milano - Duomo - Monumento Gian Giacomo Medici - Foto di Giovanni Dall'Orto - 13-jan-2007.jpg
+Giovanni Dall'Orto · CC BY-SA 2.5 it
+https://commons.wikimedia.org/wiki/File:IMG_3718_-_Milano_-_Duomo_-_Monumento_Gian_Giacomo_Medici_-_Foto_di_Giovanni_Dall%27Orto_-_13-jan-2007.jpg
+https://creativecommons.org/licenses/by-sa/2.5/it/deed.en
+
+W1584358 — IMG 3719 - Milano - Duomo - Monumento Gian Giacomo Medici - Foto di Giovanni Dall'Orto - 13-jan-2007.jpg
+Giovanni Dall'Orto · CC BY-SA 2.5 it
+https://commons.wikimedia.org/wiki/File:IMG_3719_-_Milano_-_Duomo_-_Monumento_Gian_Giacomo_Medici_-_Foto_di_Giovanni_Dall%27Orto_-_13-jan-2007.jpg
+https://creativecommons.org/licenses/by-sa/2.5/it/deed.en
+
+W1584359 — IMG 3720 - Milano - Duomo - Monumento Gian Giacomo Medici - Foto di Giovanni Dall'Orto - 13-jan-2007.jpg
+Giovanni Dall'Orto · CC BY-SA 2.5 it
+https://commons.wikimedia.org/wiki/File:IMG_3720_-_Milano_-_Duomo_-_Monumento_Gian_Giacomo_Medici_-_Foto_di_Giovanni_Dall%27Orto_-_13-jan-2007.jpg
+https://creativecommons.org/licenses/by-sa/2.5/it/deed.en
+
+Milan interface adapted from the local Atlantis project.
+Copyright (c) 2026 NyxCatOno. See /visitors/LICENSE.txt for MITNC-1.0 terms.

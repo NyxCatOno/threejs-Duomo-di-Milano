@@ -1,0 +1,366 @@
+{
+  "facade": {
+    "width": 5838,
+    "height": 3925
+  },
+  "piazza": {
+    "width": 4164,
+    "height": 3129
+  },
+  "nave": {
+    "width": 5970,
+    "height": 4000
+  },
+  "roof": {
+    "width": 3998,
+    "height": 3308
+  },
+  "Chancel": {
+    "width": 5778,
+    "height": 3852
+  },
+  "Columns": {
+    "width": 5806,
+    "height": 3871
+  },
+  "The": {
+    "width": 3886,
+    "height": 5573
+  },
+  "Flying": {
+    "width": 5205,
+    "height": 4000
+  },
+  "Stained": {
+    "width": 6000,
+    "height": 4000
+  },
+  "Door": {
+    "width": 3874,
+    "height": 5857
+  },
+  "Spires": {
+    "width": 3291,
+    "height": 5034
+  },
+  "Left": {
+    "width": 3846,
+    "height": 5950
+  },
+  "Various": {
+    "width": 6000,
+    "height": 4000
+  },
+  "Statue": {
+    "width": 3723,
+    "height": 5707
+  },
+  "Gate": {
+    "width": 2589,
+    "height": 3118
+  },
+  "Vecchio": {
+    "width": 2928,
+    "height": 4601
+  },
+  "Glorie": {
+    "width": 4608,
+    "height": 3072
+  },
+  "Giuseppe": {
+    "width": 3072,
+    "height": 4608
+  },
+  "Apocalisse": {
+    "width": 4608,
+    "height": 3072
+  },
+  "Testamento": {
+    "width": 4564,
+    "height": 2349
+  },
+  "Nuovo": {
+    "width": 4608,
+    "height": 3072
+  },
+  "Cripta": {
+    "width": 5315,
+    "height": 3543
+  },
+  "Scurolo": {
+    "width": 3072,
+    "height": 3109
+  },
+  "Fonte": {
+    "width": 1600,
+    "height": 1200
+  },
+  "Fonte2": {
+    "width": 1600,
+    "height": 1200
+  },
+  "Vetrate": {
+    "width": 396,
+    "height": 528
+  },
+  "Plan": {
+    "width": 101,
+    "height": 171
+  },
+  "W110514417": {
+    "width": 2448,
+    "height": 3264
+  },
+  "W32116739": {
+    "width": 2562,
+    "height": 1707
+  },
+  "W138038051": {
+    "width": 5064,
+    "height": 3961
+  },
+  "W110454371": {
+    "width": 3264,
+    "height": 2448
+  },
+  "W20151945": {
+    "width": 1728,
+    "height": 2304
+  },
+  "W20151950": {
+    "width": 2304,
+    "height": 1728
+  },
+  "W56341092": {
+    "width": 2702,
+    "height": 3603
+  },
+  "W124726369": {
+    "width": 3550,
+    "height": 5550
+  },
+  "W137647363": {
+    "width": 5493,
+    "height": 4000
+  },
+  "W83929557": {
+    "width": 4140,
+    "height": 3311
+  },
+  "W20603343": {
+    "width": 10686,
+    "height": 4487
+  },
+  "W110465246": {
+    "width": 3264,
+    "height": 2448
+  },
+  "W118095528": {
+    "width": 3456,
+    "height": 4608
+  },
+  "W82753733": {
+    "width": 3840,
+    "height": 5760
+  },
+  "W82753732": {
+    "width": 3840,
+    "height": 5760
+  },
+  "W84475294": {
+    "width": 3417,
+    "height": 4200
+  },
+  "W84475301": {
+    "width": 3368,
+    "height": 4534
+  },
+  "W15520915": {
+    "width": 450,
+    "height": 600
+  },
+  "W110512174": {
+    "width": 2448,
+    "height": 3264
+  },
+  "W128027539": {
+    "width": 2962,
+    "height": 5712
+  },
+  "W128031413": {
+    "width": 2639,
+    "height": 5832
+  },
+  "W110511624": {
+    "width": 2448,
+    "height": 3264
+  },
+  "W128030384": {
+    "width": 2373,
+    "height": 10294
+  },
+  "W110512244": {
+    "width": 2448,
+    "height": 3264
+  },
+  "W25478516": {
+    "width": 3072,
+    "height": 4608
+  },
+  "W128026979": {
+    "width": 2966,
+    "height": 4256
+  },
+  "W32116756": {
+    "width": 1604,
+    "height": 2520
+  },
+  "W110485703": {
+    "width": 3264,
+    "height": 2448
+  },
+  "W110512315": {
+    "width": 2448,
+    "height": 3264
+  },
+  "W25478518": {
+    "width": 2368,
+    "height": 4598
+  },
+  "W110512427": {
+    "width": 2448,
+    "height": 3264
+  },
+  "W25478517": {
+    "width": 3072,
+    "height": 4608
+  },
+  "W110524018": {
+    "width": 2448,
+    "height": 3264
+  },
+  "W25478513": {
+    "width": 2927,
+    "height": 4279
+  },
+  "W110524062": {
+    "width": 2448,
+    "height": 3264
+  },
+  "W50974112": {
+    "width": 4928,
+    "height": 3264
+  },
+  "W29744078": {
+    "width": 1723,
+    "height": 1149
+  },
+  "W178827655": {
+    "width": 4000,
+    "height": 3000
+  },
+  "W25688047": {
+    "width": 3072,
+    "height": 4608
+  },
+  "W189095937": {
+    "width": 3072,
+    "height": 4096
+  },
+  "W148615931": {
+    "width": 4032,
+    "height": 3024
+  },
+  "W84447516": {
+    "width": 4310,
+    "height": 3442
+  },
+  "W25688049": {
+    "width": 3072,
+    "height": 4608
+  },
+  "W189095936": {
+    "width": 4096,
+    "height": 3072
+  },
+  "W84447517": {
+    "width": 4488,
+    "height": 3406
+  },
+  "W148615932": {
+    "width": 4032,
+    "height": 3024
+  },
+  "W3218062": {
+    "width": 2048,
+    "height": 1360
+  },
+  "W3218064": {
+    "width": 2048,
+    "height": 1360
+  },
+  "W3218065": {
+    "width": 2007,
+    "height": 1329
+  },
+  "W73005119": {
+    "width": 4608,
+    "height": 3072
+  },
+  "W189095938": {
+    "width": 4096,
+    "height": 3072
+  },
+  "W25688048": {
+    "width": 2871,
+    "height": 2871
+  },
+  "W2149048": {
+    "width": 1369,
+    "height": 1174
+  },
+  "W3218059": {
+    "width": 1076,
+    "height": 1984
+  },
+  "W2149062": {
+    "width": 1536,
+    "height": 2048
+  },
+  "W53644291": {
+    "width": 3636,
+    "height": 5280
+  },
+  "W50977149": {
+    "width": 4928,
+    "height": 3264
+  },
+  "W118097079": {
+    "width": 3456,
+    "height": 4608
+  },
+  "W1584346": {
+    "width": 1493,
+    "height": 1357
+  },
+  "W1584353": {
+    "width": 2048,
+    "height": 1360
+  },
+  "W1584354": {
+    "width": 1360,
+    "height": 2048
+  },
+  "W1584357": {
+    "width": 2048,
+    "height": 1360
+  },
+  "W1584358": {
+    "width": 2048,
+    "height": 1360
+  },
+  "W1584359": {
+    "width": 1360,
+    "height": 2048
+  }
+}

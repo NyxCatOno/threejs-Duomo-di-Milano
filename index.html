@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#102228" />
+    <title>Duomo di Milano · Milano, Italia</title>
+    <meta
+      name="description"
+      content="Walk through Milan Cathedral in 3D. Explore the nave, stained glass, rooftop terraces and Piazza del Duomo in changing daylight."
+    />
+    <meta property="og:title" content="Duomo di Milano · Explore in 3D" />
+    <meta
+      property="og:description"
+      content="Walk through the nave, study the stained glass and fly above Milan’s marble spires."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://milano.luckyfish.app/" />
+    <meta property="og:image" content="https://milano.luckyfish.app/piazza.jpg" />
+    <meta
+      property="og:image:alt"
+      content="The west façade of Milan Cathedral seen from Piazza del Duomo in the 3D model"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/duomo.svg" />
+  </head>
+  <body>
+    <canvas id="world" tabindex="0" aria-label="Duomo di Milano" aria-busy="true"></canvas>
+    <div id="load" role="status">
+      <img src="/duomo.svg" alt="" />
+      <div class="wordmark">Duomo di Milano<small>Milano · Italia</small></div>
+      <progress max="100" value="3" aria-label="Duomo di Milano"></progress>
+      <span id="loading-text">準備場景</span>
+      <button id="retry" hidden>重新載入</button>
+    </div>
+    <main id="ui" hidden>
+      <div id="shade"></div>
+      <header>
+        <div class="brand">
+          <button id="brand">
+            <img src="/duomo.svg" alt="" /><span class="wordmark"
+              >Duomo di Milano<small>Milano · Italia</small></span
+            >
+          </button>
+          <div class="project-links">
+            <a
+              class="project-link"
+              href="https://github.com/NyxCatOno/Duomo-di-Milano"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub <span aria-hidden="true">↗</span></a
+            >
+            <a
+              class="project-link"
+              href="https://www.luckyfish.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9.5" />
+                <ellipse cx="12" cy="12" rx="4" ry="9.5" />
+                <path d="M2.5 12h19" />
+              </svg>
+              luckyfish.app <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div id="tools"><button id="photo"></button><button id="share"></button></div>
+        </div>
+        <nav id="controls">
+          <button id="move"></button>
+          <button id="clock"><time></time><i id="play-state"></i></button>
+          <button id="sky"><i id="sun"></i></button>
+          <button id="audio"></button>
+          <button id="settings"></button>
+          <button id="clean"></button>
+          <button id="help"></button>
+          <button id="expand"></button>
+        </nav>
+      </header>
+      <output id="stats" hidden></output>
+      <div id="joystick"><span></span></div>
+      <div id="rise"><button id="up"></button><button id="down"></button></div>
+      <footer>
+        <div id="places">
+          <div id="current">
+            <button id="caption">
+              <span id="count"></span><strong lang="it"></strong><small id="section"></small>
+            </button>
+            <button id="views"></button>
+          </div>
+          <div class="arrows"><button id="prev"></button><button id="next"></button></div>
+        </div>
+        <div id="guidance">
+          <div id="walking"><button id="enter"></button><span id="hint"></span></div>
+          <div id="hints"></div>
+        </div>
+        <div class="compass" aria-hidden="true">
+          <div class="dial"></div>
+          <div id="needle">
+            <span>N</span>
+            <svg viewBox="0 0 28 54">
+              <path fill="#ffe0a0" d="M14 0 5 27 14 22 23 27Z" />
+              <path fill="#fffdf3" d="M14 54 5 27 14 32 23 27Z" />
+              <circle fill="#fff4da" cx="14" cy="27" r="2" />
+            </svg>
+          </div>
+        </div>
+      </footer>
+      <aside id="panel" hidden aria-labelledby="panel-title">
+        <div id="heading">
+          <h2 id="panel-title"></h2>
+          <button id="close"></button>
+        </div>
+        <div id="content"></div>
+      </aside>
+      <a id="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"
+        >© OpenStreetMap contributors</a
+      >
+    </main>
+    <button id="unhide" hidden></button>
+    <output id="toast" role="status"></output>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
